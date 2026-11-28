@@ -6,7 +6,7 @@
 import { APP_CONFIG } from './core/config.js?v=75';
 import { themeEngine } from './core/theme.js?v=75';
 import { navbarController } from './components/navbar.js?v=75';
-import { tabController } from './components/tabs.js?v=75';
+import { tabController } from './components/tabs.js?v=78';
 import { pricingController } from './components/pricing.js?v=75';
 import { homeController } from './pages/home.js?v=75';
 import { featureVideoController } from './components/features-video.js?v=75';

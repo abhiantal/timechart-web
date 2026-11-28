@@ -4,12 +4,12 @@
  */
 
 import { $, $$, on, addClass, removeClass } from '../utils/dom.js?v=75';
-import { pageLoader } from '../core/page-loader.js?v=75';
-import { PAGE_PATHS, MODULE_NAMES } from '../pages/registry.js?v=75';
+import { pageLoader } from '../core/page-loader.js?v=78';
+import { PAGE_PATHS, MODULE_NAMES } from '../pages/registry.js?v=78';
 
 export class TabController {
   constructor() {
-    this.primaryTabs = ['home', 'features', 'comparison', 'billing', 'knowledge', 'study', 'terms', 'privacy'];
+    this.primaryTabs = ['home', 'features', 'comparison', 'billing', 'knowledge', 'study', 'terms'];
     this.currentRoute = 'home';
     this.navLinks = $$('[data-tab-target]');
   }
@@ -175,7 +175,11 @@ export class TabController {
 
     // 3. Determine Primary Active Tab for Navbar
     // If on a sub-route like 'features/day-task' or 'knowledge/atomic-habits', parent tab remains highlighted
-    const primaryActiveTab = isDetailRoute ? 'features' : isKnowledgeDetailRoute ? 'knowledge' : (route === 'study' ? 'knowledge' : route);
+    const primaryActiveTab = isDetailRoute
+      ? 'features'
+      : isKnowledgeDetailRoute
+        ? 'knowledge'
+        : (route === 'study' ? 'knowledge' : (route === 'privacy' ? 'terms' : route));
 
     // 3. Update Nav Link Active States (Desktop & Mobile)
     this.navLinks = $$('[data-tab-target]');
