@@ -134,7 +134,6 @@ export const APP_LINKS = {
     billing: '#billing',
     knowledge: '#knowledge',
     terms: '#terms',
-    privacy: '#privacy',
   },
 
   // ============================================================================
