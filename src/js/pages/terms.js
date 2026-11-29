@@ -23,6 +23,9 @@ export class TermsController {
           e.preventDefault();
           this.activeFilter = filterBtn.getAttribute('data-legal-filter') || 'all';
           this.syncUI();
+          if (filterBtn.closest('.terms-contact-card')) {
+            document.querySelector('#terms-legal-root')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
         }
       });
     }

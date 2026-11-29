@@ -40,10 +40,10 @@ export const APP_LINKS = {
   appDownloadUrl: 'https://abhiantal.github.io/timechart-web/downloads/time-chart.apk',
 
   /**
-   * [USED IN]: Google Play Console, OAuth consent screen, and direct compliance links.
-   * [WHY]: Standalone static Privacy Policy readable by crawlers without JS hash routing.
+   * [USED IN]: Google Play Console, App Store, and direct compliance links.
+   * [WHY]: Unified Terms of Service & Privacy Policy rendered via pages/main/terms.html (#terms).
    */
-  privacyPolicyUrl: 'https://abhiantal.github.io/timechart-web/privacy.html',
+  privacyPolicyUrl: 'https://abhiantal.github.io/timechart-web/#terms',
   termsOfServiceUrl: 'https://abhiantal.github.io/timechart-web/#terms',
 
   /**
