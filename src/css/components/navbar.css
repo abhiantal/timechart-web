@@ -108,13 +108,14 @@
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: var(--space-xl);
+  gap: clamp(1rem, 1.8vw, 1.75rem);
 }
 
 .nav-link {
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--text-secondary);
+  white-space: nowrap;
   position: relative;
   padding: 0.5rem 0;
   transition: color var(--transition-fast);

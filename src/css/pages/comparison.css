@@ -5,6 +5,7 @@
    ========================================================================== */
 
 .comp-page {
+  padding-top: clamp(5.5rem, 8vw, 6.5rem);
   padding-bottom: var(--space-3xl);
 }
 
@@ -12,7 +13,7 @@
    1. HERO & KPI BENCHMARK STRIP
    -------------------------------------------------------------------------- */
 .comp-hero {
-  padding: var(--space-lg) 0 var(--space-xl);
+  padding: var(--space-md) 0 var(--space-lg);
   text-align: center;
 }
 
@@ -142,8 +143,8 @@
    2. SHARED SECTION BLOCK WRAPPER
    -------------------------------------------------------------------------- */
 .comp-section {
-  padding-top: var(--space-2xl);
-  margin-top: var(--space-2xl);
+  padding-top: var(--space-xl);
+  margin-top: var(--space-xl);
   border-top: 1px solid var(--border-subtle);
 }
 
