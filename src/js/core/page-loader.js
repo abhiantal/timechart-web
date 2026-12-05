@@ -8,8 +8,9 @@ import { scrollReveal } from '../utils/animation.js';
 import { pricingController } from '../components/pricing.js';
 import { homeController } from '../pages/home.js';
 import { comparisonController } from '../pages/comparison.js?v=76';
-import { termsController } from '../pages/terms.js?v=78';
-import { PAGE_PATHS, PAGE_TITLES } from '../pages/registry.js?v=78';
+import { termsController } from '../pages/terms.js?v=79';
+import { accountController } from '../pages/account.js?v=79';
+import { PAGE_PATHS, PAGE_TITLES } from '../pages/registry.js?v=79';
 
 class PageLoader {
   constructor() {
@@ -142,6 +143,14 @@ class PageLoader {
       termsController.init('all');
     } else if (pageName === 'privacy') {
       termsController.init('privacy');
+    } else if (pageName === 'account') {
+      accountController.init(accountController.session?.access_token ? null : 'login');
+    } else if (pageName === 'login') {
+      accountController.init('login');
+    } else if (pageName === 'signup') {
+      accountController.init('signup');
+    } else if (pageName === 'delete-account') {
+      accountController.init('delete');
     }
 
     // Buttery smooth fade-in

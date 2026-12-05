@@ -1,0 +1,391 @@
+<!-- ====================================================================
+     PAGE: TIME CHART UNIFIED ACCOUNT PORTAL
+     Log In, Sign Up, Clear Data & Google Play Account Deletion Center
+     ==================================================================== -->
+<section class="section" id="account-portal-root">
+  <div class="container container-narrow section-content">
+
+    <!-- Portal Identity Header (Always Visible Without Sign-In) -->
+    <div class="account-hero-card reveal-on-scroll">
+      <div class="flex-between mb-sm flex-wrap gap-xs">
+        <span class="badge badge-cyan" style="font-size: 0.75rem;">TIME CHART ACCOUNT &amp; PRIVACY PORTAL</span>
+        <span class="text-xs text-muted font-medium">
+          Time Chart v1.0.0 (Version 1 &bull; <code>com.timechart.app</code>) &bull; Updated December 2026 &bull; NextGen Technologies
+        </span>
+      </div>
+
+      <h1 class="text-h2 mb-xs">Manage Your Time Chart Account</h1>
+      <p class="text-lead text-secondary" style="font-size: 0.98rem; line-height: 1.6;">
+        Use this unified portal for <strong>Time Chart</strong> by <strong>NextGen Technologies</strong> to log in, create an account, reset a password, clear synced app data, or permanently delete your account and associated data.
+      </p>
+
+      <div class="account-hero-chips">
+        <span class="badge badge-emerald">Instant In-App &amp; Web Deletion</span>
+        <span class="badge badge-cyber">Synced with Android App</span>
+        <a href="#terms" class="badge badge-cyan" style="text-decoration: none;">Terms &amp; Privacy Policy</a>
+      </div>
+    </div>
+
+    <!-- Config Status Notice (Only shown if public Supabase URL/key is absent on static host) -->
+    <div id="account-config-banner" class="account-alert account-alert-warning" hidden role="status">
+      <div>
+        <strong>Static Host Configuration Notice:</strong> Live web authentication buttons require public Supabase client settings (<code>VITE_SUPABASE_URL</code> &amp; <code>VITE_SUPABASE_ANON_KEY</code>) to be active on this host. You can still delete your account anytime inside the Android app (<strong>Settings &gt; Danger Zone &gt; Delete Account</strong>) or by email at <code>timechart011@gmail.com</code> below.
+      </div>
+    </div>
+
+    <!-- Deletion Completed Receipt Banner -->
+    <div id="account-deleted-receipt" class="account-alert account-alert-success" hidden role="status">
+      <div style="width: 100%;">
+        <div class="flex-between flex-wrap gap-xs mb-xs">
+          <strong>Account Permanently Deleted</strong>
+          <span class="badge badge-emerald" id="account-deleted-timestamp">Completed</span>
+        </div>
+        <p class="text-sm" id="account-deleted-summary" style="margin: 0; color: var(--text-secondary);">
+          Your Time Chart authentication account, cloud storage media, and personal records have been permanently deleted.
+        </p>
+      </div>
+    </div>
+
+    <!-- Authenticated Session Banner (Visible only when signed in) -->
+    <div id="account-session-card" class="account-session-card reveal-on-scroll" hidden>
+      <div class="account-session-header">
+        <div>
+          <div class="flex items-center gap-xs flex-wrap mb-2xs">
+            <span class="badge badge-emerald">Signed In</span>
+            <span class="badge badge-cyan" id="account-session-tier">Free Tier</span>
+          </div>
+          <h2 class="text-h3" id="account-session-name" style="margin: 4px 0 2px;">Time Chart Member</h2>
+          <p class="text-sm text-secondary" style="margin: 0;">
+            <span id="account-session-email">—</span>
+            <span class="text-muted"> &bull; </span>
+            <span id="account-session-username">@member</span>
+          </p>
+          <p class="text-xs text-muted" style="margin-top: 4px;">
+            User ID: <code id="account-session-id">—</code>
+          </p>
+        </div>
+
+        <div class="account-session-actions">
+          <button type="button" class="btn btn-outline" id="account-signout-btn" style="padding: 8px 16px; font-size: 0.85rem;">
+            Sign Out
+          </button>
+        </div>
+      </div>
+
+      <!-- Password Update Sub-Panel (Shown after clicking a password-reset link) -->
+      <div id="account-recovery-card" class="account-recovery-box" hidden>
+        <h3 class="text-h4 mb-xs">Set a New Account Password</h3>
+        <p class="text-sm text-secondary mb-sm">
+          Enter a new password (minimum 6 characters) for your Time Chart account, then continue or manage deletion below.
+        </p>
+        <form id="account-recovery-form" class="account-form-grid" novalidate>
+          <div class="account-field">
+            <label class="account-label" for="account-recovery-password">New Password</label>
+            <div class="account-input-wrap">
+              <input type="password" id="account-recovery-password" class="account-input" minlength="6" autocomplete="new-password" placeholder="At least 6 characters" required>
+              <button type="button" class="account-eye-btn" data-toggle-password="account-recovery-password" aria-label="Show or hide password">Show</button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary" id="account-recovery-submit-btn">Save New Password</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Mode Switcher Tabs (All 3 Flows in One Page) -->
+    <div class="terms-filter-bar" id="account-mode-tabs" role="tablist" aria-label="Account portal actions">
+      <button type="button" class="terms-filter-pill active" role="tab" data-account-mode="login" aria-selected="true">Log In</button>
+      <button type="button" class="terms-filter-pill" role="tab" data-account-mode="signup" aria-selected="false">Sign Up</button>
+      <button type="button" class="terms-filter-pill account-pill-danger" role="tab" data-account-mode="delete" aria-selected="false">Delete Account &amp; Data</button>
+    </div>
+
+    <!-- Inline Feedback Alert -->
+    <div id="account-status-alert" class="account-alert" hidden role="alert" aria-live="polite"></div>
+
+    <!-- ================================================================
+         PANEL 1: LOG IN + PASSWORD RECOVERY
+         ================================================================ -->
+    <div id="account-panel-login" class="account-panel-card reveal-on-scroll">
+      <div class="account-panel-header">
+        <div>
+          <h2 class="text-h3 mb-2xs">Log In to Time Chart</h2>
+          <p class="text-sm text-secondary">Sign in with your Time Chart email and password to manage or delete your account.</p>
+        </div>
+        <span class="badge badge-cyan">Encrypted TLS</span>
+      </div>
+
+      <form id="account-login-form" class="account-form" novalidate>
+        <div class="account-field">
+          <label class="account-label" for="account-login-email">Registered Email Address</label>
+          <input type="email" id="account-login-email" class="account-input" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="account-field">
+          <label class="account-label" for="account-login-password">Password</label>
+          <div class="account-input-wrap">
+            <input type="password" id="account-login-password" class="account-input" autocomplete="current-password" placeholder="Enter your password" required>
+            <button type="button" class="account-eye-btn" data-toggle-password="account-login-password" aria-label="Show or hide password">Show</button>
+          </div>
+        </div>
+
+        <div class="account-form-footer">
+          <button type="submit" class="btn btn-primary" id="account-login-submit-btn">Log In</button>
+          <button type="button" class="btn btn-outline" id="account-toggle-reset-btn">Forgot Password / Google Account?</button>
+        </div>
+      </form>
+
+      <!-- Forgot Password / Google Sign-In Password Setup Box -->
+      <div id="account-reset-box" class="account-reset-box" hidden>
+        <h3 class="text-h4 mb-2xs">Send Password Reset / Setup Email</h3>
+        <p class="text-xs text-secondary mb-sm">
+          If you forgot your password or originally created your account via Google Sign-In in the Android app, request a reset email or email <code>timechart011@gmail.com</code> directly from your registered email to request account deletion without signing in.
+        </p>
+        <form id="account-reset-form" class="account-inline-form" novalidate>
+          <input type="email" id="account-reset-email" class="account-input" autocomplete="email" placeholder="Enter your registered email" required>
+          <button type="submit" class="btn btn-secondary" id="account-reset-submit-btn">Send Reset Link</button>
+        </form>
+      </div>
+
+      <div class="account-panel-switch-row">
+        <span class="text-sm text-secondary">New to Time Chart?</span>
+        <button type="button" class="account-link-btn" data-account-mode="signup">Create a new account &rarr;</button>
+        <span class="text-muted">&bull;</span>
+        <button type="button" class="account-link-btn is-danger" data-account-mode="delete">Delete an account &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         PANEL 2: SIGN UP
+         ================================================================ -->
+    <div id="account-panel-signup" class="account-panel-card reveal-on-scroll" hidden>
+      <div class="account-panel-header">
+        <div>
+          <h2 class="text-h3 mb-2xs">Create Your Time Chart Account</h2>
+          <p class="text-sm text-secondary">Creates a unified cloud account that works seamlessly across web checkout and the Time Chart Android app.</p>
+        </div>
+        <span class="badge badge-emerald">13+ Eligibility</span>
+      </div>
+
+      <form id="account-signup-form" class="account-form" novalidate>
+        <div class="account-grid-2">
+          <div class="account-field">
+            <label class="account-label" for="account-signup-name">Full Name</label>
+            <input type="text" id="account-signup-name" class="account-input" autocomplete="name" placeholder="e.g. Aarav Sharma" maxlength="60" required>
+          </div>
+          <div class="account-field">
+            <label class="account-label" for="account-signup-username">Username</label>
+            <input type="text" id="account-signup-username" class="account-input" autocomplete="username" placeholder="letters, numbers, underscore (3–30)" minlength="3" maxlength="30" required>
+          </div>
+        </div>
+
+        <div class="account-field">
+          <label class="account-label" for="account-signup-email">Email Address</label>
+          <input type="email" id="account-signup-email" class="account-input" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="account-grid-2">
+          <div class="account-field">
+            <label class="account-label" for="account-signup-password">Password (Min 6 characters)</label>
+            <div class="account-input-wrap">
+              <input type="password" id="account-signup-password" class="account-input" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required>
+              <button type="button" class="account-eye-btn" data-toggle-password="account-signup-password" aria-label="Show or hide password">Show</button>
+            </div>
+          </div>
+          <div class="account-field">
+            <label class="account-label" for="account-signup-confirm">Confirm Password</label>
+            <div class="account-input-wrap">
+              <input type="password" id="account-signup-confirm" class="account-input" autocomplete="new-password" minlength="6" placeholder="Re-enter password" required>
+              <button type="button" class="account-eye-btn" data-toggle-password="account-signup-confirm" aria-label="Show or hide password">Show</button>
+            </div>
+          </div>
+        </div>
+
+        <label class="account-checkbox-row">
+          <input type="checkbox" id="account-signup-terms" required>
+          <span>
+            I confirm that I am at least <strong>13 years old</strong> (with parental consent if under 18 in India) and agree to the
+            <a href="#terms">Terms of Service &amp; Privacy Policy</a> of <strong>NextGen Technologies</strong>.
+          </span>
+        </label>
+
+        <div class="account-form-footer">
+          <button type="submit" class="btn btn-primary" id="account-signup-submit-btn">Create Account</button>
+        </div>
+      </form>
+
+      <div class="account-panel-switch-row">
+        <span class="text-sm text-secondary">Already have a Time Chart account?</span>
+        <button type="button" class="account-link-btn" data-account-mode="login">Log in here &rarr;</button>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         PANEL 3: DELETE ACCOUNT & CLEAR DATA
+         ================================================================ -->
+    <div id="account-panel-delete" class="account-panel-card reveal-on-scroll" hidden>
+
+      <!-- Guest State inside Delete Account tab -->
+      <div id="account-delete-guest-box">
+        <div class="account-panel-header">
+          <div>
+            <h2 class="text-h3 mb-2xs">Delete Your Time Chart Account</h2>
+            <p class="text-sm text-secondary">
+              Delete immediately by signing in below, inside the Android app, or by emailing support if you uninstalled the app.
+            </p>
+          </div>
+          <span class="badge badge-rose">Permanent Action</span>
+        </div>
+
+        <div class="account-action-cards">
+          <div class="account-action-subcard">
+            <span class="badge badge-cyan text-xs mb-xs">Option 1 &bull; Instant Web Deletion</span>
+            <h3 class="text-h4 mb-2xs">Sign In to Delete Account Online</h3>
+            <p class="text-sm text-secondary mb-md">
+              Verify your Time Chart email and password to permanently wipe your account, synced tables, and storage media immediately (0 days delay).
+            </p>
+            <button type="button" class="btn btn-primary" id="account-goto-login-for-delete-btn">
+              Log In to Delete Immediately
+            </button>
+          </div>
+
+          <div class="account-action-subcard">
+            <span class="badge badge-amber text-xs mb-xs">Option 2 &bull; No Login / Uninstalled App</span>
+            <h3 class="text-h4 mb-2xs">Request Deletion via Email Support</h3>
+            <p class="text-sm text-secondary mb-md">
+              Used Google Sign-In or forgot your password? Email <code>timechart011@gmail.com</code> from your registered email. Verified within 48h and completed in 7–30 days.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+              <a href="mailto:timechart011@gmail.com?subject=Account%20Deletion%20Request%20%E2%80%94%20Time%20Chart&body=App%3A%20Time%20Chart%20(com.timechart.app)%0ADeveloper%3A%20NextGen%20Technologies%0ARegistered%20Email%3A%20%0ATime%20Chart%20Username%3A%20%0ARequest%3A%20Please%20permanently%20delete%20my%20Time%20Chart%20account%20and%20associated%20data." class="btn btn-secondary" style="padding: 8px 16px; font-size: 0.85rem;">
+                Email Deletion Request
+              </a>
+              <button type="button" class="btn btn-outline" data-copy-email="timechart011@gmail.com" style="padding: 8px 14px; font-size: 0.85rem;">
+                Copy Email
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Authenticated State inside Delete Account tab -->
+      <div id="account-delete-auth-box" hidden>
+        <div class="account-panel-header">
+          <div>
+            <h2 class="text-h3 mb-2xs">Account &amp; Data Controls</h2>
+            <p class="text-sm text-secondary">
+              Choose whether to clear only your synced data (keeping your account) or permanently delete your entire Time Chart account.
+            </p>
+          </div>
+          <span class="badge badge-rose">Irreversible</span>
+        </div>
+
+        <!-- Optional: Clear All App Data (Keep Account) -->
+        <div class="account-action-subcard mb-md">
+          <div class="flex-between flex-wrap gap-xs mb-xs">
+            <h3 class="text-h4">Clear All App Data (Keep Account Active)</h3>
+            <span class="badge badge-amber text-xs">Keeps Login &amp; Profile</span>
+          </div>
+          <p class="text-sm text-secondary mb-sm">
+            Erases all synced tasks, goals, bucket list items, diary entries, StudyBook notes/PDFs, social posts, chats, notifications, AI history, analytics, and cloud media folders while keeping your login account and profile intact.
+          </p>
+          <div class="account-inline-form">
+            <input type="text" id="account-clear-confirm-input" class="account-input" placeholder='Type CLEAR DATA to confirm' autocomplete="off">
+            <button type="button" class="btn btn-secondary" id="account-clear-data-btn">Clear App Data Only</button>
+          </div>
+        </div>
+
+        <!-- Danger Zone: Permanent Account Deletion -->
+        <div class="account-danger-box">
+          <div class="flex-between flex-wrap gap-xs mb-xs">
+            <h3 class="text-h4" style="color: var(--color-rose);">Danger Zone: Permanently Delete Account</h3>
+            <span class="badge badge-rose text-xs">Immediate Full Wipe</span>
+          </div>
+          <p class="text-sm text-secondary mb-sm">
+            Permanently deletes your Time Chart login credentials, profile, avatar, cloud storage files across all 9 buckets, tasks, goals, diary, StudyBook notes, social posts, chats, call logs, AI history, analytics, and app purchase history links.
+          </p>
+
+          <label class="account-checkbox-row mb-sm">
+            <input type="checkbox" id="account-delete-ack">
+            <span>I understand that deleting my Time Chart account is permanent and cannot be undone.</span>
+          </label>
+
+          <div class="account-inline-form">
+            <input type="text" id="account-delete-confirm-input" class="account-input" placeholder='Type DELETE to confirm' autocomplete="off">
+            <button type="button" class="btn account-btn-danger" id="account-delete-submit-btn">
+              Permanently Delete My Account
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ================================================================
+         PUBLIC GOOGLE PLAY COMPLIANCE REFERENCE (ALWAYS VISIBLE)
+         ================================================================ -->
+    <div id="account-deletion-guide" class="account-guide-section reveal-on-scroll" style="margin-top: var(--space-2xl);">
+      <div class="flex-between mb-lg flex-wrap gap-xs">
+        <span class="badge badge-rose text-xs uppercase" style="letter-spacing: 0.08em;">GOOGLE PLAY ACCOUNT DELETION DISCLOSURE</span>
+        <span class="text-xs text-muted">Time Chart (<code>com.timechart.app</code>) &bull; NextGen Technologies</span>
+      </div>
+
+      <div class="terms-grid">
+        <article class="term-section-card">
+          <div class="term-section-icon is-deletion">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="18" y1="8" x2="23" y2="13"></line><line x1="23" y1="8" x2="18" y2="13"></line></svg>
+          </div>
+          <div class="term-section-content">
+            <h3 class="term-section-title">Deletion Steps — Time Chart (NextGen Technologies)</h3>
+            <p class="term-section-text">
+              Users of <strong>Time Chart</strong> (Package ID: <code>com.timechart.app</code>), published by <strong>NextGen Technologies</strong>, may delete their account or clear app data using any of the following paths:
+            </p>
+            <div class="terms-sublist">
+              <div class="terms-subrow">
+                <span class="terms-subcode is-deletion">Web</span>
+                <div><strong>This Web Portal:</strong> Select <strong>Log In</strong> above &rarr; switch to <strong>Delete Account &amp; Data</strong> &rarr; type <code>DELETE</code> &rarr; click <strong>Permanently Delete My Account</strong> (immediate erasure).</div>
+              </div>
+              <div class="terms-subrow">
+                <span class="terms-subcode is-deletion">In-App</span>
+                <div><strong>Inside Android App:</strong> Open <strong>Time Chart</strong> &rarr; <strong>Settings</strong> &rarr; <strong>Danger Zone</strong> &rarr; <strong>Delete Account</strong> &rarr; confirm permanent deletion (immediate erasure, 0 days delay). To keep your account while erasing data, go to <strong>Settings &gt; Storage &amp; Data &gt; Clear all data</strong>.</div>
+              </div>
+              <div class="terms-subrow">
+                <span class="terms-subcode is-deletion">Email</span>
+                <div><strong>Email Request (If Uninstalled or OAuth):</strong> Email <code>timechart011@gmail.com</code> from your registered email with subject <em>"Account Deletion Request — Time Chart"</em> and your email or <code>@username</code>. Verified within 48 hours and completed within <strong>7–30 days</strong>.</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="term-section-card">
+          <div class="term-section-icon is-privacy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <div class="term-section-content">
+            <h3 class="term-section-title">Data Deleted vs. Retained &amp; Additional Retention Periods</h3>
+            <div class="terms-sublist">
+              <div class="terms-subrow">
+                <span class="terms-subcode is-privacy">Deleted</span>
+                <div><strong>Account &amp; Profile (Immediate in-app/web; 7–30d via email):</strong> Login credentials (<code>auth.users</code>), email, name, <code>@username</code>, avatar, settings, and Firebase Cloud Messaging (<code>FCM</code>) push tokens.</div>
+              </div>
+              <div class="terms-subrow">
+                <span class="terms-subcode is-privacy">Deleted</span>
+                <div><strong>Productivity, StudyBook &amp; AI Data (Immediate in-app/web; 7–30d via email):</strong> Day tasks (and optional task location tags), weekly tasks, long goals, bucket list items, diary entries, categories, StudyBook notes/PDFs/audio/sketches, feedback, analytics, Nova AI history, and local SQLite cache.</div>
+              </div>
+              <div class="terms-subrow">
+                <span class="terms-subcode is-privacy">Deleted</span>
+                <div><strong>Social, Chat, Calls &amp; Media Storage (Immediate in-app/web; 7–30d via email):</strong> Posts, comments, reactions, saves, reposts, follow &amp; mentorship connections, challenge participation, chats, messages/attachments, call logs/signals, cloud storage files, and app-linked <code>payment_transactions</code> rows.</div>
+              </div>
+              <div class="terms-subrow">
+                <span class="terms-subcode is-amber">Kept (30d)</span>
+                <div><strong>Encrypted Rolling Backups &amp; Security Logs:</strong> Automated disaster-recovery database snapshots and infrastructure security logs expire automatically within <strong>30 days</strong> after deletion.</div>
+              </div>
+              <div class="terms-subrow">
+                <span class="terms-subcode is-amber">Kept (Tax)</span>
+                <div><strong>Statutory Payment Records (Razorpay / Google Play Billing):</strong> External order IDs, invoices, and GST settlement records held by licensed payment processors may be retained strictly for statutory tax, audit, fraud prevention, and chargeback compliance (up to <strong>7–8 years</strong> under Indian tax law or Google Play policy).</div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+  </div>
+</section>

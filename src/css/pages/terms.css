@@ -195,3 +195,48 @@
   border-color: rgba(5, 150, 105, 0.35);
   color: var(--color-emerald);
 }
+
+.term-section-icon.is-deletion {
+  background: rgba(225, 29, 72, 0.12);
+  border-color: rgba(225, 29, 72, 0.35);
+  color: var(--color-rose);
+}
+
+.terms-subcode.is-deletion {
+  background: rgba(225, 29, 72, 0.14);
+  border-color: rgba(225, 29, 72, 0.32);
+  color: var(--color-rose);
+}
+
+.terms-subcode.is-amber {
+  background: rgba(217, 119, 6, 0.14);
+  border-color: rgba(217, 119, 6, 0.32);
+  color: var(--color-amber);
+}
+
+.terms-deletion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.terms-deletion-section.is-isolated {
+  margin-top: 0 !important;
+}
+
+.terms-highlight-note {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(2, 132, 199, 0.08);
+  border: 1px solid rgba(2, 132, 199, 0.25);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.terms-highlight-note.is-privacy {
+  background: rgba(5, 150, 105, 0.08);
+  border-color: rgba(5, 150, 105, 0.28);
+}

@@ -25,6 +25,8 @@ export class TermsController {
           this.syncUI();
           if (filterBtn.closest('.terms-contact-card')) {
             document.querySelector('#terms-legal-root')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          } else if (filterBtn.closest('.terms-hero-card')) {
+            document.querySelector('.terms-filter-bar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
         }
       });
@@ -37,7 +39,7 @@ export class TermsController {
     const page = document.querySelector('#terms-legal-root');
     if (!page) return;
 
-    page.querySelectorAll('[data-legal-filter]').forEach((btn) => {
+    page.querySelectorAll('.terms-filter-pill[data-legal-filter]').forEach((btn) => {
       const target = btn.getAttribute('data-legal-filter');
       const isActive = target === this.activeFilter;
       btn.classList.toggle('active', isActive);
@@ -46,12 +48,17 @@ export class TermsController {
 
     const termsPart = page.querySelector('#legal-part-terms');
     const privacyPart = page.querySelector('#legal-part-privacy');
+    const deletionPart = page.querySelector('#legal-part-deletion');
 
     if (termsPart) {
-      termsPart.hidden = this.activeFilter === 'privacy';
+      termsPart.hidden = this.activeFilter === 'privacy' || this.activeFilter === 'deletion';
     }
     if (privacyPart) {
-      privacyPart.hidden = this.activeFilter === 'terms';
+      privacyPart.hidden = this.activeFilter === 'terms' || this.activeFilter === 'deletion';
+    }
+    if (deletionPart) {
+      deletionPart.hidden = this.activeFilter === 'terms';
+      deletionPart.classList.toggle('is-isolated', this.activeFilter === 'deletion');
     }
   }
 }

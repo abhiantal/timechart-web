@@ -47,11 +47,19 @@ export const APP_CONFIG = {
       return;
     }
 
-    // 2. Fetch local .env file in development
+    // 2. Fetch local .env file in development (works at both root and subpath)
+    const candidatePaths = [];
     try {
-      const response = await fetch('/.env');
-      if (response.ok) {
+      candidatePaths.push(new URL('./.env', window.location.href).href);
+    } catch (_) {}
+    candidatePaths.push('./.env', '/.env');
+
+    for (const envUrl of candidatePaths) {
+      try {
+        const response = await fetch(envUrl, { cache: 'no-store' });
+        if (!response.ok) continue;
         const text = await response.text();
+        if (!text.includes('SUPABASE_URL')) continue;
         const lines = text.split('\n');
         for (const line of lines) {
           const trimmed = line.trim();
@@ -66,9 +74,10 @@ export const APP_CONFIG = {
             this.razorpay.keyId = value;
           }
         }
+        if (this.supabase.url) return;
+      } catch (_) {
+        // Continue checking fallback candidate paths
       }
-    } catch (_) {
-      // In production, values are supplied via window.__ENV__ or reverse proxy
     }
   }
 };

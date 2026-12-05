@@ -4,27 +4,35 @@
  */
 
 import { $, $$, on, addClass, removeClass } from '../utils/dom.js?v=75';
-import { pageLoader } from '../core/page-loader.js?v=78';
-import { PAGE_PATHS, MODULE_NAMES } from '../pages/registry.js?v=78';
+import { pageLoader } from '../core/page-loader.js?v=79';
+import { PAGE_PATHS, MODULE_NAMES } from '../pages/registry.js?v=79';
+import { accountController } from '../pages/account.js?v=79';
 
 export class TabController {
   constructor() {
-    this.primaryTabs = ['home', 'features', 'comparison', 'billing', 'knowledge', 'study', 'terms'];
+    this.primaryTabs = ['home', 'features', 'comparison', 'billing', 'knowledge', 'study', 'terms', 'account'];
     this.currentRoute = 'home';
     this.navLinks = $$('[data-tab-target]');
   }
 
   init() {
-    // 1. Resolve initial route from URL hash (e.g. #billing, #knowledge, #features/day-task) or default to 'home'
-    let hash = window.location.hash.replace(/^#\/?/, '').toLowerCase().trim();
-    if (hash === 'study') hash = 'knowledge';
-    if (hash.startsWith('study/')) hash = hash.replace('study/', 'knowledge/');
-
+    // 0. Handle incoming Supabase Auth callback hash (#access_token=..., #error_description=...)
+    const rawHash = window.location.hash || '';
     let initialRoute = 'home';
-    if (this.isValidRoute(hash)) {
-      initialRoute = hash;
-    } else if (hash.startsWith('cat-')) {
-      initialRoute = 'features';
+    if (accountController.consumeAuthCallback(rawHash)) {
+      initialRoute = 'account';
+      history.replaceState(null, '', '#account');
+    } else {
+      // 1. Resolve initial route from URL hash (e.g. #billing, #knowledge, #delete-account, #features/day-task)
+      let hash = rawHash.replace(/^#\/?/, '').toLowerCase().trim();
+      if (hash === 'study') hash = 'knowledge';
+      if (hash.startsWith('study/')) hash = hash.replace('study/', 'knowledge/');
+
+      if (this.isValidRoute(hash)) {
+        initialRoute = hash;
+      } else if (hash.startsWith('cat-')) {
+        initialRoute = 'features';
+      }
     }
     this.navigate(initialRoute, false);
 
@@ -132,7 +140,13 @@ export class TabController {
 
     // 3. Listen to browser forward/backward navigation
     window.addEventListener('hashchange', () => {
-      let currentHash = window.location.hash.replace(/^#\/?/, '').toLowerCase().trim();
+      const nextRaw = window.location.hash || '';
+      if (accountController.consumeAuthCallback(nextRaw)) {
+        history.replaceState(null, '', '#account');
+        this.navigate('account', false);
+        return;
+      }
+      let currentHash = nextRaw.replace(/^#\/?/, '').toLowerCase().trim();
       if (currentHash === 'study') currentHash = 'knowledge';
       if (currentHash.startsWith('study/')) currentHash = currentHash.replace('study/', 'knowledge/');
       if (this.isValidRoute(currentHash) && currentHash !== this.currentRoute) {
@@ -179,7 +193,11 @@ export class TabController {
       ? 'features'
       : isKnowledgeDetailRoute
         ? 'knowledge'
-        : (route === 'study' ? 'knowledge' : (route === 'privacy' ? 'terms' : route));
+        : (route === 'study'
+          ? 'knowledge'
+          : (route === 'privacy'
+            ? 'terms'
+            : ((route === 'login' || route === 'signup' || route === 'delete-account') ? 'account' : route)));
 
     // 3. Update Nav Link Active States (Desktop & Mobile)
     this.navLinks = $$('[data-tab-target]');
