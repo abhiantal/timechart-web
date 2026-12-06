@@ -3,17 +3,17 @@
  * Entry point orchestrating core modules, components, tabs, and animations.
  */
 
-import { APP_CONFIG } from './core/config.js?v=81';
-import { themeEngine } from './core/theme.js?v=75';
-import { navbarController } from './components/navbar.js?v=75';
-import { tabController } from './components/tabs.js?v=81';
-import { pricingController } from './components/pricing.js?v=75';
-import { homeController } from './pages/home.js?v=75';
-import { featureVideoController } from './components/features-video.js?v=75';
-import { feedbackModalController } from './components/feedback-modal.js?v=75';
-import { toast } from './components/toast.js?v=75';
-import { scrollReveal } from './utils/animation.js?v=75';
-import { $$ } from './utils/dom.js?v=75';
+import { APP_CONFIG } from './core/config.js?v=82';
+import { themeEngine } from './core/theme.js?v=82';
+import { navbarController } from './components/navbar.js?v=82';
+import { tabController } from './components/tabs.js?v=82';
+import { pricingController } from './components/pricing.js?v=82';
+import { homeController } from './pages/home.js?v=82';
+import { featureVideoController } from './components/features-video.js?v=82';
+import { feedbackModalController } from './components/feedback-modal.js?v=82';
+import { toast } from './components/toast.js?v=82';
+import { scrollReveal } from './utils/animation.js?v=82';
+import { $$ } from './utils/dom.js?v=82';
 
 // Expose on window for runtime and inline interaction
 window.featureVideoController = featureVideoController;

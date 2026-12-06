@@ -34,9 +34,9 @@
     </div>
 
     <!-- Book Spotlight Section -->
-    <div class="study-book-spotlight reveal-on-scroll delay-150" style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(0, 242, 254, 0.25); border-radius: 16px; padding: 24px; display: flex; gap: 24px; align-items: center; margin-bottom: 36px; backdrop-filter: blur(12px);">
+    <div class="study-book-spotlight reveal-on-scroll delay-150" style="background: var(--bg-surface); border: 1px solid rgba(0, 242, 254, 0.25); border-radius: 16px; padding: 24px; display: flex; gap: 24px; align-items: center; margin-bottom: 36px; backdrop-filter: blur(12px);">
       <div style="min-width: 130px; height: 185px; background: linear-gradient(135deg, #0e7490 0%, #06b6d4 50%, #164e63 100%); border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 12px 30px rgba(6, 182, 212, 0.25); border: 1px solid rgba(103, 232, 249, 0.4); text-align: center; padding: 12px;">
-        <span style="font-size: 1.8rem; margin-bottom: 6px;">ðŸ›ï¸</span>
+        <span style="font-size: 1.8rem; margin-bottom: 6px;">🏛️</span>
         <div style="font-family: var(--font-heading); font-weight: 800; font-size: 1.1rem; color: #cffafe; letter-spacing: 2px;">INFLUENCE</div>
         <div style="font-size: 0.65rem; color: #a5f3fc; margin-top: 4px; text-transform: uppercase; letter-spacing: 1px;">Robert Cialdini</div>
       </div>
@@ -66,29 +66,35 @@
         <h2 class="study-section-title">The Psychology of Failure: Why 92% of Private Goals Die</h2>
         <p>A landmark study conducted by the University of Scranton tracked thousands of individuals pursuing personal goals and New Year's resolutions. The result was staggering: <strong>92% failed within 30 days</strong>.</p>
         
-        <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 12px; padding: 20px; margin: 20px 0;">
-          <h4 style="color: #ef4444; margin-top: 0; font-family: var(--font-heading);">❌ The Fatal Flaw of Private Goal Setting:</h4>
-          <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px;">
-            When you keep a goal strictly to yourself inside a solitary to-do list, giving up costs you nothing. Nobody saw you start. Nobody knows you skipped your workout. Nobody notices you quit writing your book. The human brain, constantly seeking energy conservation, defaults to immediate comfort.
-          </p>
-          <div style="font-size: 0.95rem; font-weight: 700; color: #f87171;">
-            "A goal kept secret has zero social cost of failure. Therefore, it has zero protective gravity."
+        <div class="study-callout study-callout-rose">
+          <div class="study-callout-icon">⚠️</div>
+          <div>
+            <strong>The Fatal Flaw of Private Goal Setting</strong>
+            <p>When a goal stays hidden inside a solitary to-do list, skipping carries zero social accountability—so the brain defaults to immediate comfort.</p>
           </div>
         </div>
       </div>
 
-      <!-- Real Video Lecture Embed -->
+      <!-- Working Module Video Player + External Reference -->
       <div class="study-section reveal-on-scroll delay-250">
-        <h2 class="study-section-title">Video Lecture: Dr. Robert Cialdini on The Power of Social Proof</h2>
-        <p>Watch Dr. Robert Cialdini explain how social proof and public commitment fundamentally govern human behavior, habit adherence, and group conformity:</p>
-        
-        <div class="study-video-embed-container" style="position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 12px; border: 1px solid rgba(255,255,255,0.1); background: #000; margin: 16px 0;">
-          <iframe style="position: absolute; top:0; left: 0; width: 100%; height: 100%; border: 0;" src="https://www.youtube-nocookie.com/embed/cFdCzN7RYbw" title="Dr. Robert Cialdini: Science Of Persuasion &amp; Social Proof" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        <div class="flex-between flex-wrap gap-xs mb-sm">
+          <h2 class="study-section-title" style="margin-bottom: 0; border-bottom: none; padding-bottom: 0;">Video Guide: Social Proof Inside Time Chart</h2>
+          <button type="button" class="profile-inline-copy" data-video-expand data-video-src="./assets/network/social/video/social_overview.mp4" data-video-title="Public Commitment &amp; Social Proof Engine" data-video-badge="KNOWLEDGE VIDEO" data-video-desc="How Time Chart turns proof-of-work sharing into lasting peer consistency.">Theater Mode</button>
         </div>
-        <div style="display: flex; justify-content: flex-end; margin-top: 8px;">
+        <p>See how Time Chart replaces passive doomscrolling with a verified achievement chronicle and accountable communities:</p>
+        
+        <div class="knowledge-video-frame" style="margin: 16px 0;">
+          <video controls playsinline preload="metadata" poster="./assets/network/social/image/social_feed_01.jpeg" src="./assets/network/social/video/social_overview.mp4">
+            Your browser does not support HTML5 video playback.
+          </video>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 8px;">
+          <a href="#knowledge/social" class="study-pdf-pill-btn" data-study-target="social">
+            <span>Open Module #12: Social Feed Deep Dive &rarr;</span>
+          </a>
           <a href="https://www.youtube.com/watch?v=cFdCzN7RYbw" target="_blank" rel="noopener noreferrer" class="study-pdf-pill-btn">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-            <span>Watch Full Lecture on YouTube</span>
+            <span>External Talk: Dr. Robert Cialdini on YouTube ↗</span>
           </a>
         </div>
       </div>

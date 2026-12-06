@@ -5,22 +5,15 @@
  * Clear App Data, and Permanent Account Deletion.
  */
 
-import { APP_CONFIG } from '../core/config.js?v=81';
-import { toast } from '../components/toast.js?v=75';
-
-const SESSION_STORAGE_KEY = 'nexgen_supabase_session';
-const DRAFT_PREFIX = 'nexgen_pending_onboarding_';
-const DELETION_BUCKETS = [
-  'bucket-media',
-  'daily-task-media',
-  'weekly-task-media',
-  'long-goals-media',
-  'social-media',
-  'chat-media',
-  'diary-media',
-  'notes-media',
-  'user-avatars',
-];
+import { APP_CONFIG } from '../core/config.js?v=82';
+import { toast } from '../components/toast.js?v=82';
+import {
+  SESSION_STORAGE_KEY,
+  DRAFT_PREFIX,
+  loadStoredSession,
+  saveStoredSession,
+  clearStoredSession,
+} from '../core/supabase-portal.js?v=82';
 
 const AFFILIATION_LABELS = {
   organization: 'Company / School',
@@ -112,8 +105,6 @@ export class AccountController {
     this.guestMode = 'login';
     this.signupStep = 1;
     this.memberTab = 'profile';
-    this.postLoginMode = null;
-    this.allowOnboardingBypassForDelete = false;
     this.session = null;
     this.profile = null;
     this.referralInfo = null;
@@ -169,7 +160,7 @@ export class AccountController {
         user: null,
       });
       this.recoveryPending = authType === 'recovery';
-      this.memberTab = authType === 'recovery' ? 'profile' : this.postLoginMode || 'profile';
+      this.memberTab = 'profile';
       this.fetchCurrentUser().catch(() => {});
       return true;
     }
@@ -178,18 +169,12 @@ export class AccountController {
   }
 
   init(initialMode = null) {
-    if (initialMode === 'login' || initialMode === 'signup' || initialMode === 'delete') {
+    if (initialMode === 'login' || initialMode === 'signup') {
       this.guestMode = initialMode;
-      if (initialMode === 'delete') {
-        this.memberTab = 'security';
-        this.allowOnboardingBypassForDelete = true;
-      } else {
-        this.allowOnboardingBypassForDelete = false;
-        this.memberTab = 'profile';
-      }
-    } else {
-      this.allowOnboardingBypassForDelete = false;
+      this.memberTab = 'profile';
     }
+    this.restoreSession();
+    this.lastDeletionReceipt = null;
 
     if (!this.isInitialized) {
       this.isInitialized = true;
@@ -237,30 +222,24 @@ export class AccountController {
   }
 
   restoreSession() {
-    try {
-      const raw = sessionStorage.getItem(SESSION_STORAGE_KEY);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed && parsed.access_token) {
-          this.session = parsed;
+    this.session = loadStoredSession();
+    if (!this.session) {
+      try {
+        const legacyRaw = sessionStorage.getItem(SESSION_STORAGE_KEY);
+        if (legacyRaw) {
+          const parsed = JSON.parse(legacyRaw);
+          if (parsed?.access_token && parsed?.user?.id) {
+            this.session = parsed;
+            saveStoredSession(parsed);
+          }
         }
-      }
-    } catch (_) {
-      this.session = null;
+      } catch (_) {}
     }
   }
 
   saveSession(sessionData) {
     this.session = sessionData;
-    try {
-      sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(sessionData));
-      if (sessionData?.user?.id) {
-        localStorage.setItem(APP_CONFIG.storageKeys.userId, sessionData.user.id);
-      }
-      if (sessionData?.user?.email) {
-        localStorage.setItem(APP_CONFIG.storageKeys.userEmail, sessionData.user.email);
-      }
-    } catch (_) {}
+    saveStoredSession(sessionData);
   }
 
   clearSession() {
@@ -268,14 +247,12 @@ export class AccountController {
     this.profile = null;
     this.referralInfo = null;
     this.recoveryPending = false;
-    this.allowOnboardingBypassForDelete = false;
     this.editInitializedForUserId = null;
     this.onboardInitializedForUserId = null;
     this.avatarFiles = { signup: null, onboard: null, edit: null };
+    clearStoredSession();
     try {
       sessionStorage.removeItem(SESSION_STORAGE_KEY);
-      localStorage.removeItem(APP_CONFIG.storageKeys.userId);
-      localStorage.removeItem(APP_CONFIG.storageKeys.userEmail);
     } catch (_) {}
   }
 
@@ -316,7 +293,8 @@ export class AccountController {
       const modeBtn = e.target.closest('[data-account-mode]');
       if (modeBtn && portal.contains(modeBtn)) {
         e.preventDefault();
-        this.guestMode = modeBtn.getAttribute('data-account-mode') || 'login';
+        const mode = modeBtn.getAttribute('data-account-mode') || 'login';
+        this.guestMode = mode === 'signup' ? 'signup' : 'login';
         this.hideAlert();
         this.syncUI();
         return;
@@ -374,10 +352,8 @@ export class AccountController {
       const memberTabBtn = e.target.closest('[data-member-tab]');
       if (memberTabBtn && portal.contains(memberTabBtn)) {
         e.preventDefault();
-        this.memberTab = memberTabBtn.getAttribute('data-member-tab') || 'profile';
-        if (this.memberTab === 'security') {
-          this.allowOnboardingBypassForDelete = true;
-        }
+        const tab = memberTabBtn.getAttribute('data-member-tab') || 'profile';
+        this.memberTab = tab === 'edit' ? 'edit' : 'profile';
         this.hideAlert();
         this.syncUI();
         return;
@@ -414,25 +390,6 @@ export class AccountController {
         e.preventDefault();
         const resetBox = document.getElementById('account-reset-box');
         if (resetBox) resetBox.hidden = !resetBox.hidden;
-        return;
-      }
-
-      if (e.target.closest('#account-goto-login-for-delete-btn')) {
-        e.preventDefault();
-        this.postLoginMode = 'delete';
-        this.guestMode = 'login';
-        this.hideAlert();
-        this.syncUI();
-        document.getElementById('account-login-email')?.focus();
-        return;
-      }
-
-      if (e.target.closest('#onboard-delete-shortcut-btn')) {
-        e.preventDefault();
-        this.allowOnboardingBypassForDelete = true;
-        this.memberTab = 'security';
-        this.hideAlert();
-        this.syncUI();
         return;
       }
 
@@ -514,17 +471,6 @@ export class AccountController {
           if (ok) toast.show({ title: 'Copied Referral Link', message: 'Your invite link is ready to share.', duration: 2500 });
         });
         return;
-      }
-
-      if (e.target.closest('#account-clear-data-btn')) {
-        e.preventDefault();
-        this.handleClearData();
-        return;
-      }
-
-      if (e.target.closest('#account-delete-submit-btn')) {
-        e.preventDefault();
-        this.handleDeleteAccount();
       }
     });
 
@@ -960,8 +906,7 @@ export class AccountController {
     // Signed-in state
     const mustCompleteOnboarding =
       Boolean(this.profile) &&
-      this.profile.onboarding_completed !== true &&
-      !this.allowOnboardingBypassForDelete;
+      this.profile.onboarding_completed !== true;
 
     const onboardGate = document.getElementById('account-onboarding-gate');
     const memberDash = document.getElementById('account-member-dashboard');
@@ -986,11 +931,8 @@ export class AccountController {
 
     const paneProfile = document.getElementById('member-pane-profile');
     const paneEdit = document.getElementById('member-pane-edit');
-    const paneSecurity = document.getElementById('member-pane-security');
     if (paneProfile) paneProfile.hidden = this.memberTab !== 'profile';
     if (paneEdit) paneEdit.hidden = this.memberTab !== 'edit';
-    if (paneSecurity) paneSecurity.hidden = this.memberTab !== 'security';
-    if (guide) guide.hidden = this.memberTab !== 'security';
 
     this.renderProfileShowcase();
     if (this.memberTab === 'edit') {
@@ -1011,10 +953,8 @@ export class AccountController {
 
     const loginPanel = document.getElementById('account-panel-login');
     const signupPanel = document.getElementById('account-panel-signup');
-    const deletePanel = document.getElementById('account-panel-delete');
     if (loginPanel) loginPanel.hidden = this.guestMode !== 'login';
     if (signupPanel) signupPanel.hidden = this.guestMode !== 'signup';
-    if (deletePanel) deletePanel.hidden = this.guestMode !== 'delete';
 
     if (this.guestMode === 'signup') {
       this.syncSignupWizardUI();
@@ -1417,9 +1357,7 @@ export class AccountController {
       await this.fetchProfile();
       await this.fetchReferralInfo();
 
-      this.memberTab = this.postLoginMode === 'delete' ? 'security' : 'profile';
-      this.allowOnboardingBypassForDelete = this.postLoginMode === 'delete';
-      this.postLoginMode = null;
+      this.memberTab = 'profile';
 
       toast.show({
         title: 'Signed In',
@@ -1427,7 +1365,7 @@ export class AccountController {
         duration: 3000,
       });
 
-      if (this.profile && this.profile.onboarding_completed !== true && !this.allowOnboardingBypassForDelete) {
+      if (this.profile && this.profile.onboarding_completed !== true) {
         this.showAlert('warning', 'Please finish your required Time Chart profile onboarding below.');
       } else {
         this.hideAlert();
@@ -1555,7 +1493,6 @@ export class AccountController {
         this.signupStep = 1;
 
         if (!usernameOkay) {
-          this.allowOnboardingBypassForDelete = false;
           this.showAlert('warning', `Your account is created, but @${username} was already taken. Pick an available username below to finish onboarding.`);
         } else {
           this.memberTab = 'profile';
@@ -1697,7 +1634,6 @@ export class AccountController {
       this.editRemoveAvatarRequested = false;
       this.editInitializedForUserId = null;
       this.onboardInitializedForUserId = null;
-      this.allowOnboardingBypassForDelete = false;
       this.memberTab = 'profile';
 
       toast.show({
@@ -1805,155 +1741,6 @@ export class AccountController {
     this.hideAlert();
     toast.show({ title: 'Signed Out', message: 'You have been signed out of the web portal.', duration: 2500 });
     this.syncUI();
-  }
-
-  async wipeUserStorage({ includeProfile = false } = {}) {
-    const userId = this.session?.user?.id;
-    const accessToken = this.session?.access_token;
-    if (!userId || !accessToken) return;
-
-    const buckets = includeProfile
-      ? DELETION_BUCKETS
-      : DELETION_BUCKETS.filter((b) => b !== 'user-avatars');
-
-    await Promise.all(buckets.map((bucket) => this.wipeFolderRecursively(bucket, userId, accessToken, 0)));
-  }
-
-  async wipeFolderRecursively(bucket, folderPath, accessToken, depth = 0) {
-    if (depth >= 10) return;
-    try {
-      const listResp = await fetch(`${APP_CONFIG.supabase.url}/storage/v1/object/list/${bucket}`, {
-        method: 'POST',
-        headers: this.getSupabaseHeaders(accessToken),
-        body: JSON.stringify({
-          prefix: folderPath,
-          limit: 1000,
-          offset: 0,
-          sortBy: { column: 'name', order: 'asc' },
-        }),
-      });
-      if (!listResp.ok) return;
-
-      const items = await listResp.json();
-      if (!Array.isArray(items) || !items.length) return;
-
-      const filesToDelete = [];
-      for (const item of items) {
-        if (!item?.name) continue;
-        const fullPath = `${folderPath}/${item.name}`;
-        if (!item.id) {
-          await this.wipeFolderRecursively(bucket, fullPath, accessToken, depth + 1);
-        } else {
-          filesToDelete.push(fullPath);
-        }
-      }
-
-      if (filesToDelete.length) {
-        await fetch(`${APP_CONFIG.supabase.url}/storage/v1/object/${bucket}`, {
-          method: 'DELETE',
-          headers: this.getSupabaseHeaders(accessToken),
-          body: JSON.stringify({ prefixes: filesToDelete }),
-        });
-      }
-    } catch (_) {}
-  }
-
-  async handleClearData() {
-    if (this.isBusy || !this.session?.access_token) return;
-    const confirmText = (document.getElementById('account-clear-confirm-input')?.value || '').trim();
-    if (confirmText !== 'CLEAR DATA') {
-      this.showAlert('error', 'Please type CLEAR DATA exactly to confirm clearing your synced app data.');
-      return;
-    }
-
-    this.isBusy = true;
-    this.hideAlert();
-    this.setButtonBusy('account-clear-data-btn', true, 'Clearing Data...', 'Clear App Data Only');
-
-    try {
-      await this.wipeUserStorage({ includeProfile: false });
-
-      const rpcResp = await fetch(`${APP_CONFIG.supabase.url}/rest/v1/rpc/clear_user_data`, {
-        method: 'POST',
-        headers: this.getSupabaseHeaders(this.session.access_token),
-        body: '{}',
-      });
-
-      if (!rpcResp.ok) {
-        const msg = await this.parseAuthError(rpcResp, 'Could not clear app data. Try signing in again.');
-        this.showAlert('error', msg);
-        return;
-      }
-
-      const confirmInput = document.getElementById('account-clear-confirm-input');
-      if (confirmInput) confirmInput.value = '';
-
-      toast.show({
-        title: 'App Data Cleared',
-        message: 'Your synced data was cleared while keeping your login account active.',
-        duration: 4000,
-      });
-      this.showAlert('success', 'All tasks, goals, StudyBook notes, diary entries, posts, chats, and cloud media were wiped. Your login account remains active.');
-    } catch (_) {
-      this.showAlert('error', 'Network error while clearing data. Please try again.');
-    } finally {
-      this.isBusy = false;
-      this.setButtonBusy('account-clear-data-btn', false, 'Clearing Data...', 'Clear App Data Only');
-    }
-  }
-
-  async handleDeleteAccount() {
-    if (this.isBusy || !this.session?.access_token) return;
-    const ack = Boolean(document.getElementById('account-delete-ack')?.checked);
-    const confirmText = (document.getElementById('account-delete-confirm-input')?.value || '').trim();
-
-    if (!ack) {
-      this.showAlert('error', 'Please check the acknowledgment box confirming permanent deletion.');
-      return;
-    }
-    if (confirmText !== 'DELETE') {
-      this.showAlert('error', 'Please type DELETE exactly in uppercase to confirm permanent account deletion.');
-      return;
-    }
-
-    const deletedEmail = this.session.user?.email || 'your account';
-    this.isBusy = true;
-    this.hideAlert();
-    this.setButtonBusy('account-delete-submit-btn', true, 'Deleting Permanently...', 'Permanently Delete My Account');
-
-    try {
-      await this.wipeUserStorage({ includeProfile: true });
-
-      const rpcResp = await fetch(`${APP_CONFIG.supabase.url}/rest/v1/rpc/delete_own_account`, {
-        method: 'POST',
-        headers: this.getSupabaseHeaders(this.session.access_token),
-        body: '{}',
-      });
-
-      if (!rpcResp.ok) {
-        const msg = await this.parseAuthError(rpcResp, 'Account deletion failed. Try signing out and logging back in first.');
-        this.showAlert('error', msg);
-        return;
-      }
-
-      this.clearSession();
-      this.lastDeletionReceipt = {
-        timestamp: new Date().toLocaleString(),
-        summary: `Account (${deletedEmail}), authentication record, uploaded cloud media, and associated Time Chart records were permanently deleted.`,
-      };
-      this.guestMode = 'delete';
-      toast.show({
-        title: 'Account Deleted',
-        message: 'Your Time Chart account and associated data have been permanently removed.',
-        duration: 5000,
-      });
-    } catch (_) {
-      this.showAlert('error', 'Network error during account deletion. Please try again or email timechart011@gmail.com.');
-    } finally {
-      this.isBusy = false;
-      this.setButtonBusy('account-delete-submit-btn', false, 'Deleting Permanently...', 'Permanently Delete My Account');
-      this.syncUI();
-    }
   }
 }
 

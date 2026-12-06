@@ -1,393 +1,712 @@
 <!-- ====================================================================
-     PAGE: STUDY & RESEARCH HUB
+     PAGE SECTION: KNOWLEDGE HUB (16 MODULE GUIDES + 8 COGNITIVE STUDIES)
+     Dedicated knowledge center with Problem/Solution breakdowns,
+     working module walkthrough videos, and cognitive research foundations.
      ==================================================================== -->
-<section class="section">
+<section class="section" id="knowledge-section">
   <div class="container section-content">
 
-    <div class="study-hero reveal-on-scroll">
-      <div class="badge badge-violet mb-sm">
-        <span class="pulse-dot text-violet"></span>
-        <span>Research, Cognitive Science &amp; Academic Publications</span>
-      </div>
+    <!-- Hub Header -->
+    <div class="section-header text-center reveal-on-scroll" style="margin-bottom: var(--space-xl);">
+      <div class="badge badge-cyber mb-xs">KNOWLEDGE HUB &bull; 16 MODULE GUIDES + 8 STUDIES</div>
       <h2 class="text-h2">Knowledge &amp; Behavioral Research Hub</h2>
       <p class="section-subtitle">
-        The cognitive science, behavioral books, and peer-reviewed research powering Time Chart's architecture. Explore seminal literature, visual models, and author video lectures.
+        Every module in Time Chart exists to solve a specific failure mode in legacy productivity apps. Explore dedicated video walkthroughs, root-cause problems, engineering solutions, and peer-reviewed cognitive science.
       </p>
-      <div class="study-hero-stats reveal-on-scroll delay-100">
-        <div class="study-stat-pill">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          <span>8 Core Knowledge Topics</span>
-        </div>
-        <div class="study-stat-pill">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-          <span>Original Research Paper (PDF)</span>
-        </div>
-        <div class="study-stat-pill">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-          <span>Author Keynotes &amp; Video Lectures</span>
-        </div>
+      <div class="study-hero-stats mt-md" style="justify-content: center;">
+        <span class="study-stat-pill">16 Dedicated Module Knowledge Pages</span>
+        <span class="study-stat-pill">32 Working Local Walkthrough Videos</span>
+        <span class="study-stat-pill">8 Behavioral Science Studies &amp; PDF Paper</span>
       </div>
     </div>
 
-    <!-- Study Cards Grid -->
-    <div class="study-grid-new">
+    <!-- Interactive Category & Search Toolbar -->
+    <div class="knowledge-toolbar reveal-on-scroll delay-100">
+      <div class="knowledge-filter-bar" id="knowledge-filter-bar" role="tablist" aria-label="Filter Knowledge Resources">
+        <button type="button" class="knowledge-filter-pill active" data-knowledge-filter="all">All Knowledge (24)</button>
+        <button type="button" class="knowledge-filter-pill" data-knowledge-filter="modules">16 Module Guides</button>
+        <button type="button" class="knowledge-filter-pill" data-knowledge-filter="personal">Personal &amp; Execution (5)</button>
+        <button type="button" class="knowledge-filter-pill" data-knowledge-filter="study">Study &amp; Focus (2)</button>
+        <button type="button" class="knowledge-filter-pill" data-knowledge-filter="analytics">Analytics &amp; Mentorship (4)</button>
+        <button type="button" class="knowledge-filter-pill" data-knowledge-filter="social-platform">Social &amp; Platform AI (5)</button>
+        <button type="button" class="knowledge-filter-pill" data-knowledge-filter="research">Cognitive Science (8)</button>
+      </div>
+      <div class="knowledge-search-row">
+        <input type="search" id="knowledge-search-input" class="knowledge-search-input" placeholder="Search module, problem, solution, or cognitive framework..." aria-label="Search Knowledge Hub">
+        <span class="knowledge-count-pill" id="knowledge-count-label">Showing 24 resources (16 modules, 8 studies)</span>
+      </div>
+    </div>
 
-      <!-- Card 1: J-Curve Effect -->
-      <div class="study-card-new reveal-on-scroll delay-100" data-study-card="j-curve">
-        <div class="study-card-glow study-glow-violet"></div>
-        
-        <div class="study-card-media-banner" style="position: relative; width: 100%; height: 210px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #0b0f19;">
-          <img src="./assets/knowledge/image/j-curve.jpg" alt="The J-Curve Effect Diagram" class="study-card-img" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy">
-          <div class="study-media-overlay" style="position: absolute; inset: 0; pointer-events: none;">
-            <span class="study-media-badge" style="position: absolute; top: 12px; right: 12px; z-index: 3;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              <span>J-Curve Model</span>
-            </span>
-          </div>
-        </div>
+    <div id="knowledge-empty-state" class="card text-center mb-xl" hidden>
+      <p class="text-secondary" style="margin: 0;">No Knowledge guide matched your search. Clear the filter or search query to view all 24 guides.</p>
+    </div>
 
-        <div class="study-card-inner">
-          <div class="study-card-header">
-            <div class="study-icon-wrap study-icon-violet">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-            </div>
-            <div class="study-card-meta-top">
-              <span class="study-tag study-tag-violet">Behavioral Science</span>
-              <span class="study-read-time">8 min read &bull; Video</span>
-            </div>
-          </div>
-          <h3 class="study-card-title-new">The J-Curve Effect</h3>
-          <p class="study-card-subtitle">Why Performance Drops Before It Rises</p>
-          <p class="study-card-desc-new">
-            The mathematical model of change: why adopting new systems triggers a temporary dip (The Valley of Disappointment) before exponential growth takes off.
-          </p>
-          <div class="study-card-tags-row">
-            <span class="study-micro-tag">Seth Godin's Dip</span>
-            <span class="study-micro-tag">Valley of Disappointment</span>
-            <span class="study-micro-tag">Exponential Rise</span>
-          </div>
-          <div class="study-card-actions">
-            <button type="button" class="study-read-btn" data-study-target="j-curve">
-              <span>Read Deep Dive &amp; Watch</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
+    <!-- SECTION A: 16 MODULE KNOWLEDGE PAGES (VIDEO + PROBLEM & SOLUTION) -->
+    <div id="knowledge-modules-section">
+      <div class="knowledge-group-header reveal-on-scroll delay-150">
+        <div>
+          <span class="badge badge-cyan mb-xs">16 MODULE DEEP DIVES</span>
+          <h3 class="text-h3" style="margin: 0;">Module Walkthroughs, Problems &amp; How We Solved Them</h3>
         </div>
+        <span class="text-xs text-muted">Each page includes 2 working HTML5 videos, root problem analysis, and technical architecture</span>
       </div>
 
-      <!-- Card 2: Atomic Habits (Book Cover) -->
-      <div class="study-card-new reveal-on-scroll delay-200" data-study-card="atomic-habits">
-        <div class="study-card-glow study-glow-cyan"></div>
+      <div class="knowledge-modules-grid">
 
-        <div class="study-card-media-banner" style="position: relative; width: 100%; height: 210px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at center, rgba(0, 242, 254, 0.16) 0%, rgba(7, 9, 14, 0.95) 100%); border-bottom: 1px solid rgba(255,255,255,0.06);">
-          <img src="./assets/knowledge/image/atomic-habits-book.jpg" alt="Atomic Habits by James Clear Book Cover" class="study-card-img-book" style="height: 165px; width: auto; max-width: 60%; object-fit: contain; margin: 0 auto; display: block; border-radius: 4px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.75);" loading="lazy">
-          <div class="study-media-overlay" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 50%, rgba(7, 9, 14, 0.7) 100%);">
-            <span class="study-media-badge" style="position: absolute; top: 12px; right: 12px; z-index: 3;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              <span>James Clear &bull; Lecture</span>
-            </span>
+        <!-- 01. Day Task -->
+        <article class="knowledge-mod-card" data-knowledge-item data-knowledge-kind="module" data-knowledge-group="personal">
+          <div class="knowledge-mod-media">
+            <img src="./assets/personal/day_tasks/image/day_task_schedule_screen.jpeg" alt="Day Task Knowledge Poster" class="knowledge-mod-poster" loading="lazy">
+            <span class="knowledge-mod-badge">MODULE #01</span>
+            <span class="knowledge-mod-video-pill">&#9654; 2 Videos</span>
           </div>
-        </div>
-
-        <div class="study-card-inner">
-          <div class="study-card-header">
-            <div class="study-icon-wrap study-icon-cyan">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+          <div class="knowledge-mod-body">
+            <span class="knowledge-mod-cat">Personal &amp; Execution</span>
+            <h4 class="knowledge-mod-title">Day Task: Micro-Scheduled Execution</h4>
+            <div class="knowledge-mod-ps">
+              <div><strong>Problem:</strong> Endless flat checklists cause decision paralysis and constant rollover.</div>
+              <div><strong>Solution:</strong> Chronological time-slots backed by 0ms offline SQLite execution.</div>
             </div>
-            <div class="study-card-meta-top">
-              <span class="study-tag study-tag-cyan">James Clear &bull; Best-Seller</span>
-              <span class="study-read-time">10 min read &bull; Video</span>
+            <div class="knowledge-mod-actions">
+              <button type="button" class="study-read-btn study-read-btn-cyan" data-study-target="day-task">Watch Video &amp; Solution &rarr;</button>
             </div>
           </div>
-          <h3 class="study-card-title-new">Atomic Habits Framework</h3>
-          <p class="study-card-subtitle">Tiny Changes, Remarkable Results (37.78&times; Growth)</p>
-          <p class="study-card-desc-new">
-            The definitive framework on the 4 Laws of Behavior Change (Cue, Craving, Response, Reward) and the compound mathematics of 1% daily micro-gains.
-          </p>
-          <div class="study-card-tags-row">
-            <span class="study-micro-tag">37.78X Formula</span>
-            <span class="study-micro-tag">4-Law Loop</span>
-            <span class="study-micro-tag">Identity Habits</span>
+        </article>
+
+        <!-- 02. Weekly Task -->
+        <article class="knowledge-mod-card" data-knowledge-item data-knowledge-kind="module" data-knowledge-group="personal">
+          <div class="knowledge-mod-media">
+            <img src="./assets/personal/week_task/image/week_task_preview_01.jpeg" alt="Weekly Task Knowledge Poster" class="knowledge-mod-poster" loading="lazy">
+            <span class="knowledge-mod-badge">MODULE #02</span>
+            <span class="knowledge-mod-video-pill">&#9654; 2 Videos</span>
           </div>
-          <div class="study-card-actions">
-            <button type="button" class="study-read-btn study-read-btn-cyan" data-study-target="atomic-habits">
-              <span>Read Deep Dive &amp; Watch</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
+          <div class="knowledge-mod-body">
+            <span class="knowledge-mod-cat">Personal &amp; Execution</span>
+            <h4 class="knowledge-mod-title">Weekly Task: 7-Day Sprint Rhythms</h4>
+            <div class="knowledge-mod-ps">
+              <div><strong>Problem:</strong> Missing a single busy day breaks brittle 24-hour streaks.</div>
+              <div><strong>Solution:</strong> Flexible multi-day cadence windows inside unified 7-day sprints.</div>
+            </div>
+            <div class="knowledge-mod-actions">
+              <button type="button" class="study-read-btn study-read-btn-cyan" data-study-target="weekly-task">Watch Video &amp; Solution &rarr;</button>
+            </div>
           </div>
+        </article>
+
+        <!-- 03. Long Goal -->
+        <article class="knowledge-mod-card" data-knowledge-item data-knowledge-kind="module" data-knowledge-group="personal">
+          <div class="knowledge-mod-media">
+            <img src="./assets/personal/long_goal/image/long_goal_preview_01.jpeg" alt="Long Goal Knowledge Poster" class="knowledge-mod-poster" loading="lazy">
+            <span class="knowledge-mod-badge">MODULE #03</span>
+            <span class="knowledge-mod-video-pill">&#9654; 2 Videos</span>
+          </div>
+          <div class="knowledge-mod-body">
+            <span class="knowledge-mod-cat">Personal &amp; Execution</span>
+            <h4 class="knowledge-mod-title">Long Goal: Multi-Month Roadmap Engine</h4>
+            <div class="knowledge-mod-ps">
+              <div><strong>Problem:</strong> Yearly ambitions feel abstract until deadlines slip out of reach.</div>
+              <div><strong>Solution:</strong> Weighted milestone nodes wired to live percentage rollups.</div>
+            </div>
+            <div class="knowledge-mod-actions">
+              <button type="button" class="study-read-btn study-read-btn-cyan" data-study-target="long-goal">Watch Video &amp; Solution &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 04. Bucket List -->
+        <article class="knowledge-mod-card" data-knowledge-item data-knowledge-kind="module" data-knowledge-group="personal">
+          <div class="knowledge-mod-media">
+            <img src="./assets/personal/bucket_model/image/bucket_preview_01.jpeg" alt="Bucket List Knowledge Poster" class="knowledge-mod-poster" loading="lazy">
+            <span class="knowledge-mod-badge">MODULE #04</span>
+            <span class="knowledge-mod-video-pill">&#9654; 2 Videos</span>
+          </div>
+          <div class="knowledge-mod-body">
+            <span class="knowledge-mod-cat">Personal &amp; Execution</span>
+            <h4 class="knowledge-mod-title">Bucket List: Visual RAS Priming Vault</h4>
+            <div class="knowledge-mod-ps">
+              <div><strong>Problem:</strong> Plain-text wish lists generate zero emotional commitment.</div>
+              <div><strong>Solution:</strong> High-resolution visual cards paired with measurable target steps.</div>
+            </div>
+            <div class="knowledge-mod-actions">
+              <button type="button" class="study-read-btn study-read-btn-cyan" data-study-target="bucket">Watch Video &amp; Solution &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 05. Personal Diary -->
+        <article class="knowledge-mod-card" data-knowledge-item data-knowledge-kind="module" data-knowledge-group="personal">
+          <div class="knowledge-mod-media">
+            <img src="./assets/personal/diary_model/image/diary_preview_01.jpeg" alt="Personal Diary Knowledge Poster" class="knowledge-mod-poster" loading="lazy">
+            <span class="knowledge-mod-badge">MODULE #05</span>
+            <span class="knowledge-mod-video-pill">&#9654; 2 Videos</span>
+          </div>
+          <div class="knowledge-mod-body">
+            <span class="knowledge-mod-cat">Personal &amp; Execution</span>
+            <h4 class="knowledge-mod-title">Personal Diary: Biometric &amp; AI Reflection Vault</h4>
+            <div class="knowledge-mod-ps">
+              <div><strong>Problem:</strong> Standard note apps expose private entries without hardware locks.</div>
+              <div><strong>Solution:</strong> Biometric-locked encrypted entries with mood tracking &amp; AI prompts.</div>
+            </div>
+            <div class="knowledge-mod-actions">
+              <button type="button" class="study-read-btn study-read-btn-cyan" data-study-target="diary">Watch Video &amp; Solution &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 06. StudyBook -->
+        <article class="knowledge-mod-card" data-knowledge-item data-knowledge-kind="module" data-knowledge-group="study">
+          <div class="knowledge-mod-media">
+            <img src="./assets/studybook/image/studybook_overview.jpeg" alt="StudyBook Knowledge Poster" class="knowledge-mod-poster" loading="lazy">
+            <span class="knowledge-mod-badge">MODULE #06</span>
+            <span class="knowledge-mod-video-pill">&#9654; 2 Videos</span>
+          </div>
+          <div class="knowledge-mod-body">
+            <span class="knowledge-mod-cat">Study &amp; Focus</span>
+            <h4 class="knowledge-mod-title">StudyBook: 4-Layer Syllabus &amp; Canvas OS</h4>
+            <div class="knowledge-mod-ps">
+              <div><strong>Problem:</strong> Chaotic nested folders turn exam revision into slow file hunting.</div>
+              <div><strong>Solution:</strong> Subject &rarr; Chapter &rarr; Topic &rarr; Page canvas + clean A4 PDF export.</div>
+            </div>
+            <div class="knowledge-mod-actions">
+              <button type="button" class="study-read-btn study-read-btn-cyan" data-study-target="studybook">Watch Video &amp; Solution &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 07. TimePromo -->
+        <article class="knowledge-mod-card" data-knowledge-item data-knowledge-kind="module" data-knowledge-group="study">
+          <div class="knowledge-mod-media">
+            <img src="./assets/timepromo/image/timepromo_timekeeper_hub.jpeg" alt="TimePromo Knowledge Poster" class="knowledge-mod-poster" loading="lazy">
+            <span class="knowledge-mod-badge">MODULE #07</span>
+            <span class="knowledge-mod-video-pill">&#9654; 2 Videos</span>
+          </div>
+          <div class="knowledge-mod-body">
+            <span class="knowledge-mod-cat">Study &amp; Focus</span>
+            <h4 class="knowledge-mod-title">TimePromo: Focus Sprints &amp; Active-Wake Alarms</h4>
+            <div class="knowledge-mod-ps">
+              <div><strong>Problem:</strong> Passive snooze sliders and distracting feeds ruin deep work mornings.</div>
+              <div><strong>Solution:</strong> Active math/QR/typing wake missions + ambient Zen Pomodoro hub.</div>
+            </div>
+            <div class="knowledge-mod-actions">
+              <button type="button" class="study-read-btn study-read-btn-cyan" data-study-target="timepromo">Watch Video &amp; Solution &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 08. Analytics Dashboard -->
+        <article class="knowledge-mod-card" data-knowledge-item data-knowledge-kind="module" data-knowledge-group="analytics">
+          <div class="knowledge-mod-media">
+            <img src="./assets/analytics/dashboard/image/dashboard_overview.jpeg" alt="Analytics Dashboard Knowledge Poster" class="knowledge-mod-poster" loading="lazy">
+            <span class="knowledge-mod-badge">MODULE #08</span>
+            <span class="knowledge-mod-video-pill">&#9654; 2 Videos</span>
+          </div>
+          <div class="knowledge-mod-body">
+            <span class="knowledge-mod-cat">Analytics &amp; Mentorship</span>
+            <h4 class="knowledge-mod-title">Analytics Dashboard: 3D Habit Orbits &amp; Burnout Guard</h4>
+            <div class="knowledge-mod-ps">
+              <div><strong>Problem:</strong> Raw check-counters reward overwork without spotting imbalance.</div>
+              <div><strong>Solution:</strong> Local SQL telemetry + habit velocity heatmaps + reduced-motion safety.</div>
+            </div>
+            <div class="knowledge-mod-actions">
+              <button type="button" class="study-read-btn study-read-btn-cyan" data-study-target="dashboard">Watch Video &amp; Solution &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 09. Competitions -->
+        <article class="knowledge-mod-card" data-knowledge-item data-knowledge-kind="module" data-knowledge-group="analytics">
+          <div class="knowledge-mod-media">
+            <img src="./assets/analytics/competition/image/battle_arena_screen.jpeg" alt="Competitions Knowledge Poster" class="knowledge-mod-poster" loading="lazy">
+            <span class="knowledge-mod-badge">MODULE #09</span>
+            <span class="knowledge-mod-video-pill">&#9654; 2 Videos</span>
+          </div>
+          <div class="knowledge-mod-body">
+            <span class="knowledge-mod-cat">Analytics &amp; Mentorship</span>
+            <h4 class="knowledge-mod-title">Competitions: Battle Arena Sprint Challenges</h4>
+            <div class="knowledge-mod-ps">
+              <div><strong>Problem:</strong> Solo willpower quietly collapses during low-energy weeks.</div>
+              <div><strong>Solution:</strong> Structured cohorts with proof-verified rules and server scoring.</div>
+            </div>
+            <div class="knowledge-mod-actions">
+              <button type="button" class="study-read-btn study-read-btn-cyan" data-study-target="competitions">Watch Video &amp; Solution &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 10. Leaderboard -->
+        <article class="knowledge-mod-card" data-knowledge-item data-knowledge-kind="module" data-knowledge-group="analytics">
+          <div class="knowledge-mod-media">
+            <img src="./assets/analytics/leaderboard/image/leaderboard_rankings.jpeg" alt="Leaderboard Knowledge Poster" class="knowledge-mod-poster" loading="lazy">
+            <span class="knowledge-mod-badge">MODULE #10</span>
+            <span class="knowledge-mod-video-pill">&#9654; 2 Videos</span>
+          </div>
+          <div class="knowledge-mod-body">
+            <span class="knowledge-mod-cat">Analytics &amp; Mentorship</span>
+            <h4 class="knowledge-mod-title">Leaderboard: Database-Verified Global Ranks</h4>
+            <div class="knowledge-mod-ps">
+              <div><strong>Problem:</strong> Client-editable XP scores ruin fair competitive motivation.</div>
+              <div><strong>Solution:</strong> Server-side anti-tamper triggers and database-computed rankings.</div>
+            </div>
+            <div class="knowledge-mod-actions">
+              <button type="button" class="study-read-btn study-read-btn-cyan" data-study-target="leaderboard">Watch Video &amp; Solution &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 11. Mentorship -->
+        <article class="knowledge-mod-card" data-knowledge-item data-knowledge-kind="module" data-knowledge-group="analytics">
+          <div class="knowledge-mod-media">
+            <img src="./assets/analytics/mentoring/image/mentoring_dashboard.jpeg" alt="Mentorship Knowledge Poster" class="knowledge-mod-poster" loading="lazy">
+            <span class="knowledge-mod-badge">MODULE #11</span>
+            <span class="knowledge-mod-video-pill">&#9654; 2 Videos</span>
+          </div>
+          <div class="knowledge-mod-body">
+            <span class="knowledge-mod-cat">Analytics &amp; Mentorship</span>
+            <h4 class="knowledge-mod-title">Mentorship: Permissioned Coaching Hub</h4>
+            <div class="knowledge-mod-ps">
+              <div><strong>Problem:</strong> Coaches rely on unverified claims or demand excessive account access.</div>
+              <div><strong>Solution:</strong> Granular permission toggles keeping diaries strictly private.</div>
+            </div>
+            <div class="knowledge-mod-actions">
+              <button type="button" class="study-read-btn study-read-btn-cyan" data-study-target="mentorship">Watch Video &amp; Solution &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 12. Social Feed -->
+        <article class="knowledge-mod-card" data-knowledge-item data-knowledge-kind="module" data-knowledge-group="social-platform">
+          <div class="knowledge-mod-media">
+            <img src="./assets/network/social/image/social_feed_01.jpeg" alt="Social Feed Knowledge Poster" class="knowledge-mod-poster" loading="lazy">
+            <span class="knowledge-mod-badge">MODULE #12</span>
+            <span class="knowledge-mod-video-pill">&#9654; 2 Videos</span>
+          </div>
+          <div class="knowledge-mod-body">
+            <span class="knowledge-mod-cat">Social &amp; Network</span>
+            <h4 class="knowledge-mod-title">Social Feed: Anti-Doomscroll Milestone Chronicle</h4>
+            <div class="knowledge-mod-ps">
+              <div><strong>Problem:</strong> Ad-driven feeds hijack focus with rage-bait and vanity metrics.</div>
+              <div><strong>Solution:</strong> Physically isolated Social Navigation mode for verified habit wins.</div>
+            </div>
+            <div class="knowledge-mod-actions">
+              <button type="button" class="study-read-btn study-read-btn-cyan" data-study-target="social">Watch Video &amp; Solution &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 13. Chats & Calling -->
+        <article class="knowledge-mod-card" data-knowledge-item data-knowledge-kind="module" data-knowledge-group="social-platform">
+          <div class="knowledge-mod-media">
+            <img src="./assets/network/chat/image/chat_preview_01.jpeg" alt="Chats and Calling Knowledge Poster" class="knowledge-mod-poster" loading="lazy">
+            <span class="knowledge-mod-badge">MODULE #13</span>
+            <span class="knowledge-mod-video-pill">&#9654; 2 Videos</span>
+          </div>
+          <div class="knowledge-mod-body">
+            <span class="knowledge-mod-cat">Social &amp; Network</span>
+            <h4 class="knowledge-mod-title">Chats &amp; Calling: Task-Linked Messaging</h4>
+            <div class="knowledge-mod-ps">
+              <div><strong>Problem:</strong> Consumer chat apps bury study plans and deadlines inside meme spam.</div>
+              <div><strong>Solution:</strong> Direct task-linked group threads plus WebRTC voice &amp; video calls.</div>
+            </div>
+            <div class="knowledge-mod-actions">
+              <button type="button" class="study-read-btn study-read-btn-cyan" data-study-target="chat">Watch Video &amp; Solution &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 14. Nova AI -->
+        <article class="knowledge-mod-card" data-knowledge-item data-knowledge-kind="module" data-knowledge-group="social-platform">
+          <div class="knowledge-mod-media">
+            <img src="./assets/platform/ai/image/ai_assistant_preview.jpeg" alt="Nova AI Knowledge Poster" class="knowledge-mod-poster" loading="lazy">
+            <span class="knowledge-mod-badge">MODULE #14</span>
+            <span class="knowledge-mod-video-pill">&#9654; 2 Videos</span>
+          </div>
+          <div class="knowledge-mod-body">
+            <span class="knowledge-mod-cat">Platform &amp; AI</span>
+            <h4 class="knowledge-mod-title">Nova AI: Structured Execution Copilot</h4>
+            <div class="knowledge-mod-ps">
+              <div><strong>Problem:</strong> Generic chat wrappers waste time and give untethered advice.</div>
+              <div><strong>Solution:</strong> Task-aware coaching, proof auditing &amp; offline fallbacks with fair quotas.</div>
+            </div>
+            <div class="knowledge-mod-actions">
+              <button type="button" class="study-read-btn study-read-btn-cyan" data-study-target="ai">Watch Video &amp; Solution &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 15. Notifications -->
+        <article class="knowledge-mod-card" data-knowledge-item data-knowledge-kind="module" data-knowledge-group="social-platform">
+          <div class="knowledge-mod-media">
+            <img src="./assets/platform/notifications/image/notifications_preview_01.jpeg" alt="Notifications Knowledge Poster" class="knowledge-mod-poster" loading="lazy">
+            <span class="knowledge-mod-badge">MODULE #15</span>
+            <span class="knowledge-mod-video-pill">&#9654; 2 Videos</span>
+          </div>
+          <div class="knowledge-mod-body">
+            <span class="knowledge-mod-cat">Platform &amp; AI</span>
+            <h4 class="knowledge-mod-title">Notifications: Hybrid Push &amp; Focus Guard</h4>
+            <div class="knowledge-mod-ps">
+              <div><strong>Problem:</strong> Indiscriminate push banners shatter deep study flow.</div>
+              <div><strong>Solution:</strong> Prioritized offline local + cloud FCM alerts honoring deep focus shields.</div>
+            </div>
+            <div class="knowledge-mod-actions">
+              <button type="button" class="study-read-btn study-read-btn-cyan" data-study-target="notifications">Watch Video &amp; Solution &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 16. Settings & Sovereignty -->
+        <article class="knowledge-mod-card" data-knowledge-item data-knowledge-kind="module" data-knowledge-group="social-platform">
+          <div class="knowledge-mod-media">
+            <img src="./assets/platform/settings/image/settings_preview_01.jpeg" alt="Settings and Sovereignty Knowledge Poster" class="knowledge-mod-poster" loading="lazy">
+            <span class="knowledge-mod-badge">MODULE #16</span>
+            <span class="knowledge-mod-video-pill">&#9654; 2 Videos</span>
+          </div>
+          <div class="knowledge-mod-body">
+            <span class="knowledge-mod-cat">Platform &amp; AI</span>
+            <h4 class="knowledge-mod-title">Settings: Vault Lock, Sync &amp; Clean Exit</h4>
+            <div class="knowledge-mod-ps">
+              <div><strong>Problem:</strong> Lock-in apps hide privacy controls and delay account erasure.</div>
+              <div><strong>Solution:</strong> Hardware biometrics, local controls, and immediate 9-bucket deletion.</div>
+            </div>
+            <div class="knowledge-mod-actions">
+              <button type="button" class="study-read-btn study-read-btn-cyan" data-study-target="settings">Watch Video &amp; Solution &rarr;</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <!-- SECTION B: 8 COGNITIVE SCIENCE & RESEARCH PAPER GUIDES -->
+    <div id="knowledge-research-section">
+      <div class="knowledge-group-header reveal-on-scroll delay-150">
+        <div>
+          <span class="badge badge-violet mb-xs">COGNITIVE SCIENCE &amp; RESEARCH PAPER</span>
+          <h3 class="text-h3" style="margin: 0;">8 Behavioral Science Studies &amp; Whitepaper</h3>
         </div>
+        <span class="text-xs text-muted">Full-length scientific essays, local explainer videos &amp; downloadable research PDF</span>
       </div>
 
-      <!-- Card 3: Academic Research Paper (A. K. Antal) -->
-      <div class="study-card-new reveal-on-scroll delay-300" data-study-card="research" style="border-color: rgba(16, 185, 129, 0.5);">
-        <div class="study-card-glow study-glow-emerald"></div>
+      <div class="study-grid-new">
 
-        <div class="study-card-media-banner" style="position: relative; width: 100%; height: 210px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: #080f14;">
-          <img src="./assets/knowledge/image/research-paper.jpg" alt="Research Paper Architecture by A. K. Antal" class="study-card-img" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy">
-          <div class="study-media-overlay" style="position: absolute; inset: 0; pointer-events: none;">
-            <span class="study-media-badge" style="position: absolute; top: 12px; right: 12px; z-index: 3; background: rgba(16, 185, 129, 0.9); color: #fff;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-              <span>Original Paper • PDF</span>
-            </span>
+        <!-- STUDY CARD 1: THE J-CURVE EFFECT -->
+        <div class="study-card-new" data-knowledge-item data-knowledge-kind="research" data-study-card="j-curve">
+          <div class="study-card-glow study-glow-violet"></div>
+          <div class="study-card-media-banner" style="position: relative; width: 100%; height: 210px; overflow: hidden; background: var(--bg-surface-elevated); border-bottom: 1px solid var(--border-subtle);">
+            <img src="./assets/knowledge/image/j-curve.jpg" alt="The J-Curve Effect Diagram" class="study-card-img" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy">
+            <div class="study-media-overlay" style="position: absolute; inset: 0; pointer-events: none;">
+              <span class="study-media-badge" style="position: absolute; top: 12px; right: 12px; z-index: 3;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                Video Guide
+              </span>
+            </div>
+          </div>
+          <div class="study-card-inner">
+            <div class="study-card-header">
+              <div class="study-icon-wrap" style="color: var(--color-violet); border-color: rgba(139, 92, 246, 0.3); background: rgba(139, 92, 246, 0.1);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+              </div>
+              <div>
+                <span class="study-tag study-tag-violet">Behavioral Science</span>
+              </div>
+            </div>
+            <h3 class="study-card-title-new">The J-Curve Effect</h3>
+            <p class="study-card-subtitle">Why Performance Drops Before It Rises</p>
+            <p class="study-card-desc-new">
+              Discover why introducing productive new systems causes an initial dip in velocity&mdash;and how to cross the Valley of Disappointment to exponential long-term compounding.
+            </p>
+            <div class="study-card-meta-new">
+              <span>5 min read</span>
+              <span>&bull;</span>
+              <span>Video Breakdown</span>
+            </div>
+            <div class="study-card-footer-new">
+              <button type="button" class="study-read-btn" data-study-target="j-curve">
+                Read Deep Dive <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
           </div>
         </div>
 
-        <div class="study-card-inner">
-          <div class="study-card-header">
-            <div class="study-icon-wrap study-icon-emerald">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-            </div>
-            <div class="study-card-meta-top">
-              <span class="study-tag study-tag-emerald">Academic Overview</span>
-              <span class="study-read-time">Reading Purpose Only</span>
+        <!-- STUDY CARD 2: ATOMIC HABITS -->
+        <div class="study-card-new" data-knowledge-item data-knowledge-kind="research" data-study-card="atomic-habits">
+          <div class="study-card-glow study-glow-cyan"></div>
+          <div class="study-card-media-banner" style="position: relative; width: 100%; height: 210px; overflow: hidden; background: var(--bg-surface-elevated); border-bottom: 1px solid var(--border-subtle); padding: 14px 0; display: flex; justify-content: center; align-items: center;">
+            <img src="./assets/knowledge/image/atomic-habits-book.jpg" alt="Atomic Habits by James Clear Book Cover" class="study-card-img-book" style="height: 165px; width: auto; max-width: 60%; object-fit: contain; margin: 0 auto; display: block; border-radius: 4px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);" loading="lazy">
+            <div class="study-media-overlay" style="position: absolute; inset: 0; pointer-events: none;">
+              <span class="study-media-badge" style="position: absolute; top: 12px; right: 12px; z-index: 3;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg>
+                4 Laws + Video
+              </span>
             </div>
           </div>
-          <h3 class="study-card-title-new">Work–Life Balance Through Habit Formation</h3>
-          <p class="study-card-subtitle">Integrating Digital Self-Management Tools Inspired by Atomic Habits</p>
-          <p class="study-card-desc-new">
-            An independent research overview detailing Time Chart's architecture, habit formation loops, and the novel <strong>TC-HCWLB Algorithm</strong> for burnout mitigation. <span style="color: #fbbf24; display: block; margin-top: 4px; font-size: 0.8rem;">⚠️ <em>For educational &amp; reading purposes only.</em></span>
-          </p>
-          <div class="study-card-tags-row">
-            <span class="study-micro-tag">TC-HCWLB Algorithm</span>
-            <span class="study-micro-tag">Galgotias CSE</span>
-            <span class="study-micro-tag">Burnout Prevention</span>
-          </div>
-          <div class="study-card-actions">
-            <button type="button" class="study-read-btn study-read-btn-emerald" data-study-target="research">
-              <span>Read Full Paper</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-            <a href="./assets/knowledge/paper.pdf" target="_blank" class="study-pdf-pill-btn" download="A_K_Antal_TimeChart_Research_Paper.pdf">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-              <span>Download PDF</span>
-            </a>
+          <div class="study-card-inner">
+            <div class="study-card-header">
+              <div class="study-icon-wrap" style="color: var(--color-cyan); border-color: rgba(0, 242, 254, 0.3); background: rgba(0, 242, 254, 0.1);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><line x1="2" y1="12" x2="22" y2="12"></line></svg>
+              </div>
+              <div>
+                <span class="study-tag study-tag-cyan">James Clear &bull; Best-Seller</span>
+              </div>
+            </div>
+            <h3 class="study-card-title-new">Atomic Habits Framework</h3>
+            <p class="study-card-subtitle">Tiny Changes, Remarkable Results (37.78&times; Growth)</p>
+            <p class="study-card-desc-new">
+              Explore Cue, Craving, Response, and Reward, and see how Time Chart digitizes all 4 Laws of Behavior Change into real daily software engines.
+            </p>
+            <div class="study-card-meta-new">
+              <span>6 min read</span>
+              <span>&bull;</span>
+              <span>Video Guide</span>
+            </div>
+            <div class="study-card-footer-new">
+              <button type="button" class="study-read-btn study-read-btn-cyan" data-study-target="atomic-habits">
+                Explore Framework <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
           </div>
         </div>
+
+        <!-- STUDY CARD 3: RESEARCH PAPER ARCH -->
+        <div class="study-card-new" data-knowledge-item data-knowledge-kind="research" data-study-card="research" style="border-color: rgba(16, 185, 129, 0.35);">
+          <div class="study-card-glow study-glow-emerald"></div>
+          <div class="study-card-media-banner" style="position: relative; width: 100%; height: 210px; overflow: hidden; background: var(--bg-surface-elevated); border-bottom: 1px solid var(--border-subtle);">
+            <img src="./assets/knowledge/image/research-paper.jpg" alt="Research Paper Architecture by A. K. Antal" class="study-card-img" style="width: 100%; height: 100%; object-fit: cover;" loading="lazy">
+            <div class="study-media-overlay" style="position: absolute; inset: 0; pointer-events: none;">
+              <span class="study-media-badge study-badge-emerald" style="position: absolute; top: 12px; right: 12px; z-index: 3;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                Whitepaper PDF
+              </span>
+            </div>
+          </div>
+          <div class="study-card-inner">
+            <div class="study-card-header">
+              <div class="study-icon-wrap" style="color: #10b981; border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.1);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+              </div>
+              <div>
+                <span class="study-tag study-tag-emerald">Academic Overview</span>
+              </div>
+            </div>
+            <h3 class="study-card-title-new">Work&ndash;Life Balance Through Habit Formation</h3>
+            <p class="study-card-subtitle">Integrating Digital Self-Management Tools Inspired by Atomic Habits</p>
+            <p class="study-card-desc-new">
+              Research overview detailing Time Chart&rsquo;s habit formation loops, behavioral psychology principles, and offline-first self-management architecture (includes downloadable PDF).
+            </p>
+            <div class="study-card-meta-new">
+              <span>Full PDF Document</span>
+              <span>&bull;</span>
+              <span>Architecture Study</span>
+            </div>
+            <div class="study-card-footer-new">
+              <button type="button" class="study-read-btn study-read-btn-emerald" data-study-target="research">
+                Read Paper &amp; Docs <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STUDY CARD 4: KAIZEN & 1% RULE -->
+        <div class="study-card-new" data-knowledge-item data-knowledge-kind="research" data-study-card="kaizen">
+          <div class="study-card-glow study-glow-amber"></div>
+          <div class="study-card-media-banner" style="position: relative; width: 100%; height: 210px; overflow: hidden; background: var(--bg-surface-elevated); border-bottom: 1px solid var(--border-subtle); padding: 14px 0; display: flex; justify-content: center; align-items: center;">
+            <img src="./assets/knowledge/image/kaizen-book.jpg" alt="Kaizen / Toyota Way Book Cover" class="study-card-img-book" style="height: 165px; width: auto; max-width: 60%; object-fit: contain; margin: 0 auto; display: block; border-radius: 4px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);" loading="lazy">
+            <div class="study-media-overlay" style="position: absolute; inset: 0; pointer-events: none;">
+              <span class="study-media-badge study-badge-amber" style="position: absolute; top: 12px; right: 12px; z-index: 3;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                Toyota Kaizen + Video
+              </span>
+            </div>
+          </div>
+          <div class="study-card-inner">
+            <div class="study-card-header">
+              <div class="study-icon-wrap" style="color: #f59e0b; border-color: rgba(245, 158, 11, 0.3); background: rgba(245, 158, 11, 0.1);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              </div>
+              <div>
+                <span class="study-tag study-tag-amber">Continuous Improvement</span>
+              </div>
+            </div>
+            <h3 class="study-card-title-new">Kaizen &amp; The 1% Rule</h3>
+            <p class="study-card-subtitle">Japanese Philosophy of Continuous Marginal Gains</p>
+            <p class="study-card-desc-new">
+              Learn how incremental daily optimization bypasses the amygdala&rsquo;s fear response and drives sustainable lifetime output.
+            </p>
+            <div class="study-card-meta-new">
+              <span>5 min read</span>
+              <span>&bull;</span>
+              <span>Video Guide</span>
+            </div>
+            <div class="study-card-footer-new">
+              <button type="button" class="study-read-btn study-read-btn-amber" data-study-target="kaizen">
+                Read Kaizen Guide <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STUDY CARD 5: FLOW STATE ARCHITECTURE -->
+        <div class="study-card-new" data-knowledge-item data-knowledge-kind="research" data-study-card="flow-state">
+          <div class="study-card-glow study-glow-rose"></div>
+          <div class="study-card-media-banner" style="position: relative; width: 100%; height: 210px; overflow: hidden; background: var(--bg-surface-elevated); border-bottom: 1px solid var(--border-subtle); padding: 14px 0; display: flex; justify-content: center; align-items: center;">
+            <img src="./assets/knowledge/image/flow-book.jpg" alt="Flow: The Psychology of Optimal Experience Book Cover" class="study-card-img-book" style="height: 165px; width: auto; max-width: 60%; object-fit: contain; margin: 0 auto; display: block; border-radius: 4px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);" loading="lazy">
+            <div class="study-media-overlay" style="position: absolute; inset: 0; pointer-events: none;">
+              <span class="study-media-badge study-badge-rose" style="position: absolute; top: 12px; right: 12px; z-index: 3;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path></svg>
+                Csikszentmihalyi
+              </span>
+            </div>
+          </div>
+          <div class="study-card-inner">
+            <div class="study-card-header">
+              <div class="study-icon-wrap" style="color: #f43f5e; border-color: rgba(244, 63, 94, 0.3); background: rgba(244, 63, 94, 0.1);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+              </div>
+              <div>
+                <span class="study-tag study-tag-rose">Cognitive Neurobiology</span>
+              </div>
+            </div>
+            <h3 class="study-card-title-new">Flow State Mastery</h3>
+            <p class="study-card-subtitle">Transient Hypofrontality &amp; Deep Focus Mechanics</p>
+            <p class="study-card-desc-new">
+              Calibrate task difficulty to trigger neurochemical focus bursts inside TimePromo&rsquo;s distraction-blocked ambient sessions.
+            </p>
+            <div class="study-card-meta-new">
+              <span>5 min read</span>
+              <span>&bull;</span>
+              <span>Video Guide</span>
+            </div>
+            <div class="study-card-footer-new">
+              <button type="button" class="study-read-btn study-read-btn-rose" data-study-target="flow-state">
+                Enter Flow Guide <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STUDY CARD 6: TINY HABITS & HABIT STACKING -->
+        <div class="study-card-new" data-knowledge-item data-knowledge-kind="research" data-study-card="habit-stacking">
+          <div class="study-card-glow study-glow-indigo"></div>
+          <div class="study-card-media-banner" style="position: relative; width: 100%; height: 210px; overflow: hidden; background: var(--bg-surface-elevated); border-bottom: 1px solid var(--border-subtle); padding: 14px 0; display: flex; justify-content: center; align-items: center;">
+            <img src="./assets/knowledge/image/tiny-habits-book.jpg" alt="Tiny Habits by BJ Fogg Book Cover" class="study-card-img-book" style="height: 165px; width: auto; max-width: 60%; object-fit: contain; margin: 0 auto; display: block; border-radius: 4px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);" loading="lazy">
+            <div class="study-media-overlay" style="position: absolute; inset: 0; pointer-events: none;">
+              <span class="study-media-badge study-badge-indigo" style="position: absolute; top: 12px; right: 12px; z-index: 3;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path></svg>
+                Stanford B=MAP
+              </span>
+            </div>
+          </div>
+          <div class="study-card-inner">
+            <div class="study-card-header">
+              <div class="study-icon-wrap" style="color: #6366f1; border-color: rgba(99, 102, 241, 0.3); background: rgba(99, 102, 241, 0.1);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+              </div>
+              <div>
+                <span class="study-tag study-tag-indigo">BJ Fogg Behavior Model</span>
+              </div>
+            </div>
+            <h3 class="study-card-title-new">Habit Stacking &amp; Anchoring</h3>
+            <p class="study-card-subtitle">Tiny Habits: The Small Changes That Change Everything</p>
+            <p class="study-card-desc-new">
+              Apply Stanford&rsquo;s Behavior = Motivation + Ability + Prompt model to tether new routines to existing neural pathways.
+            </p>
+            <div class="study-card-meta-new">
+              <span>5 min read</span>
+              <span>&bull;</span>
+              <span>Video Guide</span>
+            </div>
+            <div class="study-card-footer-new">
+              <button type="button" class="study-read-btn study-read-btn-indigo" data-study-target="habit-stacking">
+                Read Stacking Guide <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STUDY CARD 7: THE SECRET & VISUALIZATION -->
+        <div class="study-card-new" data-knowledge-item data-knowledge-kind="research" data-study-card="the-secret">
+          <div class="study-card-glow study-glow-amber"></div>
+          <div class="study-card-media-banner" style="position: relative; width: 100%; height: 210px; overflow: hidden; background: var(--bg-surface-elevated); border-bottom: 1px solid var(--border-subtle); padding: 14px 0; display: flex; justify-content: center; align-items: center;">
+            <div style="width: 118px; height: 165px; background: linear-gradient(135deg, #78350f 0%, #d97706 100%); border-radius: 6px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 12px; text-align: center; border: 1px solid rgba(251, 191, 36, 0.45);">
+              <span style="font-size: 0.72rem; letter-spacing: 0.12em; color: #fde68a; font-weight: 700; margin-bottom: 6px;">RAS FOCUS</span>
+              <div style="font-family: var(--font-heading); font-weight: 800; font-size: 0.95rem; color: #fef3c7; letter-spacing: 0.04em;">THE SECRET</div>
+              <div style="font-size: 0.58rem; color: #fde68a; margin-top: 4px; text-transform: uppercase;">Visual Priming</div>
+            </div>
+            <div class="study-media-overlay" style="position: absolute; inset: 0; pointer-events: none;">
+              <span class="study-media-badge study-badge-amber" style="position: absolute; top: 12px; right: 12px; z-index: 3;">
+                Video + Science
+              </span>
+            </div>
+          </div>
+          <div class="study-card-inner">
+            <div class="study-card-header">
+              <div class="study-icon-wrap" style="background: rgba(245, 158, 11, 0.12); color: #f59e0b; border-color: rgba(245, 158, 11, 0.3);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle></svg>
+              </div>
+              <div>
+                <span class="study-tag study-tag-amber">Bucket List &bull; RAS</span>
+              </div>
+            </div>
+            <h3 class="study-card-title-new">The Science of Visualization</h3>
+            <p class="study-card-subtitle">Rhonda Byrne&rsquo;s The Secret &amp; The RAS Brain Filter</p>
+            <p class="study-card-desc-new">
+              Explore the neurology of visualization: how visual photo framing in Bucket Lists activates the Reticular Activating System toward concrete daily action.
+            </p>
+            <div class="study-card-meta-new">
+              <span>5 min read</span>
+              <span>&bull;</span>
+              <span>Video Guide</span>
+            </div>
+            <div class="study-card-footer-new">
+              <button type="button" class="study-read-btn study-read-btn-amber" data-study-target="the-secret">
+                Explore The Secret <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STUDY CARD 8: PUBLIC COMMITMENT & SOCIAL INFLUENCE -->
+        <div class="study-card-new" data-knowledge-item data-knowledge-kind="research" data-study-card="social-accountability">
+          <div class="study-card-glow study-glow-cyan"></div>
+          <div class="study-card-media-banner" style="position: relative; width: 100%; height: 210px; overflow: hidden; background: var(--bg-surface-elevated); border-bottom: 1px solid var(--border-subtle); padding: 14px 0; display: flex; justify-content: center; align-items: center;">
+            <div style="width: 118px; height: 165px; background: linear-gradient(135deg, #0e7490 0%, #0284c7 100%); border-radius: 6px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 12px; text-align: center; border: 1px solid rgba(56, 189, 248, 0.45);">
+              <span style="font-size: 0.72rem; letter-spacing: 0.12em; color: #bae6fd; font-weight: 700; margin-bottom: 6px;">SOCIAL PROOF</span>
+              <div style="font-family: var(--font-heading); font-weight: 800; font-size: 0.95rem; color: #f0f9ff; letter-spacing: 0.04em;">INFLUENCE</div>
+              <div style="font-size: 0.58rem; color: #bae6fd; margin-top: 4px; text-transform: uppercase;">Dr. Cialdini</div>
+            </div>
+            <div class="study-media-overlay" style="position: absolute; inset: 0; pointer-events: none;">
+              <span class="study-media-badge" style="position: absolute; top: 12px; right: 12px; z-index: 3;">
+                Video + Science
+              </span>
+            </div>
+          </div>
+          <div class="study-card-inner">
+            <div class="study-card-header">
+              <div class="study-icon-wrap" style="color: var(--color-cyan); border-color: rgba(0, 242, 254, 0.3); background: rgba(0, 242, 254, 0.1);">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+              </div>
+              <div>
+                <span class="study-tag study-tag-cyan">Social Feed &bull; Influence</span>
+              </div>
+            </div>
+            <h3 class="study-card-title-new">Public Commitment Bias</h3>
+            <p class="study-card-subtitle">Dr. Robert Cialdini&rsquo;s Social Proof Engine</p>
+            <p class="study-card-desc-new">
+              Discover why publicly declared commitments lift goal follow-through inside dedicated accountability channels without algorithmic doomscrolling.
+            </p>
+            <div class="study-card-meta-new">
+              <span>5 min read</span>
+              <span>&bull;</span>
+              <span>Video Guide</span>
+            </div>
+            <div class="study-card-footer-new">
+              <button type="button" class="study-read-btn study-read-btn-cyan" data-study-target="social-accountability">
+                Explore Influence <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
       </div>
-
-      <!-- Card 4: Kaizen (Book Cover) -->
-      <div class="study-card-new reveal-on-scroll delay-100" data-study-card="kaizen">
-        <div class="study-card-glow study-glow-amber"></div>
-
-        <div class="study-card-media-banner" style="position: relative; width: 100%; height: 210px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at center, rgba(245, 158, 11, 0.16) 0%, rgba(7, 9, 14, 0.95) 100%); border-bottom: 1px solid rgba(255,255,255,0.06);">
-          <img src="./assets/knowledge/image/kaizen-book.jpg" alt="Kaizen / Toyota Way Book Cover" class="study-card-img-book" style="height: 165px; width: auto; max-width: 60%; object-fit: contain; margin: 0 auto; display: block; border-radius: 4px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.75);" loading="lazy">
-          <div class="study-media-overlay" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 50%, rgba(7, 9, 14, 0.7) 100%);">
-            <span class="study-media-badge" style="position: absolute; top: 12px; right: 12px; z-index: 3;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              <span>Toyota Philosophy &bull; Video</span>
-            </span>
-          </div>
-        </div>
-
-        <div class="study-card-inner">
-          <div class="study-card-header">
-            <div class="study-icon-wrap study-icon-amber">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-            </div>
-            <div class="study-card-meta-top">
-              <span class="study-tag study-tag-amber">Continuous Improvement</span>
-              <span class="study-read-time">7 min read &bull; Video</span>
-            </div>
-          </div>
-          <h3 class="study-card-title-new">Kaizen &amp; The 1% Rule</h3>
-          <p class="study-card-subtitle">Japanese Philosophy of Continuous Marginal Gains</p>
-          <p class="study-card-desc-new">
-            How Masaaki Imai and Toyota's continuous micro-refinements translate to personal productivity, eliminating friction through small daily time slots.
-          </p>
-          <div class="study-card-tags-row">
-            <span class="study-micro-tag">Toyota Production</span>
-            <span class="study-micro-tag">Continuous Gains</span>
-            <span class="study-micro-tag">Zero Waste</span>
-          </div>
-          <div class="study-card-actions">
-            <button type="button" class="study-read-btn study-read-btn-amber" data-study-target="kaizen">
-              <span>Read Deep Dive &amp; Watch</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 5: Flow State (Book Cover) -->
-      <div class="study-card-new reveal-on-scroll delay-200" data-study-card="flow-state">
-        <div class="study-card-glow study-glow-rose"></div>
-
-        <div class="study-card-media-banner" style="position: relative; width: 100%; height: 210px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at center, rgba(244, 63, 94, 0.16) 0%, rgba(7, 9, 14, 0.95) 100%); border-bottom: 1px solid rgba(255,255,255,0.06);">
-          <img src="./assets/knowledge/image/flow-book.jpg" alt="Flow: The Psychology of Optimal Experience Book Cover" class="study-card-img-book" style="height: 165px; width: auto; max-width: 60%; object-fit: contain; margin: 0 auto; display: block; border-radius: 4px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.75);" loading="lazy">
-          <div class="study-media-overlay" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 50%, rgba(7, 9, 14, 0.7) 100%);">
-            <span class="study-media-badge" style="position: absolute; top: 12px; right: 12px; z-index: 3;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              <span>Csikszentmihalyi &bull; TED Talk</span>
-            </span>
-          </div>
-        </div>
-
-        <div class="study-card-inner">
-          <div class="study-card-header">
-            <div class="study-icon-wrap study-icon-rose">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-            </div>
-            <div class="study-card-meta-top">
-              <span class="study-tag study-tag-rose">Neuroscience of Focus</span>
-              <span class="study-read-time">9 min read &bull; TED Video</span>
-            </div>
-          </div>
-          <h3 class="study-card-title-new">Flow State Mastery</h3>
-          <p class="study-card-subtitle">Mihaly Csikszentmihalyi's Deep Work Zone</p>
-          <p class="study-card-desc-new">
-            The psychology of peak human absorption: matching high challenge with high skill, eliminating the 23-minute distraction cost through deep focus guard.
-          </p>
-          <div class="study-card-tags-row">
-            <span class="study-micro-tag">Challenge-Skill Axis</span>
-            <span class="study-micro-tag">Deep Work</span>
-            <span class="study-micro-tag">Distraction Cost</span>
-          </div>
-          <div class="study-card-actions">
-            <button type="button" class="study-read-btn study-read-btn-rose" data-study-target="flow-state">
-              <span>Read Deep Dive &amp; Watch</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 6: Tiny Habits (Book Cover) -->
-      <div class="study-card-new reveal-on-scroll delay-300" data-study-card="tiny-habits">
-        <div class="study-card-glow study-glow-indigo"></div>
-
-        <div class="study-card-media-banner" style="position: relative; width: 100%; height: 210px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at center, rgba(99, 102, 241, 0.16) 0%, rgba(7, 9, 14, 0.95) 100%); border-bottom: 1px solid rgba(255,255,255,0.06);">
-          <img src="./assets/knowledge/image/tiny-habits-book.jpg" alt="Tiny Habits by BJ Fogg Book Cover" class="study-card-img-book" style="height: 165px; width: auto; max-width: 60%; object-fit: contain; margin: 0 auto; display: block; border-radius: 4px; box-shadow: 0 10px 25px rgba(0, 0, 0, 0.75);" loading="lazy">
-          <div class="study-media-overlay" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 50%, rgba(7, 9, 14, 0.7) 100%);">
-            <span class="study-media-badge" style="position: absolute; top: 12px; right: 12px; z-index: 3;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              <span>BJ Fogg &bull; Stanford Talk</span>
-            </span>
-          </div>
-        </div>
-
-        <div class="study-card-inner">
-          <div class="study-card-header">
-            <div class="study-icon-wrap study-icon-indigo">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            </div>
-            <div class="study-card-meta-top">
-              <span class="study-tag study-tag-indigo">BJ Fogg &bull; Stanford</span>
-              <span class="study-read-time">8 min read &bull; TEDx Video</span>
-            </div>
-          </div>
-          <h3 class="study-card-title-new">Habit Stacking &amp; Anchoring</h3>
-          <p class="study-card-subtitle">Tiny Habits: The Small Changes That Change Everything</p>
-          <p class="study-card-desc-new">
-            The science of anchor triggers: chaining new habits onto pre-existing neural pathways with the formula &ldquo;After [Current Habit], I will [New Habit]&rdquo;.
-          </p>
-          <div class="study-card-tags-row">
-            <span class="study-micro-tag">Anchor Triggers</span>
-            <span class="study-micro-tag">B=MAP Model</span>
-            <span class="study-micro-tag">Celebration Loop</span>
-          </div>
-          <div class="study-card-actions">
-            <button type="button" class="study-read-btn study-read-btn-indigo" data-study-target="tiny-habits">
-              <span>Read Deep Dive &amp; Watch</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 7: The Secret & Visualization (Bucket List) -->
-      <div class="study-card-new reveal-on-scroll delay-100" data-study-card="the-secret">
-        <div class="study-card-glow" style="background: radial-gradient(circle, rgba(245, 158, 11, 0.35) 0%, transparent 70%);"></div>
-
-        <div class="study-card-media-banner" style="position: relative; width: 100%; height: 210px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at center, rgba(245, 158, 11, 0.2) 0%, rgba(7, 9, 14, 0.95) 100%); border-bottom: 1px solid rgba(255,255,255,0.06);">
-          <div style="width: 110px; height: 160px; background: linear-gradient(135deg, #78350f 0%, #d97706 50%, #451a03 100%); border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(245, 158, 11, 0.3); border: 1px solid rgba(251, 191, 36, 0.5); text-align: center; padding: 10px;">
-            <span style="font-size: 1.5rem; margin-bottom: 4px;">📜</span>
-            <div style="font-family: var(--font-heading); font-weight: 800; font-size: 0.9rem; color: #fef3c7; letter-spacing: 1px;">THE SECRET</div>
-            <div style="font-size: 0.55rem; color: #fde68a; margin-top: 4px; text-transform: uppercase;">Rhonda Byrne</div>
-          </div>
-          <div class="study-media-overlay" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 50%, rgba(7, 9, 14, 0.7) 100%);">
-            <span class="study-media-badge" style="position: absolute; top: 12px; right: 12px; z-index: 3;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              <span>Byrne &bull; Visualization</span>
-            </span>
-          </div>
-        </div>
-
-        <div class="study-card-inner">
-          <div class="study-card-header">
-            <div class="study-icon-wrap" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.3);">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            </div>
-            <div class="study-card-meta-top">
-              <span class="study-tag" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; border-color: rgba(245, 158, 11, 0.3);">Bucket List &bull; The Secret</span>
-              <span class="study-read-time">9 min read &bull; Video</span>
-            </div>
-          </div>
-          <h3 class="study-card-title-new">The Science of Visualization</h3>
-          <p class="study-card-subtitle">Rhonda Byrne's The Secret &amp; The RAS Brain Filter</p>
-          <p class="study-card-desc-new">
-            The neuroscience of the Reticular Activating System (RAS): how photo-backed bucket cards train the subconscious to spot opportunities that turn dreams into physical reality.
-          </p>
-          <div class="study-card-tags-row">
-            <span class="study-micro-tag">Reticular System (RAS)</span>
-            <span class="study-micro-tag">Photo Vision Cards</span>
-            <span class="study-micro-tag">Ask &bull; Believe &bull; Receive</span>
-          </div>
-          <div class="study-card-actions">
-            <button type="button" class="study-read-btn" style="border-color: rgba(245, 158, 11, 0.4); color: #f59e0b;" data-study-target="the-secret">
-              <span>Read Deep Dive &amp; Watch</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Card 8: Social Proof & Public Commitment (Influence) -->
-      <div class="study-card-new reveal-on-scroll delay-200" data-study-card="social-accountability">
-        <div class="study-card-glow study-glow-cyan"></div>
-
-        <div class="study-card-media-banner" style="position: relative; width: 100%; height: 210px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at center, rgba(0, 242, 254, 0.2) 0%, rgba(7, 9, 14, 0.95) 100%); border-bottom: 1px solid rgba(255,255,255,0.06);">
-          <div style="width: 110px; height: 160px; background: linear-gradient(135deg, #0e7490 0%, #06b6d4 50%, #164e63 100%); border-radius: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(6, 182, 212, 0.3); border: 1px solid rgba(103, 232, 249, 0.5); text-align: center; padding: 10px;">
-            <span style="font-size: 1.5rem; margin-bottom: 4px;">🏛️</span>
-            <div style="font-family: var(--font-heading); font-weight: 800; font-size: 0.9rem; color: #cffafe; letter-spacing: 1px;">INFLUENCE</div>
-            <div style="font-size: 0.55rem; color: #a5f3fc; margin-top: 4px; text-transform: uppercase;">Robert Cialdini</div>
-          </div>
-          <div class="study-media-overlay" style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, transparent 50%, rgba(7, 9, 14, 0.7) 100%);">
-            <span class="study-media-badge" style="position: absolute; top: 12px; right: 12px; z-index: 3;">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-              <span>Cialdini &bull; Lecture</span>
-            </span>
-          </div>
-        </div>
-
-        <div class="study-card-inner">
-          <div class="study-card-header">
-            <div class="study-icon-wrap study-icon-cyan">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            </div>
-            <div class="study-card-meta-top">
-              <span class="study-tag study-tag-cyan">Social Feed &bull; Influence</span>
-              <span class="study-read-time">10 min read &bull; Video</span>
-            </div>
-          </div>
-          <h3 class="study-card-title-new">Public Commitment Bias</h3>
-          <p class="study-card-subtitle">Dr. Robert Cialdini's Social Proof Engine</p>
-          <p class="study-card-desc-new">
-            Why 92% of secret goals fail in silence: the scientific 65% commitment multiplier, and how posting verified task proof to the community feed cements unbreakable consistency.
-          </p>
-          <div class="study-card-tags-row">
-            <span class="study-micro-tag">Commitment Bias</span>
-            <span class="study-micro-tag">Hawthorne Effect</span>
-            <span class="study-micro-tag">Verified Proof Feed</span>
-          </div>
-          <div class="study-card-actions">
-            <button type="button" class="study-read-btn study-read-btn-cyan" data-study-target="social-accountability">
-              <span>Read Deep Dive &amp; Watch</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
-            </button>
-          </div>
-        </div>
-      </div>
-
     </div>
 
   </div>

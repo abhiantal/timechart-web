@@ -108,17 +108,26 @@
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: clamp(1rem, 1.8vw, 1.75rem);
+  gap: clamp(0.65rem, 1.15vw, 1.35rem);
 }
 
 .nav-link {
-  font-size: 0.95rem;
+  font-size: clamp(0.84rem, 0.92vw, 0.93rem);
   font-weight: 500;
   color: var(--text-secondary);
   white-space: nowrap;
   position: relative;
   padding: 0.5rem 0;
   transition: color var(--transition-fast);
+}
+
+.nav-link-danger {
+  color: var(--color-rose);
+  font-weight: 600;
+}
+
+.nav-link-danger::after {
+  background: linear-gradient(135deg, #E11D48 0%, #FB7185 100%);
 }
 
 .nav-link::after {
@@ -272,7 +281,7 @@
 }
 
 /* Responsive Nav Breakpoints */
-@media (max-width: 900px) {
+@media (max-width: 1120px) {
   .nav-menu {
     display: none;
   }

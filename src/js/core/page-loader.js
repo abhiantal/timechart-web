@@ -3,14 +3,16 @@
  * Dynamically fetches and mounts dedicated page files into index.html shell.
  */
 
-import { $ } from '../utils/dom.js';
-import { scrollReveal } from '../utils/animation.js';
-import { pricingController } from '../components/pricing.js';
-import { homeController } from '../pages/home.js';
-import { comparisonController } from '../pages/comparison.js?v=76';
-import { termsController } from '../pages/terms.js?v=79';
-import { accountController } from '../pages/account.js?v=81';
-import { PAGE_PATHS, PAGE_TITLES } from '../pages/registry.js?v=79';
+import { $ } from '../utils/dom.js?v=82';
+import { scrollReveal } from '../utils/animation.js?v=82';
+import { pricingController } from '../components/pricing.js?v=82';
+import { homeController } from '../pages/home.js?v=82';
+import { comparisonController } from '../pages/comparison.js?v=82';
+import { termsController } from '../pages/terms.js?v=82';
+import { accountController } from '../pages/account.js?v=82';
+import { deleteAccountController } from '../pages/delete-account.js?v=82';
+import { knowledgeController } from '../pages/knowledge.js?v=82';
+import { PAGE_PATHS, PAGE_TITLES } from '../pages/registry.js?v=82';
 
 class PageLoader {
   constructor() {
@@ -139,6 +141,8 @@ class PageLoader {
       pricingController.syncUI();
     } else if (pageName === 'comparison') {
       comparisonController.init();
+    } else if (pageName === 'knowledge') {
+      knowledgeController.init();
     } else if (pageName === 'terms') {
       termsController.init('all');
     } else if (pageName === 'privacy') {
@@ -150,7 +154,7 @@ class PageLoader {
     } else if (pageName === 'signup') {
       accountController.init('signup');
     } else if (pageName === 'delete-account') {
-      accountController.init('delete');
+      deleteAccountController.init();
     }
 
     // Buttery smooth fade-in

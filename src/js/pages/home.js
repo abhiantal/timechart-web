@@ -4,8 +4,8 @@
  * Uses event delegation for seamless dynamic page combining.
  */
 
-import { $, $$ } from '../utils/dom.js';
-import { toast } from '../components/toast.js';
+import { $, $$ } from '../utils/dom.js?v=82';
+import { toast } from '../components/toast.js?v=82';
 
 // Helper for bulletproof clipboard copy with legacy/headless fallback
 async function copyText(text) {
@@ -62,7 +62,7 @@ const DUAL_NAV_CONFIG = {
       {
         idx: 0,
         name: 'Analytics Hub',
-        screen: 'DashboardSidebar',
+        tabKey: 'analytics-hub',
         color: '#00ACC1',
         iconSvg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>',
         desc: 'Deep cognitive analytics, habit velocity radar charts, and focus streak heatmaps.',
@@ -71,7 +71,7 @@ const DUAL_NAV_CONFIG = {
       {
         idx: 1,
         name: 'Task Engine',
-        screen: 'TasksSidebar',
+        tabKey: 'task-engine',
         color: '#5E35B1',
         iconSvg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>',
         desc: 'Atomic micro-scheduling with day & weekly milestone execution and multiplier points.',
@@ -80,7 +80,7 @@ const DUAL_NAV_CONFIG = {
       {
         idx: 2,
         name: 'Mode Switcher',
-        screen: 'BucketListScreen',
+        tabKey: 'mode-switcher',
         color: '#FB8C00',
         iconSvg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"></path></svg>',
         desc: 'Focus Vault & Bucket Goals. Double-tap or long-press to trigger heavy haptic switch to Social Nav!',
@@ -90,7 +90,7 @@ const DUAL_NAV_CONFIG = {
       {
         idx: 3,
         name: 'Battle Arena',
-        screen: 'CompetitionOverviewScreen',
+        tabKey: 'battle-arena',
         color: '#FDD835',
         iconSvg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>',
         desc: 'Live habit tournaments, anti-burnout penalties, and cohort leaderboards.',
@@ -99,7 +99,7 @@ const DUAL_NAV_CONFIG = {
       {
         idx: 4,
         name: 'Dashboard Home',
-        screen: 'DashboardHomeScreen',
+        tabKey: 'dashboard-home',
         color: '#1E88E5',
         iconSvg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="m16 12-4-4-4 4"></path><path d="M12 16V8"></path></svg>',
         desc: 'Consolidated cognitive briefing, streak scores, Nova AI recommendations, and 3D Solar habit orbits.',
@@ -133,7 +133,7 @@ const DUAL_NAV_CONFIG = {
       {
         idx: 0,
         name: 'Milestone Feed',
-        screen: 'FeedScreen',
+        tabKey: 'milestone-feed',
         color: '#E91E63',
         iconSvg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>',
         desc: 'Distraction-free community feed celebrating verified completed habits, streaks, and proof-of-work.',
@@ -142,7 +142,7 @@ const DUAL_NAV_CONFIG = {
       {
         idx: 1,
         name: 'Live Alerts',
-        screen: 'NotificationsScreen',
+        tabKey: 'live-alerts',
         color: '#00BFA5',
         iconSvg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>',
         desc: 'Real-time habit cheers, sprint challenge invitations, mentor nudges, and system alerts.',
@@ -151,7 +151,7 @@ const DUAL_NAV_CONFIG = {
       {
         idx: 2,
         name: 'Post Studio',
-        screen: 'CreatePostScreen',
+        tabKey: 'post-studio',
         color: '#FF5252',
         iconSvg: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>',
         desc: 'Media creation studio to publish verified habit streaks. Double-tap or long-press to switch back to Personal Growth OS!',
@@ -161,7 +161,7 @@ const DUAL_NAV_CONFIG = {
       {
         idx: 3,
         name: 'Chat Hub',
-        screen: 'ChatHubScreen',
+        tabKey: 'chat-hub',
         color: '#7C4DFF',
         iconSvg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>',
         desc: '1-on-1 chats and study channels with direct task-sharing & Nova AI conversation summaries.',
@@ -170,7 +170,7 @@ const DUAL_NAV_CONFIG = {
       {
         idx: 4,
         name: 'User Profile',
-        screen: 'UserProfileScreen',
+        tabKey: 'user-profile',
         color: '#448AFF',
         iconSvg: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>',
         desc: 'Public discipline portfolio, trophies unlocked, habit velocity badge, and social followers.',
@@ -188,6 +188,10 @@ class HomeController {
   }
 
   init() {
+    this.initDemoVideo();
+    this.initShowcaseVideos();
+    this.renderDualNavState();
+
     if (this.isInitialized) return;
     this.isInitialized = true;
 
@@ -201,11 +205,7 @@ class HomeController {
       this.switchMockupView(targetViewId, tabBtn);
     });
 
-    // 1b. App Demo Video — Play / Pause toggle
-    this.initDemoVideo();
-
-    // 1c. Brand & Showcase Videos — Autoplay & Loop
-    this.initShowcaseVideos();
+    // Update initial UI states removed from duplicate calls below
 
     // 2. APK Download Buttons Toast Feedback
     document.addEventListener('click', (e) => {
@@ -281,9 +281,6 @@ class HomeController {
         }
       }
     });
-
-    // Initialize initial state of Dual Navigation simulator
-    this.renderDualNavState();
 
     // Re-align on window resize
     window.addEventListener('resize', () => {

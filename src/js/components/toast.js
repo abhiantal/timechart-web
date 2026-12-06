@@ -3,7 +3,7 @@
  * Non-intrusive feedback notifications.
  */
 
-import { $ } from '../utils/dom.js';
+import { $ } from '../utils/dom.js?v=82';
 
 class ToastManager {
   constructor() {
@@ -22,8 +22,15 @@ class ToastManager {
     return this.container;
   }
 
+  info(opts) {
+    return this.show(opts || {});
+  }
+
   show({ title = 'Notification', message = '', duration = 4000 }) {
     const container = this.ensureContainer();
+    while (container.children.length >= 2) {
+      container.removeChild(container.firstElementChild);
+    }
 
     const toast = document.createElement('div');
     toast.className = 'toast';

@@ -1,8 +1,7 @@
 <!-- ====================================================================
-     PAGE: TERMS OF SERVICE, PRIVACY POLICY & ACCOUNT DELETION (Unified Tab)
+     PAGE: TERMS OF SERVICE & PRIVACY POLICY
      App Version 1.0.0 (Version 1) | Last Updated: December 2026
-     18 Terms Clauses + 8 Privacy Clauses + 3 Deletion Clauses — NextGen Technologies
-     Synchronized 1-to-1 with lib/user_settings/screens/terms_and_conditions_screen.dart
+     18 Terms Clauses + 8 Privacy Clauses — NextGen Technologies
      ==================================================================== -->
 <section class="section" id="terms-legal-root">
   <div class="container container-narrow section-content">
@@ -24,15 +23,12 @@
       </p>
 
       <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <button type="button" class="btn btn-primary" data-legal-filter="terms" style="padding: 9px 18px; font-size: 0.86rem;">
+          Terms of Service (18)
+        </button>
         <button type="button" class="btn btn-secondary" data-legal-filter="privacy" style="padding: 9px 18px; font-size: 0.86rem;">
           Privacy &amp; Permissions (8)
         </button>
-        <button type="button" class="btn btn-primary" data-legal-filter="deletion" style="padding: 9px 18px; font-size: 0.86rem;">
-          Account &amp; Data Deletion
-        </button>
-        <a href="#delete-account" class="btn btn-outline" style="padding: 9px 18px; font-size: 0.86rem;">
-          Web Account &amp; Deletion Portal
-        </a>
         <a href="#billing" class="btn btn-outline" data-tab-target="billing" style="padding: 9px 18px; font-size: 0.86rem;">
           Plans, Sachet Passes &amp; Refund Rules
         </a>
@@ -44,7 +40,6 @@
       <button type="button" class="terms-filter-pill active" data-legal-filter="all" aria-pressed="true">All Policies (26)</button>
       <button type="button" class="terms-filter-pill" data-legal-filter="terms" aria-pressed="false">Terms of Service (18)</button>
       <button type="button" class="terms-filter-pill" data-legal-filter="privacy" aria-pressed="false">Privacy &amp; Permissions (8)</button>
-      <button type="button" class="terms-filter-pill" data-legal-filter="deletion" aria-pressed="false">Account &amp; Data Deletion</button>
     </div>
 
     <!-- ====================================================================
@@ -353,13 +348,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>
           </div>
           <div class="term-section-content">
-            <h3 class="term-section-title">17. Account Termination &amp; Self-Service Deletion</h3>
+            <h3 class="term-section-title">17. Account Termination</h3>
             <p class="term-section-text">
-              You remain in full control of your account lifecycle. NextGen Technologies may also suspend or terminate accounts for material Terms violations, billing fraud, or community safety threats.
+              You remain in full control of your account lifecycle and may request closure anytime through in-app Settings or our dedicated <a href="#delete-account" data-tab-target="delete-account">Delete Account tab</a>. NextGen Technologies may also suspend or terminate accounts for material Terms violations, billing fraud, or community safety threats.
             </p>
-            <div class="terms-highlight-note">
-              <strong>Self-Service Path:</strong> <strong>Settings &gt; Danger Zone &gt; Delete Account</strong> inside Time Chart, via the <a href="#delete-account">Web Account &amp; Deletion Portal</a>, or write from your registered email to <code>timechart011@gmail.com</code>.
-            </div>
           </div>
         </article>
 
@@ -531,7 +523,7 @@
           <div class="term-section-content">
             <h3 class="term-section-title">6. Storage Security, Encryption &amp; Retention</h3>
             <p class="term-section-text">
-              Cloud synchronization runs over HTTPS/TLS with PostgreSQL Row-Level Security (RLS) access rules and short-lived signed URLs for media buckets. Auth tokens stay inside OS sandbox storage, and records persist only while your account remains active (see Part III below for post-deletion timelines and statutory processor exceptions).
+              Cloud synchronization runs over HTTPS/TLS with PostgreSQL Row-Level Security (RLS) access rules and short-lived signed URLs for media buckets. Auth tokens stay inside OS sandbox storage, and records persist only while your account remains active (see the dedicated <a href="#delete-account" data-tab-target="delete-account">Delete Account tab</a> for retention timelines).
             </p>
           </div>
         </article>
@@ -542,13 +534,10 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
           </div>
           <div class="term-section-content">
-            <h3 class="term-section-title">7. Data Rights &amp; Account Deletion Procedure</h3>
+            <h3 class="term-section-title">7. Data Rights &amp; Portability</h3>
             <p class="term-section-text">
-              Under India's Digital Personal Data Protection Act (DPDP Act) and Google Play Data Safety standards, you may access, correct, export (e.g., StudyBook A4 PDFs), clear app data (<strong>Settings &gt; Storage &amp; Data &gt; Clear all data</strong>), or permanently erase your account.
+              Under India's Digital Personal Data Protection Act (DPDP Act) and Google Play Data Safety standards, you may access, correct, or export your data (such as StudyBook A4 PDFs), clear app data in Settings, or request full account erasure on our separate <a href="#delete-account" data-tab-target="delete-account">Delete Account tab</a>.
             </p>
-            <div class="terms-highlight-note is-privacy">
-              <strong>Delete Account Anytime:</strong> Open <strong>Settings &gt; Danger Zone &gt; Delete Account</strong> in-app for immediate purge, use the <a href="#delete-account">Web Account &amp; Deletion Portal</a>, or email <code>timechart011@gmail.com</code> (<em>"Account Deletion Request — Time Chart"</em>) for full erasure within 7–30 days.
-            </div>
           </div>
         </article>
 
@@ -568,137 +557,6 @@
       </div>
     </div>
 
-    <!-- ====================================================================
-         PART III: ACCOUNT & DATA DELETION & RETENTION (3 SECTIONS)
-         Google Play Console Account Deletion Compliance (Time Chart / NextGen Technologies)
-         ==================================================================== -->
-    <div id="legal-part-deletion" class="terms-deletion-section" style="margin-top: var(--space-2xl);">
-      <div class="flex-between mb-lg reveal-on-scroll flex-wrap gap-xs">
-        <span class="badge badge-rose text-xs uppercase" style="letter-spacing: 0.08em;">PART III &bull; ACCOUNT &amp; DATA DELETION &amp; RETENTION (3 SECTIONS)</span>
-        <span class="text-xs text-muted">In-app, web &amp; email deletion steps, clear data, and retention timelines</span>
-      </div>
-
-      <div class="terms-grid">
-
-        <!-- D1: App & Developer Identity + How to Delete Account -->
-        <article class="term-section-card reveal-on-scroll delay-100">
-          <div class="term-section-icon is-deletion">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="18" y1="8" x2="23" y2="13"></line><line x1="23" y1="8" x2="18" y2="13"></line></svg>
-          </div>
-          <div class="term-section-content">
-            <h3 class="term-section-title">1. How to Request Account Deletion — Time Chart by NextGen Technologies</h3>
-            <p class="term-section-text">
-              This official deletion guide applies to <strong>Time Chart</strong> (Android Package ID: <code>com.timechart.app</code>, Version <code>1.0.0</code>), published and operated by <strong>NextGen Technologies</strong>. You can permanently delete your account and associated data either directly inside the app, through the Web Account &amp; Deletion Portal, or via email without reinstalling the app:
-            </p>
-            <div class="terms-sublist">
-              <div class="terms-subrow">
-                <span class="terms-subcode is-deletion">Step 1</span>
-                <div>
-                  <strong>In-App Instant Self-Service Deletion:</strong> Open <strong>Time Chart</strong> &rarr; go to <strong>Settings</strong> &rarr; scroll to <strong>Danger Zone</strong> &rarr; tap <strong>Delete Account</strong> &rarr; confirm permanent deletion. Your authentication account, cloud database records, media files, and offline local SQLite cache are permanently purged immediately (0 days delay).
-                </div>
-              </div>
-              <div class="terms-subrow">
-                <span class="terms-subcode is-deletion">Step 2</span>
-                <div>
-                  <strong>Web Portal or Email Request (If App Uninstalled):</strong> Visit the <a href="#delete-account">Web Account &amp; Deletion Portal</a> to sign in and delete immediately online, or send an email from your registered email address to <code>timechart011@gmail.com</code> with the subject <strong>"Account Deletion Request — Time Chart"</strong> and include your registered email address or <code>@username</code> for verification.
-                </div>
-              </div>
-              <div class="terms-subrow">
-                <span class="terms-subcode is-deletion">Step 3</span>
-                <div>
-                  <strong>Processing &amp; Verification Timeline:</strong> Email requests are acknowledged within <strong>48 hours</strong> and full permanent deletion of your account and associated user data is completed within <strong>7–30 days</strong> after ownership verification.
-                </div>
-              </div>
-            </div>
-            <div class="terms-deletion-actions">
-              <a href="#delete-account" class="btn btn-primary" style="padding: 9px 18px; font-size: 0.86rem;">
-                Open Web Account &amp; Deletion Portal
-              </a>
-              <a href="mailto:timechart011@gmail.com?subject=Account%20Deletion%20Request%20%E2%80%94%20Time%20Chart&body=App%3A%20Time%20Chart%20(com.timechart.app)%0ADeveloper%3A%20NextGen%20Technologies%0ARegistered%20Email%3A%20%0ATime%20Chart%20Username%3A%20%0ARequest%3A%20Please%20permanently%20delete%20my%20Time%20Chart%20account%20and%20associated%20data." class="btn btn-secondary" style="padding: 9px 18px; font-size: 0.86rem;">
-                Request Account Deletion via Email
-              </a>
-              <button type="button" class="btn btn-outline" data-copy-email="timechart011@gmail.com" style="padding: 9px 16px; font-size: 0.86rem;">
-                Copy timechart011@gmail.com
-              </button>
-            </div>
-          </div>
-        </article>
-
-        <!-- D2: Optional Partial Data Deletion Without Deleting Account -->
-        <article class="term-section-card reveal-on-scroll delay-150">
-          <div class="term-section-icon is-privacy">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>
-          </div>
-          <div class="term-section-content">
-            <h3 class="term-section-title">2. How to Clear App Data Without Deleting Your Account</h3>
-            <p class="term-section-text">
-              If you want to erase your productivity, social, or media data while keeping your Time Chart login and profile active:
-            </p>
-            <div class="terms-sublist">
-              <div class="terms-subrow">
-                <span class="terms-subcode is-privacy">(a)</span>
-                <div>
-                  <strong>Clear All Data In-App or via Web Portal:</strong> Open <strong>Time Chart</strong> &rarr; <strong>Settings</strong> &rarr; <strong>Storage &amp; Data</strong> &rarr; tap <strong>Clear all data</strong> (or use <strong>Clear App Data Only</strong> on the web portal). This permanently wipes cloud storage attachments, tasks, goals, bucket items, diary entries, StudyBook notes, social posts, chats, notifications, AI history, and analytics while resetting preferences and keeping your login account.
-                </div>
-              </div>
-              <div class="terms-subrow">
-                <span class="terms-subcode is-privacy">(b)</span>
-                <div>
-                  <strong>Selective Item Deletion:</strong> You can delete individual tasks, diary entries, study notes, posts, comments, or media files directly inside the app anytime, or email <code>timechart011@gmail.com</code> from your registered email to request selective content removal.
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- D3: Exact Data Deleted vs Retained + Retention Periods -->
-        <article class="term-section-card reveal-on-scroll delay-200">
-          <div class="term-section-icon is-deletion">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
-          </div>
-          <div class="term-section-content">
-            <h3 class="term-section-title">3. Types of Data Deleted vs. Kept &amp; Additional Retention Periods</h3>
-            <p class="term-section-text">
-              Transparency specification for <strong>Time Chart</strong> accounts managed by <strong>NextGen Technologies</strong>:
-            </p>
-            <div class="terms-sublist">
-              <div class="terms-subrow">
-                <span class="terms-subcode is-privacy">Deleted</span>
-                <div>
-                  <strong>Account &amp; Profile Credentials (Immediate in-app/web; 7–30 days via email):</strong> Authentication account (<code>auth.users</code>), registered email address, full name, <code>@username</code>, bio, profile avatar, user settings, and Firebase Cloud Messaging (<code>FCM</code>) push tokens.
-                </div>
-              </div>
-              <div class="terms-subrow">
-                <span class="terms-subcode is-privacy">Deleted</span>
-                <div>
-                  <strong>Personal Productivity, StudyBook &amp; AI Data (Immediate in-app/web; 7–30 days via email):</strong> Day tasks (including optional location tags), weekly tasks, long-term goals, bucket list items, diary entries, categories, StudyBook subjects, notes, PDFs, sketches, audio memos, app feedback, analytics (<code>performance_analytics</code>), Nova AI prompt history (<code>ai_history</code>), and local SQLite/PowerSync cache.
-                </div>
-              </div>
-              <div class="terms-subrow">
-                <span class="terms-subcode is-privacy">Deleted</span>
-                <div>
-                  <strong>Social, Chat, Calls &amp; Media Buckets (Immediate in-app/web; 7–30 days via email):</strong> Community posts, comments, reactions, saves, reposts, follow &amp; mentorship connections, challenge participation slots, chat messages/attachments, call session logs/signals, uploaded storage files, and app-linked <code>payment_transactions</code> rows.
-                </div>
-              </div>
-              <div class="terms-subrow">
-                <span class="terms-subcode is-amber">Kept (30d)</span>
-                <div>
-                  <strong>Encrypted Infrastructure Backups &amp; Security Logs:</strong> Automated encrypted database snapshots and server diagnostic logs are retained strictly for disaster recovery and abuse prevention, and automatically expire within <strong>30 days</strong> of account deletion.
-                </div>
-              </div>
-              <div class="terms-subrow">
-                <span class="terms-subcode is-amber">Kept (Tax)</span>
-                <div>
-                  <strong>Payment Processor Statutory Records (Razorpay / Google Play Billing):</strong> If you purchased a paid plan, crunch/sprint pass, or post boost, external payment order IDs, invoices, and tax settlement records held by Razorpay or Google Play Billing may be retained by those payment processors strictly as required for statutory tax/GST accounting, financial audit, and chargeback/fraud compliance (up to <strong>7–8 years</strong> under applicable Indian tax law or Google Play policy). These records are not used for profiling or advertising.
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-      </div>
-    </div>
-
     <!-- Legal & Grievance Contact Desk -->
     <div class="terms-contact-card reveal-on-scroll" style="margin-top: var(--space-xl);">
       <div class="flex-between mb-sm flex-wrap gap-xs">
@@ -707,7 +565,7 @@
           <h3 class="text-h4" style="margin-top: 4px;">NextGen Technologies</h3>
           <p class="text-xs text-muted">Statutory Grievance Officer: <span class="founder-name-inline">A. K. Antal</span> &bull; India</p>
         </div>
-        <button type="button" class="btn btn-secondary" data-legal-filter="all" style="padding: 8px 14px; font-size: 0.82rem;">View All Policies &amp; Deletion Guide</button>
+        <button type="button" class="btn btn-secondary" data-legal-filter="all" style="padding: 8px 14px; font-size: 0.82rem;">View All Policies (26)</button>
       </div>
 
       <button type="button" class="terms-email-tile" data-copy-email="timechart011@gmail.com" style="width: 100%; text-align: left;">

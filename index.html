@@ -37,8 +37,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="./src/css/main.css?v=81">
-  <link rel="stylesheet" href="./src/css/pages/comparison.css?v=79">
+  <link rel="stylesheet" href="./src/css/main.css?v=82">
+  <link rel="stylesheet" href="./src/css/pages/comparison.css?v=82">
   <link rel="icon" type="image/png" href="./assets/main/image/app_icon.png?v=30">
 
   <!-- Payment Gateway SDK -->
@@ -78,6 +78,7 @@
         <a href="#knowledge" class="nav-link" data-tab-target="knowledge">Knowledge</a>
         <a href="#terms" class="nav-link" data-tab-target="terms" style="white-space: nowrap;">Terms &amp; Privacy</a>
         <a href="#account" class="nav-link" data-tab-target="account">Account</a>
+        <a href="#delete-account" class="nav-link nav-link-danger" data-tab-target="delete-account" style="white-space: nowrap;">Delete Account</a>
       </nav>
 
       <!-- Detail Screen Breadcrumb (In Center of Tab Bar) -->
@@ -144,7 +145,8 @@
       <a href="#billing" class="drawer-link" data-tab-target="billing">Billing &amp; Passes</a>
       <a href="#knowledge" class="drawer-link" data-tab-target="knowledge">Knowledge Hub</a>
       <a href="#terms" class="drawer-link" data-tab-target="terms">Terms &amp; Privacy Policy</a>
-      <a href="#account" class="drawer-link" data-tab-target="account">Account Portal (Login / Delete)</a>
+      <a href="#account" class="drawer-link" data-tab-target="account">Account &amp; Profile</a>
+      <a href="#delete-account" class="drawer-link" data-tab-target="delete-account" style="color: var(--color-rose);">Delete Account</a>
       <a href="#feedback" class="drawer-link" id="drawer-feedback-link">
         <span style="display:flex; align-items:center; gap:8px;">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -246,7 +248,7 @@
                 <rect x="14" y="14" width="7" height="7"></rect>
                 <rect x="3" y="14" width="7" height="7"></rect>
               </svg>
-              <span>Explore 13 Modules</span>
+              <span>Explore 16 Modules</span>
             </button>
 
             <button type="button" class="btn btn-secondary btn-lg" data-tab-target="knowledge">
@@ -269,7 +271,7 @@
           <!-- Quick KPI Stats Bar -->
           <div class="home-kpi-bar reveal-on-scroll delay-400">
             <div class="home-kpi-item">
-              <span class="home-kpi-val" data-counter-target="13">13</span>
+              <span class="home-kpi-val" data-counter-target="16">16</span>
               <span class="home-kpi-lbl">Integrated Modules</span>
             </div>
             <div class="home-kpi-divider"></div>
@@ -774,8 +776,7 @@
 
                 <div class="curved-nav-screen-main">
                   <div class="curved-nav-screen-title" id="curved-nav-screen-title">
-                    Analytics Hub <span
-                      style="font-size:0.8rem; font-weight:500; color:var(--text-muted); font-family:monospace;">(DashboardSidebar)</span>
+                    Analytics Hub
                   </div>
                   <p class="curved-nav-screen-desc" id="curved-nav-screen-desc">
                     Deep cognitive analytics, habit velocity radar charts, and focus streak heatmaps.
@@ -875,7 +876,7 @@
                     <span class="matrix-tab-name">Tab 1: Analytics &amp; Insights Hub</span>
                     <span class="matrix-tab-sub">Radar charts, velocity index, and focus heatmaps</span>
                   </div>
-                  <code class="matrix-tab-code">DashboardSidebar</code>
+                  <code class="matrix-tab-code">Analytics Hub</code>
                 </div>
 
                 <div class="matrix-tab-item">
@@ -884,7 +885,7 @@
                     <span class="matrix-tab-name">Tab 2: Day &amp; Weekly Task Engine</span>
                     <span class="matrix-tab-sub">Eisenhower matrix, recurring sprints, streak multipliers</span>
                   </div>
-                  <code class="matrix-tab-code">TasksSidebar</code>
+                  <code class="matrix-tab-code">Task Engine</code>
                 </div>
 
                 <div class="matrix-tab-item">
@@ -893,7 +894,7 @@
                     <span class="matrix-tab-name">Tab 3: Bucket Vault &amp; Mode Switcher (Center)</span>
                     <span class="matrix-tab-sub">Aspirational life goals &bull; Long-press to switch to Social</span>
                   </div>
-                  <code class="matrix-tab-code">BucketListScreen</code>
+                  <code class="matrix-tab-code">Bucket Vault</code>
                 </div>
 
                 <div class="matrix-tab-item">
@@ -902,7 +903,7 @@
                     <span class="matrix-tab-name">Tab 4: Battle Arena &amp; Competitions</span>
                     <span class="matrix-tab-sub">Sprint matchups, anti-burnout balance scoring</span>
                   </div>
-                  <code class="matrix-tab-code">CompetitionOverviewScreen</code>
+                  <code class="matrix-tab-code">Battle Arena</code>
                 </div>
 
                 <div class="matrix-tab-item">
@@ -911,7 +912,7 @@
                     <span class="matrix-tab-name">Tab 5: Cognitive Dashboard Home</span>
                     <span class="matrix-tab-sub">Daily briefing, 3D Solar habit orbits, Nova AI coach</span>
                   </div>
-                  <code class="matrix-tab-code">DashboardHomeScreen</code>
+                  <code class="matrix-tab-code">Home Cockpit</code>
                 </div>
               </div>
             </div>
@@ -936,7 +937,7 @@
                     <span class="matrix-tab-name">Tab 1: Milestone Public Feed</span>
                     <span class="matrix-tab-sub">Zero-ad proof-of-work feed for real-world achievements</span>
                   </div>
-                  <code class="matrix-tab-code">FeedScreen</code>
+                  <code class="matrix-tab-code">Social Feed</code>
                 </div>
 
                 <div class="matrix-tab-item">
@@ -945,7 +946,7 @@
                     <span class="matrix-tab-name">Tab 2: Live Activity Alerts &amp; Mentions</span>
                     <span class="matrix-tab-sub">Habit cheers, tournament invitations, mentor updates</span>
                   </div>
-                  <code class="matrix-tab-code">NotificationsScreen</code>
+                  <code class="matrix-tab-code">Notifications</code>
                 </div>
 
                 <div class="matrix-tab-item">
@@ -954,7 +955,7 @@
                     <span class="matrix-tab-name">Tab 3: Post Creation Studio (Center)</span>
                     <span class="matrix-tab-sub">Share habit completions &bull; Long-press to switch to Personal</span>
                   </div>
-                  <code class="matrix-tab-code">CreatePostScreen</code>
+                  <code class="matrix-tab-code">Post Studio</code>
                 </div>
 
                 <div class="matrix-tab-item">
@@ -963,7 +964,7 @@
                     <span class="matrix-tab-name">Tab 4: Task-Connected Chat Hub</span>
                     <span class="matrix-tab-sub">Direct task &amp; schedule sharing, Nova AI chat summaries</span>
                   </div>
-                  <code class="matrix-tab-code">ChatHubScreen</code>
+                  <code class="matrix-tab-code">Chat Hub</code>
                 </div>
 
                 <div class="matrix-tab-item">
@@ -972,7 +973,7 @@
                     <span class="matrix-tab-name">Tab 5: User Profile &amp; Trophy Showcase</span>
                     <span class="matrix-tab-sub">Verified discipline badges, public stats, and rank</span>
                   </div>
-                  <code class="matrix-tab-code">UserProfileScreen</code>
+                  <code class="matrix-tab-code">Profile Hub</code>
                 </div>
               </div>
             </div>
@@ -1124,271 +1125,7 @@
       </div>
     </section>
 
-    <!-- COMPARISON SECTION: TIME CHART VS LEGACY SOCIAL PLATFORMS -->
-    <section class="section" id="comparison-section">
-      <div class="container section-content">
-
-        <div class="section-header reveal-on-scroll">
-          <div class="badge badge-rose mb-sm">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M18 6L6 18M6 6l12 12"></path>
-            </svg>
-            <span>The Paradigm Shift</span>
-          </div>
-          <h2 class="text-h2">Engineered for Discipline, <span class="text-gradient">Not Dopamine</span></h2>
-          <p class="section-subtitle">
-            Traditional social networks profit from your fragmented attention. Time Chart unifies feeds, messaging,
-            networking, and communities into a single distraction-free execution OS.
-          </p>
-        </div>
-
-        <!-- Comparative Grid (4 Cards: vs Instagram, vs WhatsApp, vs LinkedIn, vs Facebook Groups) -->
-        <div class="comparison-grid reveal-on-scroll delay-100">
-
-          <!-- Card 1: vs Instagram -->
-          <div class="comparison-card">
-            <div class="comparison-card-header">
-              <div class="comparison-platform-tag">
-                <span class="platform-name">Instagram Alternative</span>
-                <span class="platform-arrow">&rarr;</span>
-                <span class="platform-target text-cyan">Time Chart Social</span>
-              </div>
-              <h3 class="comparison-title">Milestone Feed vs. Doomscrolling</h3>
-            </div>
-
-            <div class="comparison-contrast">
-              <div class="contrast-row legacy">
-                <div class="contrast-icon text-rose">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
-                </div>
-                <div class="contrast-text">
-                  <span class="contrast-label">Traditional Platforms:</span>
-                  <p>Addictive algorithms, cosmetic filters, passive infinite scrolling, and intrusive sponsor ads
-                    designed
-                    to steal your hours.</p>
-                </div>
-              </div>
-
-              <div class="contrast-row nexgen">
-                <div class="contrast-icon text-emerald">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </div>
-                <div class="contrast-text">
-                  <span class="contrast-label">Time Chart Experience:</span>
-                  <p>A community feed celebrating verified completed goals, habit streaks, zero ads, and authentic
-                    real-life
-                    milestones.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 2: vs WhatsApp -->
-          <div class="comparison-card">
-            <div class="comparison-card-header">
-              <div class="comparison-platform-tag">
-                <span class="platform-name">WhatsApp Alternative</span>
-                <span class="platform-arrow">&rarr;</span>
-                <span class="platform-target text-cyan">Time Chart Channels</span>
-              </div>
-              <h3 class="comparison-title">Task-Connected Chat vs. Notification Noise</h3>
-            </div>
-
-            <div class="comparison-contrast">
-              <div class="contrast-row legacy">
-                <div class="contrast-icon text-rose">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
-                </div>
-                <div class="contrast-text">
-                  <span class="contrast-label">Traditional Messaging:</span>
-                  <p>Disorganized chat threads, constant notification anxiety, lost deadlines, and zero workflow
-                    integration.</p>
-                </div>
-              </div>
-
-              <div class="contrast-row nexgen">
-                <div class="contrast-icon text-emerald">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </div>
-                <div class="contrast-text">
-                  <span class="contrast-label">Time Chart Experience:</span>
-                  <p>1-on-1 chats and study channels with direct task-sharing, schedule synchronization, focus modes,
-                    and
-                    privacy.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 3: vs LinkedIn -->
-          <div class="comparison-card">
-            <div class="comparison-card-header">
-              <div class="comparison-platform-tag">
-                <span class="platform-name">LinkedIn Alternative</span>
-                <span class="platform-arrow">&rarr;</span>
-                <span class="platform-target text-cyan">Time Chart Mentorship</span>
-              </div>
-              <h3 class="comparison-title">Proof of Discipline vs. Corporate Posturing</h3>
-            </div>
-
-            <div class="comparison-contrast">
-              <div class="contrast-row legacy">
-                <div class="contrast-icon text-rose">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
-                </div>
-                <div class="contrast-text">
-                  <span class="contrast-label">Corporate Networks:</span>
-                  <p>Exaggerated resumes, vanity self-promotion, endless sales pitches, and surface-level connections.
-                  </p>
-                </div>
-              </div>
-
-              <div class="contrast-row nexgen">
-                <div class="contrast-icon text-emerald">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </div>
-                <div class="contrast-text">
-                  <span class="contrast-label">Time Chart Experience:</span>
-                  <p>Transparent habit velocity scores, direct mentor-mentee pairing, authentic daily execution logs,
-                    and
-                    peer trust.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Card 4: vs Facebook Groups -->
-          <div class="comparison-card">
-            <div class="comparison-card-header">
-              <div class="comparison-platform-tag">
-                <span class="platform-name">Facebook Groups Alternative</span>
-                <span class="platform-arrow">&rarr;</span>
-                <span class="platform-target text-cyan">Time Chart Squads</span>
-              </div>
-              <h3 class="comparison-title">Ranked Battles vs. Inactive Groups</h3>
-            </div>
-
-            <div class="comparison-contrast">
-              <div class="contrast-row legacy">
-                <div class="contrast-icon text-rose">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                  </svg>
-                </div>
-                <div class="contrast-text">
-                  <span class="contrast-label">Traditional Groups:</span>
-                  <p>Cluttered timelines, passive lurkers, toxic comment sections, and commercial data tracking.</p>
-                </div>
-              </div>
-
-              <div class="contrast-row nexgen">
-                <div class="contrast-icon text-emerald">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <polyline points="20 6 9 17 4 12"></polyline>
-                  </svg>
-                </div>
-                <div class="contrast-text">
-                  <span class="contrast-label">Time Chart Experience:</span>
-                  <p>Live head-to-head sprint tournaments, cohort leaderboards, group streak multipliers, and shared
-                    accountability.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <!-- Legal Fair Use Disclaimer Note -->
-        <div class="comparison-disclaimer mt-lg text-center reveal-on-scroll">
-          <p class="text-xs text-muted mb-0">
-            <strong>Legal &amp; Trademark Notice:</strong> All product names, logos, and registered trademarks
-            (including
-            Instagram, WhatsApp, LinkedIn, and Facebook) are the property of their respective owners. Mention of these
-            platforms is strictly for nominative comparative purposes to describe feature paradigms and architecture.
-            Time
-            Chart is an independent product not affiliated with, sponsored by, or endorsed by these entities.
-          </p>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- KNOWLEDGE & COGNITIVE ARCHITECTURE SPOTLIGHT -->
-    <section class="section" id="home-knowledge-spotlight"
-      style="padding-top: var(--space-2xl); padding-bottom: var(--space-2xl);">
-      <div class="container section-content">
-        <div class="card glass-panel-elevated p-xl reveal-on-scroll"
-          style="background: linear-gradient(135deg, rgba(11, 15, 25, 0.92) 0%, rgba(18, 24, 38, 0.88) 100%); border: 1px solid rgba(0, 242, 254, 0.18); border-radius: var(--radius-lg); position: relative; overflow: hidden; box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);">
-          <div
-            style="position: absolute; top: -80px; right: -80px; width: 240px; height: 240px; background: radial-gradient(circle, rgba(0, 242, 254, 0.15) 0%, transparent 70%); pointer-events: none;">
-          </div>
-          <div
-            style="position: absolute; bottom: -80px; left: -80px; width: 240px; height: 240px; background: radial-gradient(circle, rgba(124, 58, 237, 0.15) 0%, transparent 70%); pointer-events: none;">
-          </div>
-
-          <div class="flex-between items-center flex-wrap gap-lg" style="position: relative; z-index: 2;">
-            <div style="max-width: 680px;">
-              <div class="badge badge-violet mb-sm" style="display: inline-flex; align-items: center; gap: 6px;">
-                <span class="pulse-dot text-violet"></span>
-                <span>Cognitive Science &amp; Academic Foundation</span>
-              </div>
-              <h2 class="text-h2 mb-sm" style="font-size: clamp(1.6rem, 2.8vw, 2.2rem);">
-                Knowledge &amp; <span class="text-gradient">Behavioral Research Hub</span>
-              </h2>
-              <p class="text-secondary mb-md" style="font-size: 1.05rem; line-height: 1.6;">
-                Time Chart is built on proven behavioral psychology and best-selling literature: <strong>Atomic
-                  Habits</strong> by James Clear, <strong>The Secret</strong> by Rhonda Byrne, <strong>Deep
-                  Work</strong> by Cal Newport, <strong>Kaizen (1% Rule)</strong>, and <strong>The J-Curve
-                  Effect</strong>.
-              </p>
-
-              <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem;">
-                <span class="badge badge-cyan" style="font-size: 0.8rem; padding: 4px 10px;">Atomic Habits (James
-                  Clear)</span>
-                <span class="badge badge-violet" style="font-size: 0.8rem; padding: 4px 10px;">The Secret (Rhonda
-                  Byrne)</span>
-                <span class="badge badge-emerald" style="font-size: 0.8rem; padding: 4px 10px;">The J-Curve
-                  Effect</span>
-                <span class="badge badge-amber" style="font-size: 0.8rem; padding: 4px 10px;">Kaizen &amp; 1% Law</span>
-                <span class="badge badge-cyan" style="font-size: 0.8rem; padding: 4px 10px;">Flow State
-                  Architecture</span>
-                <span class="badge badge-violet" style="font-size: 0.8rem; padding: 4px 10px;">Academic PDF Paper</span>
-              </div>
-            </div>
-
-            <div style="display: flex; flex-direction: column; gap: 12px; min-width: 220px;">
-              <button type="button" class="btn btn-primary btn-lg btn-shimmer" data-tab-target="knowledge"
-                style="width: 100%; justify-content: center; font-size: 1.05rem; padding: 14px 24px;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
-                </svg>
-                <span>Explore Knowledge Hub</span>
-              </button>
-              <span class="text-xs text-muted text-center">8 Deep Dives &bull; Video Lectures &bull; PDF Research</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. DEDICATED APK DOWNLOAD CENTER -->
+    <!-- 4. DEDICATED APK DOWNLOAD CENTER -->
     <section class="section" id="download-apk-section">
       <div class="container section-content">
 
@@ -1416,11 +1153,11 @@
               <div class="download-specs-grid">
                 <div class="spec-pill">
                   <span class="spec-label">Version</span>
-                  <span class="spec-val">v1.0.0 (Production)</span>
+                  <span class="spec-val">v1.0.0 (Version 1)</span>
                 </div>
                 <div class="spec-pill">
                   <span class="spec-label">Package Size</span>
-                  <span class="spec-val">~28.4 MB</span>
+                  <span class="spec-val">96.2 MB</span>
                 </div>
                 <div class="spec-pill">
                   <span class="spec-label">Target OS</span>
@@ -1489,7 +1226,7 @@
                     class="text-emerald">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                   </svg>
-                  <span>Safe &bull; VirusTotal Verified Clean</span>
+                  <span>Signed Release APK &bull; Official NextGen Build</span>
                 </div>
 
               </div>
@@ -1684,8 +1421,8 @@
                 style="background: rgba(255, 255, 255, 0.04); border-radius: 12px; padding: 10px 14px; border: 1px solid var(--border-subtle);">
                 <div
                   style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px;">
-                  Suite Ecosystem</div>
-                <div style="font-size: 0.92rem; font-weight: 700; color: #a78bfa;">3 Interconnected Apps</div>
+                  Architecture Scope</div>
+                <div style="font-size: 0.92rem; font-weight: 700; color: #a78bfa;">16 Unified Modules</div>
               </div>
             </div>
 
@@ -2047,7 +1784,7 @@
   </div>
 
   <!-- Master Application Script -->
-  <script type="module" src="./src/js/main.js?v=81"></script>
+  <script type="module" src="./src/js/main.js?v=82"></script>
 </body>
 
 </html>

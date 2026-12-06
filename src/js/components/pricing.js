@@ -4,11 +4,11 @@
  * Razorpay Checkout & Supabase server-side payment verification.
  */
 
-import { $, $$ } from '../utils/dom.js';
-import { APP_CONFIG } from '../core/config.js';
-import { APP_LINKS } from '../core/links.js';
-import { toast } from './toast.js';
-import { checkoutModal } from './checkout-modal.js';
+import { $, $$ } from '../utils/dom.js?v=82';
+import { APP_CONFIG } from '../core/config.js?v=82';
+import { APP_LINKS } from '../core/links.js?v=82';
+import { toast } from './toast.js?v=82';
+import { checkoutModal } from './checkout-modal.js?v=82';
 
 export class PricingController {
   constructor() {

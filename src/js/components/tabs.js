@@ -3,14 +3,14 @@
  * Synchronizes tabs, URL hashes, desktop navbar, mobile drawer, and mounts separate page files and module detail views.
  */
 
-import { $, $$, on, addClass, removeClass } from '../utils/dom.js?v=75';
-import { pageLoader } from '../core/page-loader.js?v=81';
-import { PAGE_PATHS, MODULE_NAMES } from '../pages/registry.js?v=79';
-import { accountController } from '../pages/account.js?v=81';
+import { $, $$, on, addClass, removeClass } from '../utils/dom.js?v=82';
+import { pageLoader } from '../core/page-loader.js?v=82';
+import { PAGE_PATHS, MODULE_NAMES } from '../pages/registry.js?v=82';
+import { accountController } from '../pages/account.js?v=82';
 
 export class TabController {
   constructor() {
-    this.primaryTabs = ['home', 'features', 'comparison', 'billing', 'knowledge', 'study', 'terms', 'account'];
+    this.primaryTabs = ['home', 'features', 'comparison', 'billing', 'knowledge', 'study', 'terms', 'account', 'delete-account'];
     this.currentRoute = 'home';
     this.navLinks = $$('[data-tab-target]');
   }
@@ -197,7 +197,7 @@ export class TabController {
           ? 'knowledge'
           : (route === 'privacy'
             ? 'terms'
-            : ((route === 'login' || route === 'signup' || route === 'delete-account') ? 'account' : route)));
+            : ((route === 'login' || route === 'signup') ? 'account' : route)));
 
     // 3. Update Nav Link Active States (Desktop & Mobile)
     this.navLinks = $$('[data-tab-target]');
