@@ -3,7 +3,7 @@
  * Manages video previews on feature cards (hover to play, theater mode lightbox).
  */
 
-import { tabController } from './tabs.js?v=83';
+import { tabController } from './tabs.js?v=84';
 
 export class FeatureVideoController {
   constructor() {

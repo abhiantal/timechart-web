@@ -3,16 +3,16 @@
  * Dynamically fetches and mounts dedicated page files into index.html shell.
  */
 
-import { $ } from '../utils/dom.js?v=83';
-import { scrollReveal } from '../utils/animation.js?v=83';
-import { pricingController } from '../components/pricing.js?v=83';
-import { homeController } from '../pages/home.js?v=83';
-import { comparisonController } from '../pages/comparison.js?v=83';
-import { termsController } from '../pages/terms.js?v=83';
-import { accountController } from '../pages/account.js?v=83';
-import { deleteAccountController } from '../pages/delete-account.js?v=83';
-import { knowledgeController } from '../pages/knowledge.js?v=83';
-import { PAGE_PATHS, PAGE_TITLES } from '../pages/registry.js?v=83';
+import { $ } from '../utils/dom.js?v=84';
+import { scrollReveal } from '../utils/animation.js?v=84';
+import { pricingController } from '../components/pricing.js?v=84';
+import { homeController } from '../pages/home.js?v=84';
+import { comparisonController } from '../pages/comparison.js?v=84';
+import { termsController } from '../pages/terms.js?v=84';
+import { accountController } from '../pages/account.js?v=84';
+import { deleteAccountController } from '../pages/delete-account.js?v=84';
+import { knowledgeController } from '../pages/knowledge.js?v=84';
+import { PAGE_PATHS, PAGE_TITLES } from '../pages/registry.js?v=84';
 
 class PageLoader {
   constructor() {

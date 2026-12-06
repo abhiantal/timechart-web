@@ -61,16 +61,14 @@ export const APP_LINKS = {
   // ============================================================================
 
   /**
-   * [USED IN]: "Download for Android" CTA buttons in Navbar, Hero section, and Footer.
-   * [WHY]: Direct routing to Google Play Store listing.
+   * [USED IN]: Store distribution constants (pre-launch placeholders cleared until store URLs are live).
    */
-  playStore: 'https://play.google.com/store/apps/details?id=com.timechart.app',
+  playStore: '',
 
   /**
-   * [USED IN]: "Download on iOS" CTA buttons in Navbar, Hero section, and Footer.
-   * [WHY]: Direct routing to Apple App Store listing.
+   * [USED IN]: Upcoming iOS App Store distribution URL.
    */
-  appStore: 'https://apps.apple.com/app/time-chart-habit-os/id000000000',
+  appStore: '',
 
   // ============================================================================
   // 3. BACKEND APIS & SUPABASE EDGE FUNCTIONS

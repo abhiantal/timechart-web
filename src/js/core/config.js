@@ -57,13 +57,18 @@ export const APP_CONFIG = {
     if (this._envAttempted) return;
     if (this._envPromise) return this._envPromise;
 
+    // Static GitHub Pages never exposes .env; skip probing to prevent 404 noise in console/network
+    if (/\.github\.io$/i.test(window.location.hostname || '')) {
+      this._envAttempted = true;
+      return;
+    }
+
     this._envPromise = (async () => {
       const candidateSet = new Set();
       try {
         candidateSet.add(new URL('./.env', window.location.href).href);
       } catch (_) {}
-      candidateSet.add('./.env');
-      candidateSet.add('/.env');
+      if (candidateSet.size === 0) candidateSet.add('./.env');
 
       for (const envUrl of candidateSet) {
         try {

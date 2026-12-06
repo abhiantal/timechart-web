@@ -4,8 +4,8 @@
  * Uses event delegation for seamless dynamic page combining.
  */
 
-import { $, $$ } from '../utils/dom.js?v=83';
-import { toast } from '../components/toast.js?v=83';
+import { $, $$ } from '../utils/dom.js?v=84';
+import { toast } from '../components/toast.js?v=84';
 
 // Helper for bulletproof clipboard copy with legacy/headless fallback
 async function copyText(text) {
