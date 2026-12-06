@@ -4,8 +4,8 @@
  * Permanent Account Deletion across all 9 storage buckets + delete_own_account RPC.
  */
 
-import { APP_CONFIG } from '../core/config.js?v=82';
-import { toast } from '../components/toast.js?v=82';
+import { APP_CONFIG } from '../core/config.js?v=83';
+import { toast } from '../components/toast.js?v=83';
 import {
   isSupabaseConfigured,
   supabaseHeaders,
@@ -18,7 +18,7 @@ import {
   clearUserStorageBuckets,
   fetchUserProfile,
   refreshSupabaseSession,
-} from '../core/supabase-portal.js?v=82';
+} from '../core/supabase-portal.js?v=83';
 
 export class DeleteAccountController {
   constructor() {

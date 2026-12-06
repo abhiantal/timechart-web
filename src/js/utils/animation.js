@@ -3,7 +3,7 @@
  * Uses IntersectionObserver for performant micro-animations.
  */
 
-import { $$ } from './dom.js?v=82';
+import { $$ } from './dom.js?v=83';
 
 export class ScrollRevealManager {
   constructor(options = {}) {

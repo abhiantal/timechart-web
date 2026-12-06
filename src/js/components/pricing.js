@@ -4,11 +4,11 @@
  * Razorpay Checkout & Supabase server-side payment verification.
  */
 
-import { $, $$ } from '../utils/dom.js?v=82';
-import { APP_CONFIG } from '../core/config.js?v=82';
-import { APP_LINKS } from '../core/links.js?v=82';
-import { toast } from './toast.js?v=82';
-import { checkoutModal } from './checkout-modal.js?v=82';
+import { $, $$ } from '../utils/dom.js?v=83';
+import { APP_CONFIG } from '../core/config.js?v=83';
+import { APP_LINKS } from '../core/links.js?v=83';
+import { toast } from './toast.js?v=83';
+import { checkoutModal } from './checkout-modal.js?v=83';
 
 export class PricingController {
   constructor() {
@@ -196,6 +196,25 @@ export class PricingController {
       localStorage.setItem(APP_CONFIG.storageKeys.userEmail, userEmail);
     }
 
+    const originalText = button.textContent;
+    button.textContent = 'Connecting...';
+    button.disabled = true;
+
+    if (!APP_CONFIG.supabase.url) {
+      await APP_CONFIG.loadEnv();
+    }
+
+    if (!APP_CONFIG.supabase.url && !APP_CONFIG.razorpay.keyId) {
+      toast.show({
+        title: 'Purchase In Android App',
+        message: 'Live web gateway config is inactive on this static host. Open Time Chart on Android -> Billing & Passes for 1-Tap UPI / Play Billing.',
+        duration: 5000,
+      });
+      button.textContent = originalText;
+      button.disabled = false;
+      return;
+    }
+
     // Ensure Razorpay SDK is loaded
     await this.ensureRazorpaySdk();
 
@@ -205,15 +224,9 @@ export class PricingController {
         message: 'Could not load Razorpay payment SDK. Check your internet connection.',
         duration: 4000,
       });
+      button.textContent = originalText;
+      button.disabled = false;
       return;
-    }
-
-    const originalText = button.textContent;
-    button.textContent = 'Connecting...';
-    button.disabled = true;
-
-    if (!APP_CONFIG.supabase.url) {
-      await APP_CONFIG.loadEnv();
     }
 
     try {
@@ -255,8 +268,20 @@ export class PricingController {
       }
 
       // Calculate amount in paise (1 INR = 100 paise)
-      const finalAmount = orderData?.amount || (Math.round(price) * 100);
+      const numericPrice = Number(String(price || '0').replace(/[^0-9.]/g, '')) || 0;
+      const finalAmount = orderData?.amount || (Math.round(numericPrice) * 100);
       const razorpayKey = orderData?.key_id || APP_CONFIG.razorpay.keyId;
+
+      if (!razorpayKey || !finalAmount) {
+        toast.show({
+          title: 'Purchase In Android App',
+          message: 'Online checkout gateway key is not configured on this static host. Complete checkout inside Time Chart Android App -> Billing.',
+          duration: 5000,
+        });
+        button.textContent = originalText;
+        button.disabled = false;
+        return;
+      }
 
       // 2. Open Razorpay Checkout modal
       const options = {

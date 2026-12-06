@@ -4,8 +4,8 @@
  * and payment flow orchestration.
  */
 
-import { APP_CONFIG } from '../core/config.js?v=82';
-import { toast } from './toast.js?v=82';
+import { APP_CONFIG } from '../core/config.js?v=83';
+import { toast } from './toast.js?v=83';
 
 export class CheckoutModalController {
   constructor() {
@@ -146,9 +146,14 @@ export class CheckoutModalController {
         }
       });
 
-      // Start with a clean, empty input so placeholder is visible
+      // Pre-fill cleanly from active signed-in session if available, else blank
       if (inputEl) {
-        inputEl.value = '';
+        let activeEmail = '';
+        try {
+          const sess = JSON.parse(localStorage.getItem('nexgen_supabase_session') || 'null');
+          if (sess?.user?.email) activeEmail = sess.user.email;
+        } catch (_) {}
+        inputEl.value = activeEmail;
       }
 
       const cleanup = () => {

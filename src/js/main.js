@@ -3,17 +3,17 @@
  * Entry point orchestrating core modules, components, tabs, and animations.
  */
 
-import { APP_CONFIG } from './core/config.js?v=82';
-import { themeEngine } from './core/theme.js?v=82';
-import { navbarController } from './components/navbar.js?v=82';
-import { tabController } from './components/tabs.js?v=82';
-import { pricingController } from './components/pricing.js?v=82';
-import { homeController } from './pages/home.js?v=82';
-import { featureVideoController } from './components/features-video.js?v=82';
-import { feedbackModalController } from './components/feedback-modal.js?v=82';
-import { toast } from './components/toast.js?v=82';
-import { scrollReveal } from './utils/animation.js?v=82';
-import { $$ } from './utils/dom.js?v=82';
+import { APP_CONFIG } from './core/config.js?v=83';
+import { themeEngine } from './core/theme.js?v=83';
+import { navbarController } from './components/navbar.js?v=83';
+import { tabController } from './components/tabs.js?v=83';
+import { pricingController } from './components/pricing.js?v=83';
+import { homeController } from './pages/home.js?v=83';
+import { featureVideoController } from './components/features-video.js?v=83';
+import { feedbackModalController } from './components/feedback-modal.js?v=83';
+import { toast } from './components/toast.js?v=83';
+import { scrollReveal } from './utils/animation.js?v=83';
+import { $$ } from './utils/dom.js?v=83';
 
 // Expose on window for runtime and inline interaction
 window.featureVideoController = featureVideoController;
@@ -24,9 +24,9 @@ class NextGenApp {
     this.config = APP_CONFIG;
   }
 
-  async init() {
-    // 0. Load Environment Configuration (.env or window.__ENV__)
-    await this.config.loadEnv();
+  init() {
+    // 0. Kick off non-blocking environment config load immediately
+    this.config.loadEnv();
 
     // 1. Initialize Theme System
     themeEngine.init();
@@ -34,7 +34,7 @@ class NextGenApp {
     // 2. Initialize Navigation and Drawer
     navbarController.init();
 
-    // 3. Initialize Tab Router (Home, Features, Billing, Study, Terms)
+    // 3. Initialize Tab Router (Home, Features, Comparison, Billing, Knowledge, Terms, Account, Delete)
     tabController.init();
 
     // 4. Initialize Home Page Controller (Mockup, APK Download, Contacts)
@@ -58,7 +58,8 @@ class NextGenApp {
     // 10. Initialize Number Counters
     this.initNumberCounters();
 
-    // 11. Console Branding
+    // 11. Signal interactive readiness & Console Branding
+    window.__NEXGEN_APP_READY__ = true;
     this.printBranding();
   }
 

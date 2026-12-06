@@ -35,8 +35,14 @@ export const APP_CONFIG = {
 
   /**
    * Asynchronously loads environment variables without exposing secrets.
+   * Deduplicated across callers so UI boot never stalls or repeats 404 fetches.
    */
+  _envPromise: null,
+  _envAttempted: false,
+
   async loadEnv() {
+    if (this.supabase.url) return;
+
     // 1. Check window.__ENV__ (injected by server / deployment environment)
     if (window.__ENV__ && window.__ENV__.VITE_SUPABASE_URL) {
       this.supabase.url = window.__ENV__.VITE_SUPABASE_URL;
@@ -44,40 +50,50 @@ export const APP_CONFIG = {
       if (window.__ENV__.VITE_RAZORPAY_KEY_ID) {
         this.razorpay.keyId = window.__ENV__.VITE_RAZORPAY_KEY_ID;
       }
+      this._envAttempted = true;
       return;
     }
 
-    // 2. Fetch local .env file in development (works at both root and subpath)
-    const candidatePaths = [];
-    try {
-      candidatePaths.push(new URL('./.env', window.location.href).href);
-    } catch (_) {}
-    candidatePaths.push('./.env', '/.env');
+    if (this._envAttempted) return;
+    if (this._envPromise) return this._envPromise;
 
-    for (const envUrl of candidatePaths) {
+    this._envPromise = (async () => {
+      const candidateSet = new Set();
       try {
-        const response = await fetch(envUrl, { cache: 'no-store' });
-        if (!response.ok) continue;
-        const text = await response.text();
-        if (!text.includes('SUPABASE_URL')) continue;
-        const lines = text.split('\n');
-        for (const line of lines) {
-          const trimmed = line.trim();
-          if (!trimmed || trimmed.startsWith('#')) continue;
-          const [key, ...rest] = trimmed.split('=');
-          const value = rest.join('=').trim().replace(/^["']|["']$/g, '');
-          if (key === 'VITE_SUPABASE_URL' || key === 'SUPABASE_URL') {
-            this.supabase.url = value;
-          } else if (key === 'VITE_SUPABASE_ANON_KEY' || key === 'SUPABASE_ANON_KEY') {
-            this.supabase.anonKey = value;
-          } else if (key === 'VITE_RAZORPAY_KEY_ID' || key === 'RAZORPAY_KEY_ID') {
-            this.razorpay.keyId = value;
+        candidateSet.add(new URL('./.env', window.location.href).href);
+      } catch (_) {}
+      candidateSet.add('./.env');
+      candidateSet.add('/.env');
+
+      for (const envUrl of candidateSet) {
+        try {
+          const response = await fetch(envUrl, { cache: 'no-store' });
+          if (!response.ok) continue;
+          const text = await response.text();
+          if (!text.includes('SUPABASE_URL')) continue;
+          const lines = text.split('\n');
+          for (const line of lines) {
+            const trimmed = line.trim();
+            if (!trimmed || trimmed.startsWith('#')) continue;
+            const [key, ...rest] = trimmed.split('=');
+            const value = rest.join('=').trim().replace(/^["']|["']$/g, '');
+            if (key === 'VITE_SUPABASE_URL' || key === 'SUPABASE_URL') {
+              this.supabase.url = value;
+            } else if (key === 'VITE_SUPABASE_ANON_KEY' || key === 'SUPABASE_ANON_KEY') {
+              this.supabase.anonKey = value;
+            } else if (key === 'VITE_RAZORPAY_KEY_ID' || key === 'RAZORPAY_KEY_ID') {
+              this.razorpay.keyId = value;
+            }
           }
+          if (this.supabase.url) break;
+        } catch (_) {
+          // Continue checking fallback candidate paths
         }
-        if (this.supabase.url) return;
-      } catch (_) {
-        // Continue checking fallback candidate paths
       }
-    }
+      this._envAttempted = true;
+      this._envPromise = null;
+    })();
+
+    return this._envPromise;
   }
 };

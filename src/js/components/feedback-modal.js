@@ -4,9 +4,9 @@
  * Offline queue resilience, and Celebration modal state.
  */
 
-import { APP_CONFIG } from '../core/config.js?v=82';
-import { toast } from './toast.js?v=82';
-import { $ } from '../utils/dom.js?v=82';
+import { APP_CONFIG } from '../core/config.js?v=83';
+import { toast } from './toast.js?v=83';
+import { $ } from '../utils/dom.js?v=83';
 
 class FeedbackModalController {
   constructor() {
@@ -105,32 +105,34 @@ class FeedbackModalController {
      2. Event Bindings
      -------------------------------------------------------------------------- */
   bindTriggers() {
-    // Navbar Trigger Button
-    const navBtn = $('#nav-feedback-btn');
-    if (navBtn) {
-      navBtn.addEventListener('click', () => this.open());
-    }
-
-    // Mobile Drawer Trigger Link
-    const drawerLink = $('#drawer-feedback-link');
-    if (drawerLink) {
-      drawerLink.addEventListener('click', (e) => {
+    // Delegated click handler supports static navbar/drawer/footer AND dynamically mounted views
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#nav-feedback-btn')) {
         e.preventDefault();
-        // Close drawer if open
+        this.open();
+        return;
+      }
+
+      if (e.target.closest('#drawer-feedback-link')) {
+        e.preventDefault();
         const drawer = $('#nav-drawer');
         const backdrop = $('#nav-backdrop');
+        const hamburger = $('#nav-hamburger');
         if (drawer) drawer.classList.remove('open');
-        if (backdrop) backdrop.classList.remove('open');
+        if (backdrop) backdrop.classList.remove('active');
+        if (hamburger) {
+          hamburger.classList.remove('active');
+          hamburger.setAttribute('aria-expanded', 'false');
+        }
+        document.body.style.overflow = '';
         this.open();
-      });
-    }
+        return;
+      }
 
-    // Footer Links
-    document.querySelectorAll('[data-open-feedback]').forEach(el => {
-      el.addEventListener('click', (e) => {
+      if (e.target.closest('[data-open-feedback]')) {
         e.preventDefault();
         this.open();
-      });
+      }
     });
   }
 
@@ -273,10 +275,21 @@ class FeedbackModalController {
     const emailInput = $('#feedback-user-email');
     const nameInput = $('#feedback-user-name');
 
+    let sessUser = null;
+    try {
+      sessUser = JSON.parse(localStorage.getItem('nexgen_supabase_session') || 'null')?.user || null;
+    } catch (_) {}
+
+    if (nameInput && !nameInput.value && sessUser?.user_metadata?.full_name) {
+      nameInput.value = sessUser.user_metadata.full_name;
+    }
+
     if (emailInput && !emailInput.value) {
       const savedEmail = localStorage.getItem(APP_CONFIG.storageKeys.userEmail);
       const savedUserId = localStorage.getItem(APP_CONFIG.storageKeys.userId);
-      if (savedEmail) {
+      if (sessUser?.email) {
+        emailInput.value = sessUser.email;
+      } else if (savedEmail) {
         emailInput.value = savedEmail;
       } else if (savedUserId && savedUserId.includes('@')) {
         emailInput.value = savedUserId;

@@ -3,10 +3,10 @@
  * Synchronizes tabs, URL hashes, desktop navbar, mobile drawer, and mounts separate page files and module detail views.
  */
 
-import { $, $$, on, addClass, removeClass } from '../utils/dom.js?v=82';
-import { pageLoader } from '../core/page-loader.js?v=82';
-import { PAGE_PATHS, MODULE_NAMES } from '../pages/registry.js?v=82';
-import { accountController } from '../pages/account.js?v=82';
+import { $, $$, on, addClass, removeClass } from '../utils/dom.js?v=83';
+import { pageLoader } from '../core/page-loader.js?v=83';
+import { PAGE_PATHS, MODULE_NAMES } from '../pages/registry.js?v=83';
+import { accountController } from '../pages/account.js?v=83';
 
 export class TabController {
   constructor() {
@@ -44,7 +44,7 @@ export class TabController {
         e.target.closest('[data-video-expand]') || 
         e.target.closest('[data-image-expand]') || 
         e.target.closest('.study-media-play-btn') || 
-        e.target.closest('.study-pdf-pill-btn') || 
+        e.target.closest('.study-pdf-pill-btn[href$=".pdf"], .study-pdf-pill-btn[download], .study-pdf-pill-btn[target="_blank"]') || 
         e.target.closest('#theater-modal') ||
         e.target.closest('.video-theater-modal') ||
         e.target.closest('a[download]') ||

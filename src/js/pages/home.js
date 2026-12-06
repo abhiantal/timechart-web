@@ -4,8 +4,8 @@
  * Uses event delegation for seamless dynamic page combining.
  */
 
-import { $, $$ } from '../utils/dom.js?v=82';
-import { toast } from '../components/toast.js?v=82';
+import { $, $$ } from '../utils/dom.js?v=83';
+import { toast } from '../components/toast.js?v=83';
 
 // Helper for bulletproof clipboard copy with legacy/headless fallback
 async function copyText(text) {
@@ -219,8 +219,9 @@ class HomeController {
       });
     });
 
-    // 3. 1-Click Email Copy Handlers
+    // 3. 1-Click Email Copy Handlers (scoped outside Delete Account portal)
     document.addEventListener('click', async (e) => {
+      if (e.target.closest('#delete-account-root')) return;
       const copyTile = e.target.closest('[data-copy-email], [data-copy]');
       if (!copyTile) return;
 
