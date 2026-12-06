@@ -103,6 +103,20 @@
   box-shadow: 0 4px 14px rgba(244, 63, 94, 0.22);
 }
 
+.footer-bottom-tab-account {
+  border-color: rgba(0, 242, 254, 0.35);
+  background: rgba(0, 242, 254, 0.1);
+  color: var(--color-cyan);
+}
+
+.footer-bottom-tab-account:hover,
+.footer-bottom-tab-account.active {
+  background: rgba(0, 242, 254, 0.22);
+  border-color: var(--color-cyan);
+  color: #ffffff;
+  box-shadow: 0 4px 14px rgba(0, 242, 254, 0.22);
+}
+
 [data-theme="light"] .footer-link-danger {
   color: #be123c;
 }
@@ -117,6 +131,19 @@
 [data-theme="light"] .footer-bottom-tab.active {
   background: #e11d48;
   border-color: #e11d48;
+  color: #ffffff;
+}
+
+[data-theme="light"] .footer-bottom-tab-account {
+  background: rgba(2, 132, 199, 0.08);
+  border-color: rgba(2, 132, 199, 0.35);
+  color: #0369a1;
+}
+
+[data-theme="light"] .footer-bottom-tab-account:hover,
+[data-theme="light"] .footer-bottom-tab-account.active {
+  background: #0284c7;
+  border-color: #0284c7;
   color: #ffffff;
 }
 
