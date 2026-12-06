@@ -9,7 +9,7 @@ import { pricingController } from '../components/pricing.js';
 import { homeController } from '../pages/home.js';
 import { comparisonController } from '../pages/comparison.js?v=76';
 import { termsController } from '../pages/terms.js?v=79';
-import { accountController } from '../pages/account.js?v=79';
+import { accountController } from '../pages/account.js?v=81';
 import { PAGE_PATHS, PAGE_TITLES } from '../pages/registry.js?v=79';
 
 class PageLoader {

@@ -1,6 +1,7 @@
 <!-- ====================================================================
-     PAGE: TIME CHART UNIFIED ACCOUNT PORTAL
-     Log In, Sign Up, Clear Data & Google Play Account Deletion Center
+     PAGE: TIME CHART UNIFIED ACCOUNT, ONBOARDING & PROFILE PORTAL
+     Log In, Sign Up + Mandatory Onboarding, Full Member Profile Showcase,
+     Edit Profile, Clear Data & Google Play Account Deletion Center
      ==================================================================== -->
 <section class="section" id="account-portal-root">
   <div class="container container-narrow section-content">
@@ -8,28 +9,28 @@
     <!-- Portal Identity Header (Always Visible Without Sign-In) -->
     <div class="account-hero-card reveal-on-scroll">
       <div class="flex-between mb-sm flex-wrap gap-xs">
-        <span class="badge badge-cyan" style="font-size: 0.75rem;">TIME CHART ACCOUNT &amp; PRIVACY PORTAL</span>
+        <span class="badge badge-cyan" style="font-size: 0.75rem;">TIME CHART ACCOUNT &amp; IDENTITY PORTAL</span>
         <span class="text-xs text-muted font-medium">
           Time Chart v1.0.0 (Version 1 &bull; <code>com.timechart.app</code>) &bull; Updated December 2026 &bull; NextGen Technologies
         </span>
       </div>
 
-      <h1 class="text-h2 mb-xs">Manage Your Time Chart Account</h1>
-      <p class="text-lead text-secondary" style="font-size: 0.98rem; line-height: 1.6;">
-        Use this unified portal for <strong>Time Chart</strong> by <strong>NextGen Technologies</strong> to log in, create an account, reset a password, clear synced app data, or permanently delete your account and associated data.
+      <h1 class="text-h2 mb-xs" id="account-portal-title">Your Time Chart Account &amp; Profile</h1>
+      <p class="text-lead text-secondary" id="account-portal-subtitle" style="font-size: 0.98rem; line-height: 1.6;">
+        Sign in to view and manage your complete Time Chart profile, create a new account with guided onboarding, clear app data, or permanently delete your account.
       </p>
 
       <div class="account-hero-chips">
-        <span class="badge badge-emerald">Instant In-App &amp; Web Deletion</span>
-        <span class="badge badge-cyber">Synced with Android App</span>
+        <span class="badge badge-emerald">Synced with Android App</span>
+        <span class="badge badge-cyber">Guided Profile Onboarding</span>
         <a href="#terms" class="badge badge-cyan" style="text-decoration: none;">Terms &amp; Privacy Policy</a>
       </div>
     </div>
 
-    <!-- Config Status Notice (Only shown if public Supabase URL/key is absent on static host) -->
+    <!-- Config Status Notice (Shown only if public Supabase URL/key is absent on static host) -->
     <div id="account-config-banner" class="account-alert account-alert-warning" hidden role="status">
       <div>
-        <strong>Static Host Configuration Notice:</strong> Live web authentication buttons require public Supabase client settings (<code>VITE_SUPABASE_URL</code> &amp; <code>VITE_SUPABASE_ANON_KEY</code>) to be active on this host. You can still delete your account anytime inside the Android app (<strong>Settings &gt; Danger Zone &gt; Delete Account</strong>) or by email at <code>timechart011@gmail.com</code> below.
+        <strong>Static Host Configuration Notice:</strong> Live web authentication, profile showcase, and onboarding require public Supabase client settings (<code>VITE_SUPABASE_URL</code> &amp; <code>VITE_SUPABASE_ANON_KEY</code>) to be active on this host. You can still delete your account anytime inside the Android app (<strong>Settings &gt; Danger Zone &gt; Delete Account</strong>) or by email at <code>timechart011@gmail.com</code> below.
       </div>
     </div>
 
@@ -46,185 +47,260 @@
       </div>
     </div>
 
-    <!-- Authenticated Session Banner (Visible only when signed in) -->
-    <div id="account-session-card" class="account-session-card reveal-on-scroll" hidden>
-      <div class="account-session-header">
-        <div>
-          <div class="flex items-center gap-xs flex-wrap mb-2xs">
-            <span class="badge badge-emerald">Signed In</span>
-            <span class="badge badge-cyan" id="account-session-tier">Free Tier</span>
-          </div>
-          <h2 class="text-h3" id="account-session-name" style="margin: 4px 0 2px;">Time Chart Member</h2>
-          <p class="text-sm text-secondary" style="margin: 0;">
-            <span id="account-session-email">—</span>
-            <span class="text-muted"> &bull; </span>
-            <span id="account-session-username">@member</span>
-          </p>
-          <p class="text-xs text-muted" style="margin-top: 4px;">
-            User ID: <code id="account-session-id">—</code>
-          </p>
-        </div>
-
-        <div class="account-session-actions">
-          <button type="button" class="btn btn-outline" id="account-signout-btn" style="padding: 8px 16px; font-size: 0.85rem;">
-            Sign Out
-          </button>
-        </div>
-      </div>
-
-      <!-- Password Update Sub-Panel (Shown after clicking a password-reset link) -->
-      <div id="account-recovery-card" class="account-recovery-box" hidden>
-        <h3 class="text-h4 mb-xs">Set a New Account Password</h3>
-        <p class="text-sm text-secondary mb-sm">
-          Enter a new password (minimum 6 characters) for your Time Chart account, then continue or manage deletion below.
-        </p>
-        <form id="account-recovery-form" class="account-form-grid" novalidate>
-          <div class="account-field">
-            <label class="account-label" for="account-recovery-password">New Password</label>
-            <div class="account-input-wrap">
-              <input type="password" id="account-recovery-password" class="account-input" minlength="6" autocomplete="new-password" placeholder="At least 6 characters" required>
-              <button type="button" class="account-eye-btn" data-toggle-password="account-recovery-password" aria-label="Show or hide password">Show</button>
-            </div>
-          </div>
-          <button type="submit" class="btn btn-primary" id="account-recovery-submit-btn">Save New Password</button>
-        </form>
-      </div>
-    </div>
-
-    <!-- Mode Switcher Tabs (All 3 Flows in One Page) -->
-    <div class="terms-filter-bar" id="account-mode-tabs" role="tablist" aria-label="Account portal actions">
-      <button type="button" class="terms-filter-pill active" role="tab" data-account-mode="login" aria-selected="true">Log In</button>
-      <button type="button" class="terms-filter-pill" role="tab" data-account-mode="signup" aria-selected="false">Sign Up</button>
-      <button type="button" class="terms-filter-pill account-pill-danger" role="tab" data-account-mode="delete" aria-selected="false">Delete Account &amp; Data</button>
-    </div>
-
     <!-- Inline Feedback Alert -->
     <div id="account-status-alert" class="account-alert" hidden role="alert" aria-live="polite"></div>
 
     <!-- ================================================================
-         PANEL 1: LOG IN + PASSWORD RECOVERY
+         GUEST SHELL (WHEN NOT SIGNED IN): LOG IN | SIGN UP + ONBOARDING | DELETE
          ================================================================ -->
-    <div id="account-panel-login" class="account-panel-card reveal-on-scroll">
-      <div class="account-panel-header">
-        <div>
-          <h2 class="text-h3 mb-2xs">Log In to Time Chart</h2>
-          <p class="text-sm text-secondary">Sign in with your Time Chart email and password to manage or delete your account.</p>
-        </div>
-        <span class="badge badge-cyan">Encrypted TLS</span>
+    <div id="account-guest-shell">
+      <div class="terms-filter-bar" id="account-mode-tabs" role="tablist" aria-label="Account portal actions">
+        <button type="button" class="terms-filter-pill active" role="tab" data-account-mode="login" aria-selected="true">Log In</button>
+        <button type="button" class="terms-filter-pill" role="tab" data-account-mode="signup" aria-selected="false">Sign Up &amp; Onboard</button>
+        <button type="button" class="terms-filter-pill account-pill-danger" role="tab" data-account-mode="delete" aria-selected="false">Delete Account &amp; Data</button>
       </div>
 
-      <form id="account-login-form" class="account-form" novalidate>
-        <div class="account-field">
-          <label class="account-label" for="account-login-email">Registered Email Address</label>
-          <input type="email" id="account-login-email" class="account-input" autocomplete="email" placeholder="you@example.com" required>
-        </div>
-
-        <div class="account-field">
-          <label class="account-label" for="account-login-password">Password</label>
-          <div class="account-input-wrap">
-            <input type="password" id="account-login-password" class="account-input" autocomplete="current-password" placeholder="Enter your password" required>
-            <button type="button" class="account-eye-btn" data-toggle-password="account-login-password" aria-label="Show or hide password">Show</button>
+      <!-- PANEL 1: LOG IN + PASSWORD RECOVERY -->
+      <div id="account-panel-login" class="account-panel-card reveal-on-scroll">
+        <div class="account-panel-header">
+          <div>
+            <h2 class="text-h3 mb-2xs">Welcome Back to Time Chart</h2>
+            <p class="text-sm text-secondary">Sign in with your Time Chart email and password to view your full profile or manage your account.</p>
           </div>
+          <span class="badge badge-cyan">Encrypted TLS</span>
         </div>
 
-        <div class="account-form-footer">
-          <button type="submit" class="btn btn-primary" id="account-login-submit-btn">Log In</button>
-          <button type="button" class="btn btn-outline" id="account-toggle-reset-btn">Forgot Password / Google Account?</button>
-        </div>
-      </form>
+        <form id="account-login-form" class="account-form" novalidate>
+          <div class="account-field">
+            <label class="account-label" for="account-login-email">Registered Email Address</label>
+            <input type="email" id="account-login-email" class="account-input" autocomplete="email" placeholder="you@example.com" required>
+          </div>
 
-      <!-- Forgot Password / Google Sign-In Password Setup Box -->
-      <div id="account-reset-box" class="account-reset-box" hidden>
-        <h3 class="text-h4 mb-2xs">Send Password Reset / Setup Email</h3>
-        <p class="text-xs text-secondary mb-sm">
-          If you forgot your password or originally created your account via Google Sign-In in the Android app, request a reset email or email <code>timechart011@gmail.com</code> directly from your registered email to request account deletion without signing in.
-        </p>
-        <form id="account-reset-form" class="account-inline-form" novalidate>
-          <input type="email" id="account-reset-email" class="account-input" autocomplete="email" placeholder="Enter your registered email" required>
-          <button type="submit" class="btn btn-secondary" id="account-reset-submit-btn">Send Reset Link</button>
+          <div class="account-field">
+            <label class="account-label" for="account-login-password">Password</label>
+            <div class="account-input-wrap">
+              <input type="password" id="account-login-password" class="account-input" autocomplete="current-password" placeholder="Enter your password" required>
+              <button type="button" class="account-eye-btn" data-toggle-password="account-login-password" aria-label="Show or hide password">Show</button>
+            </div>
+          </div>
+
+          <div class="account-form-footer">
+            <button type="submit" class="btn btn-primary" id="account-login-submit-btn">Log In</button>
+            <button type="button" class="btn btn-outline" id="account-toggle-reset-btn">Forgot Password / Google Account?</button>
+          </div>
         </form>
-      </div>
 
-      <div class="account-panel-switch-row">
-        <span class="text-sm text-secondary">New to Time Chart?</span>
-        <button type="button" class="account-link-btn" data-account-mode="signup">Create a new account &rarr;</button>
-        <span class="text-muted">&bull;</span>
-        <button type="button" class="account-link-btn is-danger" data-account-mode="delete">Delete an account &rarr;</button>
-      </div>
-    </div>
-
-    <!-- ================================================================
-         PANEL 2: SIGN UP
-         ================================================================ -->
-    <div id="account-panel-signup" class="account-panel-card reveal-on-scroll" hidden>
-      <div class="account-panel-header">
-        <div>
-          <h2 class="text-h3 mb-2xs">Create Your Time Chart Account</h2>
-          <p class="text-sm text-secondary">Creates a unified cloud account that works seamlessly across web checkout and the Time Chart Android app.</p>
+        <!-- Forgot Password / Google Sign-In Password Setup Box -->
+        <div id="account-reset-box" class="account-reset-box" hidden>
+          <h3 class="text-h4 mb-2xs">Send Password Reset / Setup Email</h3>
+          <p class="text-xs text-secondary mb-sm">
+            If you forgot your password or created your account via Google Sign-In in the Android app, request a password link or email <code>timechart011@gmail.com</code> directly from your registered email to request account deletion.
+          </p>
+          <form id="account-reset-form" class="account-inline-form" novalidate>
+            <input type="email" id="account-reset-email" class="account-input" autocomplete="email" placeholder="Enter your registered email" required>
+            <button type="submit" class="btn btn-secondary" id="account-reset-submit-btn">Send Reset Link</button>
+          </form>
         </div>
-        <span class="badge badge-emerald">13+ Eligibility</span>
+
+        <div class="account-panel-switch-row">
+          <span class="text-sm text-secondary">New to Time Chart?</span>
+          <button type="button" class="account-link-btn" data-account-mode="signup">Create account &amp; complete onboarding &rarr;</button>
+          <span class="text-muted">&bull;</span>
+          <button type="button" class="account-link-btn is-danger" data-account-mode="delete">Delete an account &rarr;</button>
+        </div>
       </div>
 
-      <form id="account-signup-form" class="account-form" novalidate>
-        <div class="account-grid-2">
-          <div class="account-field">
-            <label class="account-label" for="account-signup-name">Full Name</label>
-            <input type="text" id="account-signup-name" class="account-input" autocomplete="name" placeholder="e.g. Aarav Sharma" maxlength="60" required>
+      <!-- PANEL 2: 3-STEP SIGN UP + PROFILE ONBOARDING WIZARD -->
+      <div id="account-panel-signup" class="account-panel-card reveal-on-scroll" hidden>
+        <div class="account-panel-header">
+          <div>
+            <h2 class="text-h3 mb-2xs">Create Account &amp; Complete Onboarding</h2>
+            <p class="text-sm text-secondary">Every new Time Chart account completes its full profile setup before entering the member dashboard.</p>
           </div>
-          <div class="account-field">
-            <label class="account-label" for="account-signup-username">Username</label>
-            <input type="text" id="account-signup-username" class="account-input" autocomplete="username" placeholder="letters, numbers, underscore (3–30)" minlength="3" maxlength="30" required>
-          </div>
+          <span class="badge badge-emerald" id="signup-step-badge">Step 1 of 3</span>
         </div>
 
-        <div class="account-field">
-          <label class="account-label" for="account-signup-email">Email Address</label>
-          <input type="email" id="account-signup-email" class="account-input" autocomplete="email" placeholder="you@example.com" required>
+        <!-- Visual Onboarding Progress Bar -->
+        <div class="account-stepper" aria-label="Sign up and onboarding steps">
+          <button type="button" class="account-step-pill active" data-signup-step-nav="1">
+            <span class="account-step-num">1</span>
+            <span>Credentials</span>
+          </button>
+          <button type="button" class="account-step-pill" data-signup-step-nav="2">
+            <span class="account-step-num">2</span>
+            <span>Identity &amp; Work</span>
+          </button>
+          <button type="button" class="account-step-pill" data-signup-step-nav="3">
+            <span class="account-step-num">3</span>
+            <span>Photo, Bio &amp; Privacy</span>
+          </button>
         </div>
 
-        <div class="account-grid-2">
-          <div class="account-field">
-            <label class="account-label" for="account-signup-password">Password (Min 6 characters)</label>
-            <div class="account-input-wrap">
-              <input type="password" id="account-signup-password" class="account-input" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required>
-              <button type="button" class="account-eye-btn" data-toggle-password="account-signup-password" aria-label="Show or hide password">Show</button>
+        <form id="account-signup-form" class="account-form" novalidate>
+          <!-- SIGNUP STEP 1: CREDENTIALS -->
+          <div id="signup-step-1" class="account-wizard-pane">
+            <div class="account-grid-2">
+              <div class="account-field">
+                <label class="account-label" for="account-signup-name">Full Name *</label>
+                <input type="text" id="account-signup-name" class="account-input" autocomplete="name" placeholder="e.g. Aarav Sharma" maxlength="50" required>
+              </div>
+              <div class="account-field">
+                <label class="account-label" for="account-signup-username">Username * (3–30 chars)</label>
+                <input type="text" id="account-signup-username" class="account-input" autocomplete="username" placeholder="letters, numbers, underscore" minlength="3" maxlength="30" required>
+              </div>
+            </div>
+
+            <div class="account-field">
+              <label class="account-label" for="account-signup-email">Email Address *</label>
+              <input type="email" id="account-signup-email" class="account-input" autocomplete="email" placeholder="you@example.com" required>
+            </div>
+
+            <div class="account-grid-2">
+              <div class="account-field">
+                <label class="account-label" for="account-signup-password">Password * (Min 6 characters)</label>
+                <div class="account-input-wrap">
+                  <input type="password" id="account-signup-password" class="account-input" autocomplete="new-password" minlength="6" placeholder="At least 6 characters" required>
+                  <button type="button" class="account-eye-btn" data-toggle-password="account-signup-password" aria-label="Show or hide password">Show</button>
+                </div>
+              </div>
+              <div class="account-field">
+                <label class="account-label" for="account-signup-confirm">Confirm Password *</label>
+                <div class="account-input-wrap">
+                  <input type="password" id="account-signup-confirm" class="account-input" autocomplete="new-password" minlength="6" placeholder="Re-enter password" required>
+                  <button type="button" class="account-eye-btn" data-toggle-password="account-signup-confirm" aria-label="Show or hide password">Show</button>
+                </div>
+              </div>
+            </div>
+
+            <label class="account-checkbox-row">
+              <input type="checkbox" id="account-signup-terms" required>
+              <span>
+                I confirm that I am at least <strong>13 years old</strong> (with parental consent if under 18 in India) and agree to the
+                <a href="#terms">Terms of Service &amp; Privacy Policy</a> of <strong>NextGen Technologies</strong>.
+              </span>
+            </label>
+
+            <div class="account-form-footer">
+              <button type="button" class="btn btn-primary" id="signup-next-1-btn">Continue to Profile Info &rarr;</button>
             </div>
           </div>
-          <div class="account-field">
-            <label class="account-label" for="account-signup-confirm">Confirm Password</label>
-            <div class="account-input-wrap">
-              <input type="password" id="account-signup-confirm" class="account-input" autocomplete="new-password" minlength="6" placeholder="Re-enter password" required>
-              <button type="button" class="account-eye-btn" data-toggle-password="account-signup-confirm" aria-label="Show or hide password">Show</button>
+
+          <!-- SIGNUP STEP 2: LOCATION, AFFILIATION & TIMEZONE -->
+          <div id="signup-step-2" class="account-wizard-pane" hidden>
+            <div class="account-grid-2">
+              <div class="account-field">
+                <label class="account-label" for="signup-address">Location / City *</label>
+                <input type="text" id="signup-address" class="account-input" maxlength="200" placeholder="e.g. Bengaluru, India" required>
+              </div>
+              <div class="account-field">
+                <label class="account-label" for="signup-timezone">Timezone</label>
+                <input type="text" id="signup-timezone" class="account-input" maxlength="80" placeholder="Auto-detected from browser">
+              </div>
+            </div>
+
+            <div class="account-field">
+              <span class="account-label">Work &amp; Affiliation *</span>
+              <div class="account-affiliation-chips" id="signup-affiliation-group" role="radiogroup" aria-label="Work and affiliation">
+                <button type="button" class="account-aff-chip active" data-aff-target="signup" data-aff-value="organization">Company / School</button>
+                <button type="button" class="account-aff-chip" data-aff-target="signup" data-aff-value="student">Student</button>
+                <button type="button" class="account-aff-chip" data-aff-target="signup" data-aff-value="freelance">Freelancer</button>
+                <button type="button" class="account-aff-chip" data-aff-target="signup" data-aff-value="creator">Solo Creator</button>
+                <button type="button" class="account-aff-chip" data-aff-target="signup" data-aff-value="individual">Independent / Personal</button>
+              </div>
+            </div>
+
+            <div id="signup-org-fields" class="account-grid-2">
+              <div class="account-field" id="signup-org-name-wrap">
+                <label class="account-label" for="signup-org-name" id="signup-org-name-label">Organization Name</label>
+                <input type="text" id="signup-org-name" class="account-input" maxlength="100" placeholder="Company, University, or Brand">
+              </div>
+              <div class="account-field" id="signup-org-location-wrap">
+                <label class="account-label" for="signup-org-location" id="signup-org-location-label">Organization / Campus Location</label>
+                <input type="text" id="signup-org-location" class="account-input" maxlength="100" placeholder="City, Country, or Remote">
+              </div>
+            </div>
+
+            <div class="account-field">
+              <label class="account-label" for="signup-org-role" id="signup-org-role-label">Your Role / Primary Focus *</label>
+              <input type="text" id="signup-org-role" class="account-input" maxlength="50" placeholder="e.g. Software Engineer, CS Student, UI Designer..." required>
+            </div>
+
+            <div class="account-form-footer">
+              <button type="button" class="btn btn-outline" id="signup-prev-2-btn">&larr; Back</button>
+              <button type="button" class="btn btn-primary" id="signup-next-2-btn">Continue to Photo &amp; Bio &rarr;</button>
             </div>
           </div>
+
+          <!-- SIGNUP STEP 3: AVATAR, BIO, PRIVACY & REFERRAL -->
+          <div id="signup-step-3" class="account-wizard-pane" hidden>
+            <div class="account-avatar-picker-row">
+              <div class="account-avatar-preview-box">
+                <img id="signup-avatar-preview-img" class="account-avatar-img" alt="Selected profile avatar" hidden>
+                <div id="signup-avatar-preview-fallback" class="account-avatar-fallback">TC</div>
+              </div>
+              <div class="account-avatar-controls">
+                <div class="account-label">Profile Picture (Optional)</div>
+                <p class="text-xs text-secondary" style="margin: 2px 0 10px;">
+                  PNG, JPG, or WEBP up to 5 MB. Uploaded securely to your Time Chart cloud avatar bucket.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                  <label class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.84rem; cursor: pointer;">
+                    <span>Choose Photo</span>
+                    <input type="file" id="signup-avatar-file" accept="image/png,image/jpeg,image/webp" hidden>
+                  </label>
+                  <button type="button" class="btn btn-outline" id="signup-avatar-clear-btn" style="padding: 8px 14px; font-size: 0.84rem;" hidden>
+                    Remove
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="account-field">
+              <div class="flex-between">
+                <label class="account-label" for="signup-about">About Me / Bio *</label>
+                <span class="text-xs text-muted" id="signup-about-count">0 / 500</span>
+              </div>
+              <textarea id="signup-about" class="account-textarea" rows="3" maxlength="500" placeholder="Share your key goals, study focus, or what you're building with Time Chart..." required></textarea>
+            </div>
+
+            <div class="account-grid-2">
+              <label class="account-switch-card">
+                <div>
+                  <div class="account-label">Public Profile</div>
+                  <div class="text-xs text-secondary">Allow peers &amp; mentors to discover your profile</div>
+                </div>
+                <input type="checkbox" id="signup-public-toggle" class="account-toggle-input" checked>
+              </label>
+
+              <label class="account-switch-card">
+                <div>
+                  <div class="account-label">Open to Chat</div>
+                  <div class="text-xs text-secondary">Allow direct collaboration &amp; challenge messages</div>
+                </div>
+                <input type="checkbox" id="signup-chat-toggle" class="account-toggle-input" checked>
+              </label>
+            </div>
+
+            <div class="account-field">
+              <label class="account-label" for="signup-referral-code">Friend's Referral Code (Optional)</label>
+              <input type="text" id="signup-referral-code" class="account-input" maxlength="12" placeholder="e.g. K7M2X9 (6-character invite code)">
+            </div>
+
+            <div class="account-form-footer">
+              <button type="button" class="btn btn-outline" id="signup-prev-3-btn">&larr; Back</button>
+              <button type="submit" class="btn btn-primary" id="account-signup-submit-btn">Create Account &amp; Complete Profile</button>
+            </div>
+          </div>
+        </form>
+
+        <div class="account-panel-switch-row">
+          <span class="text-sm text-secondary">Already have a Time Chart account?</span>
+          <button type="button" class="account-link-btn" data-account-mode="login">Log in here &rarr;</button>
         </div>
-
-        <label class="account-checkbox-row">
-          <input type="checkbox" id="account-signup-terms" required>
-          <span>
-            I confirm that I am at least <strong>13 years old</strong> (with parental consent if under 18 in India) and agree to the
-            <a href="#terms">Terms of Service &amp; Privacy Policy</a> of <strong>NextGen Technologies</strong>.
-          </span>
-        </label>
-
-        <div class="account-form-footer">
-          <button type="submit" class="btn btn-primary" id="account-signup-submit-btn">Create Account</button>
-        </div>
-      </form>
-
-      <div class="account-panel-switch-row">
-        <span class="text-sm text-secondary">Already have a Time Chart account?</span>
-        <button type="button" class="account-link-btn" data-account-mode="login">Log in here &rarr;</button>
       </div>
-    </div>
 
-    <!-- ================================================================
-         PANEL 3: DELETE ACCOUNT & CLEAR DATA
-         ================================================================ -->
-    <div id="account-panel-delete" class="account-panel-card reveal-on-scroll" hidden>
-
-      <!-- Guest State inside Delete Account tab -->
-      <div id="account-delete-guest-box">
+      <!-- PANEL 3 (GUEST): DELETE ACCOUNT -->
+      <div id="account-panel-delete" class="account-panel-card reveal-on-scroll" hidden>
         <div class="account-panel-header">
           <div>
             <h2 class="text-h3 mb-2xs">Delete Your Time Chart Account</h2>
@@ -264,54 +340,517 @@
           </div>
         </div>
       </div>
+    </div>
 
-      <!-- Authenticated State inside Delete Account tab -->
-      <div id="account-delete-auth-box" hidden>
+    <!-- ================================================================
+         AUTHENTICATED SHELL (WHEN SIGNED IN)
+         ================================================================ -->
+    <div id="account-auth-shell" hidden>
+
+      <!-- MANDATORY POST-SIGNUP / INCOMPLETE PROFILE ONBOARDING WIZARD -->
+      <div id="account-onboarding-gate" class="account-panel-card reveal-on-scroll" hidden>
         <div class="account-panel-header">
           <div>
-            <h2 class="text-h3 mb-2xs">Account &amp; Data Controls</h2>
+            <div class="flex items-center gap-xs flex-wrap mb-xs">
+              <span class="badge badge-amber">Required Profile Onboarding</span>
+              <span class="badge badge-cyan" id="onboard-email-pill">—</span>
+            </div>
+            <h2 class="text-h3 mb-2xs">Complete Your Time Chart Profile</h2>
             <p class="text-sm text-secondary">
-              Choose whether to clear only your synced data (keeping your account) or permanently delete your entire Time Chart account.
+              Finish your profile details below to unlock your full Time Chart member profile across web and mobile.
             </p>
           </div>
-          <span class="badge badge-rose">Irreversible</span>
-        </div>
-
-        <!-- Optional: Clear All App Data (Keep Account) -->
-        <div class="account-action-subcard mb-md">
-          <div class="flex-between flex-wrap gap-xs mb-xs">
-            <h3 class="text-h4">Clear All App Data (Keep Account Active)</h3>
-            <span class="badge badge-amber text-xs">Keeps Login &amp; Profile</span>
-          </div>
-          <p class="text-sm text-secondary mb-sm">
-            Erases all synced tasks, goals, bucket list items, diary entries, StudyBook notes/PDFs, social posts, chats, notifications, AI history, analytics, and cloud media folders while keeping your login account and profile intact.
-          </p>
-          <div class="account-inline-form">
-            <input type="text" id="account-clear-confirm-input" class="account-input" placeholder='Type CLEAR DATA to confirm' autocomplete="off">
-            <button type="button" class="btn btn-secondary" id="account-clear-data-btn">Clear App Data Only</button>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn btn-outline" id="onboard-delete-shortcut-btn" style="padding: 7px 14px; font-size: 0.82rem; border-color: rgba(225,29,72,0.4); color: var(--color-rose);">Delete Account</button>
+            <button type="button" class="btn btn-outline" id="onboard-signout-btn" style="padding: 7px 14px; font-size: 0.82rem;">Sign Out</button>
           </div>
         </div>
 
-        <!-- Danger Zone: Permanent Account Deletion -->
-        <div class="account-danger-box">
-          <div class="flex-between flex-wrap gap-xs mb-xs">
-            <h3 class="text-h4" style="color: var(--color-rose);">Danger Zone: Permanently Delete Account</h3>
-            <span class="badge badge-rose text-xs">Immediate Full Wipe</span>
+        <form id="account-onboarding-form" class="account-form" novalidate>
+          <div class="account-avatar-picker-row">
+            <div class="account-avatar-preview-box">
+              <img id="onboard-avatar-preview-img" class="account-avatar-img" alt="Profile avatar preview" hidden>
+              <div id="onboard-avatar-preview-fallback" class="account-avatar-fallback">TC</div>
+            </div>
+            <div class="account-avatar-controls">
+              <div class="account-label">Profile Picture</div>
+              <p class="text-xs text-secondary" style="margin: 2px 0 10px;">
+                Upload an avatar photo or keep initials. Syncs immediately with the Android app.
+              </p>
+              <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                <label class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.84rem; cursor: pointer;">
+                  <span>Upload Photo</span>
+                  <input type="file" id="onboard-avatar-file" accept="image/png,image/jpeg,image/webp" hidden>
+                </label>
+                <button type="button" class="btn btn-outline" id="onboard-avatar-clear-btn" style="padding: 8px 14px; font-size: 0.84rem;" hidden>
+                  Remove
+                </button>
+              </div>
+            </div>
           </div>
+
+          <div class="account-grid-2">
+            <div class="account-field">
+              <label class="account-label" for="onboard-display-name">Display Name *</label>
+              <input type="text" id="onboard-display-name" class="account-input" maxlength="50" placeholder="Your full or display name" required>
+            </div>
+            <div class="account-field">
+              <div class="flex-between">
+                <label class="account-label" for="onboard-username">Username * (3–30 chars)</label>
+                <button type="button" class="account-link-btn" id="onboard-check-username-btn" style="font-size: 0.78rem;">Check Availability</button>
+              </div>
+              <input type="text" id="onboard-username" class="account-input" minlength="3" maxlength="30" placeholder="letters, numbers, underscore" required>
+              <div id="onboard-username-feedback" class="text-xs" style="min-height: 16px;"></div>
+              <div id="onboard-username-suggestions" class="account-suggestion-row" hidden></div>
+            </div>
+          </div>
+
+          <div class="account-grid-2">
+            <div class="account-field">
+              <label class="account-label" for="onboard-address">Location / City *</label>
+              <input type="text" id="onboard-address" class="account-input" maxlength="200" placeholder="e.g. Bengaluru, India" required>
+            </div>
+            <div class="account-field">
+              <label class="account-label" for="onboard-timezone">Timezone</label>
+              <input type="text" id="onboard-timezone" class="account-input" maxlength="80" placeholder="Asia/Kolkata">
+            </div>
+          </div>
+
+          <div class="account-field">
+            <span class="account-label">Work &amp; Affiliation *</span>
+            <div class="account-affiliation-chips" id="onboard-affiliation-group" role="radiogroup" aria-label="Onboarding affiliation">
+              <button type="button" class="account-aff-chip active" data-aff-target="onboard" data-aff-value="organization">Company / School</button>
+              <button type="button" class="account-aff-chip" data-aff-target="onboard" data-aff-value="student">Student</button>
+              <button type="button" class="account-aff-chip" data-aff-target="onboard" data-aff-value="freelance">Freelancer</button>
+              <button type="button" class="account-aff-chip" data-aff-target="onboard" data-aff-value="creator">Solo Creator</button>
+              <button type="button" class="account-aff-chip" data-aff-target="onboard" data-aff-value="individual">Independent / Personal</button>
+            </div>
+          </div>
+
+          <div id="onboard-org-fields" class="account-grid-2">
+            <div class="account-field">
+              <label class="account-label" for="onboard-org-name" id="onboard-org-name-label">Organization Name</label>
+              <input type="text" id="onboard-org-name" class="account-input" maxlength="100" placeholder="Company, University, or Brand">
+            </div>
+            <div class="account-field">
+              <label class="account-label" for="onboard-org-location" id="onboard-org-location-label">Organization / Campus Location</label>
+              <input type="text" id="onboard-org-location" class="account-input" maxlength="100" placeholder="City, Country, or Remote">
+            </div>
+          </div>
+
+          <div class="account-field">
+            <label class="account-label" for="onboard-org-role" id="onboard-org-role-label">Your Role / Primary Focus *</label>
+            <input type="text" id="onboard-org-role" class="account-input" maxlength="50" placeholder="e.g. Software Engineer, CS Student, Product Lead" required>
+          </div>
+
+          <div class="account-field">
+            <div class="flex-between">
+              <label class="account-label" for="onboard-about">About Me / Bio *</label>
+              <span class="text-xs text-muted" id="onboard-about-count">0 / 500</span>
+            </div>
+            <textarea id="onboard-about" class="account-textarea" rows="3" maxlength="500" placeholder="Tell others about your goals, habits, and focus..." required></textarea>
+          </div>
+
+          <div class="account-grid-2">
+            <label class="account-switch-card">
+              <div>
+                <div class="account-label">Public Profile</div>
+                <div class="text-xs text-secondary">Anyone on Time Chart can view your profile</div>
+              </div>
+              <input type="checkbox" id="onboard-public-toggle" class="account-toggle-input" checked>
+            </label>
+
+            <label class="account-switch-card">
+              <div>
+                <div class="account-label">Open to Chat</div>
+                <div class="text-xs text-secondary">Allow peers to message you</div>
+              </div>
+              <input type="checkbox" id="onboard-chat-toggle" class="account-toggle-input" checked>
+            </label>
+          </div>
+
+          <div class="account-field">
+            <label class="account-label" for="onboard-referral-code">Referral Code (Optional)</label>
+            <input type="text" id="onboard-referral-code" class="account-input" maxlength="12" placeholder="6-character friend referral code (optional)">
+          </div>
+
+          <div class="account-form-footer">
+            <button type="submit" class="btn btn-primary" id="onboard-submit-btn">Complete Onboarding &amp; Open Profile</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- AUTHENTICATED MEMBER DASHBOARD (WHEN ONBOARDING IS COMPLETE OR MANAGING ACCOUNT) -->
+      <div id="account-member-dashboard" hidden>
+        <!-- Password Update Sub-Panel (Shown after clicking password-reset link) -->
+        <div id="account-recovery-card" class="account-panel-card mb-lg" hidden>
+          <h3 class="text-h4 mb-xs">Set a New Account Password</h3>
           <p class="text-sm text-secondary mb-sm">
-            Permanently deletes your Time Chart login credentials, profile, avatar, cloud storage files across all 9 buckets, tasks, goals, diary, StudyBook notes, social posts, chats, call logs, AI history, analytics, and app purchase history links.
+            Enter a new password (minimum 6 characters) for your Time Chart account.
           </p>
+          <form id="account-recovery-form" class="account-inline-form" novalidate>
+            <div class="account-input-wrap" style="flex: 1 1 240px;">
+              <input type="password" id="account-recovery-password" class="account-input" minlength="6" autocomplete="new-password" placeholder="New password (min 6 chars)" required>
+              <button type="button" class="account-eye-btn" data-toggle-password="account-recovery-password" aria-label="Show or hide password">Show</button>
+            </div>
+            <button type="submit" class="btn btn-primary" id="account-recovery-submit-btn">Save New Password</button>
+          </form>
+        </div>
 
-          <label class="account-checkbox-row mb-sm">
-            <input type="checkbox" id="account-delete-ack">
-            <span>I understand that deleting my Time Chart account is permanent and cannot be undone.</span>
-          </label>
+        <!-- Member Navigation Tabs -->
+        <div class="terms-filter-bar" id="member-tab-bar" role="tablist" aria-label="Member account sections">
+          <button type="button" class="terms-filter-pill active" role="tab" data-member-tab="profile" aria-selected="true">My Profile</button>
+          <button type="button" class="terms-filter-pill" role="tab" data-member-tab="edit" aria-selected="false">Edit Profile</button>
+          <button type="button" class="terms-filter-pill account-pill-danger" role="tab" data-member-tab="security" aria-selected="false">Security &amp; Delete Account</button>
+        </div>
 
-          <div class="account-inline-form">
-            <input type="text" id="account-delete-confirm-input" class="account-input" placeholder='Type DELETE to confirm' autocomplete="off">
-            <button type="button" class="btn account-btn-danger" id="account-delete-submit-btn">
-              Permanently Delete My Account
-            </button>
+        <!-- TAB 1: BEAUTIFUL COMPLETE USER PROFILE SHOWCASE -->
+        <div id="member-pane-profile">
+          <div class="profile-showcase-card reveal-on-scroll">
+            <div class="profile-cover-banner">
+              <div class="profile-cover-actions">
+                <button type="button" class="btn btn-secondary" id="profile-edit-quick-btn" style="padding: 7px 14px; font-size: 0.82rem;">Edit Profile</button>
+                <button type="button" class="btn btn-outline" id="account-signout-btn" style="padding: 7px 14px; font-size: 0.82rem;">Sign Out</button>
+              </div>
+            </div>
+
+            <div class="profile-header-body">
+              <div class="profile-avatar-ring">
+                <img id="profile-view-avatar-img" class="profile-avatar-img" alt="Profile portrait" hidden>
+                <div id="profile-view-avatar-fallback" class="profile-avatar-fallback">TC</div>
+              </div>
+
+              <div class="profile-identity-main">
+                <div class="profile-name-row">
+                  <h2 class="text-h2" id="profile-view-name" style="margin: 0; font-size: clamp(1.5rem, 2.5vw, 2rem);">Time Chart Member</h2>
+                  <span class="badge badge-cyan" id="profile-view-tier-badge">FREE TIER</span>
+                  <span class="badge badge-amber" id="profile-view-badge-pill" hidden>Badge</span>
+                  <span class="badge badge-emerald" id="profile-view-onboarding-badge">Onboarded</span>
+                </div>
+
+                <div class="profile-handle-row">
+                  <button type="button" class="profile-handle-copy-btn" id="profile-copy-username-btn" title="Click to copy username">
+                    <span id="profile-view-username">@member</span>
+                    <span class="profile-copy-hint">Copy</span>
+                  </button>
+                  <span class="text-muted">&bull;</span>
+                  <span class="text-sm text-secondary" id="profile-view-email">—</span>
+                </div>
+
+                <div class="profile-status-pills">
+                  <span class="profile-mini-pill" id="profile-view-affiliation-pill">Independent</span>
+                  <span class="profile-mini-pill" id="profile-view-visibility-pill">Public Profile</span>
+                  <span class="profile-mini-pill" id="profile-view-chat-pill">Open to Chat</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 KPI Stats Bento Row -->
+            <div class="profile-stats-grid">
+              <div class="profile-stat-tile">
+                <div class="profile-stat-value" id="profile-stat-score">0</div>
+                <div class="profile-stat-label">Habit Score (XP)</div>
+              </div>
+              <div class="profile-stat-tile">
+                <div class="profile-stat-value" id="profile-stat-rank">—</div>
+                <div class="profile-stat-label">Global Rank</div>
+              </div>
+              <div class="profile-stat-tile">
+                <div class="profile-stat-value" id="profile-stat-followers">0 / 0</div>
+                <div class="profile-stat-label">Followers / Following</div>
+              </div>
+              <div class="profile-stat-tile">
+                <div class="profile-stat-value" id="profile-stat-activity">0 / 0</div>
+                <div class="profile-stat-label">Posts / Battles</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Complete Profile Data Grid (All UserProfile Fields) -->
+          <div class="profile-details-grid">
+            <!-- Card A: Bio, Location & Identity -->
+            <article class="profile-detail-card">
+              <div class="profile-detail-card-head">
+                <h3 class="text-h4">About &amp; Location</h3>
+                <span class="badge badge-cyber text-xs">Identity</span>
+              </div>
+              <div class="profile-bio-box" id="profile-view-about">No bio added yet.</div>
+              <dl class="profile-kv-list">
+                <div class="profile-kv-row">
+                  <dt>Location / Address</dt>
+                  <dd id="profile-view-address">Not set</dd>
+                </div>
+                <div class="profile-kv-row">
+                  <dt>Timezone</dt>
+                  <dd id="profile-view-timezone">Not set</dd>
+                </div>
+                <div class="profile-kv-row">
+                  <dt>User ID</dt>
+                  <dd class="profile-kv-code-wrap">
+                    <code id="profile-view-userid">—</code>
+                    <button type="button" class="profile-inline-copy" id="profile-copy-userid-btn">Copy</button>
+                  </dd>
+                </div>
+              </dl>
+            </article>
+
+            <!-- Card B: Work & Organizational Affiliation -->
+            <article class="profile-detail-card">
+              <div class="profile-detail-card-head">
+                <h3 class="text-h4">Work &amp; Affiliation</h3>
+                <span class="badge badge-cyan text-xs" id="profile-view-org-type-badge">Profile</span>
+              </div>
+              <dl class="profile-kv-list">
+                <div class="profile-kv-row">
+                  <dt>Affiliation Mode</dt>
+                  <dd id="profile-view-aff-mode">—</dd>
+                </div>
+                <div class="profile-kv-row">
+                  <dt>Organization / School</dt>
+                  <dd id="profile-view-org-name">—</dd>
+                </div>
+                <div class="profile-kv-row">
+                  <dt>Role / Specialty</dt>
+                  <dd id="profile-view-org-role">—</dd>
+                </div>
+                <div class="profile-kv-row">
+                  <dt>Work Location</dt>
+                  <dd id="profile-view-org-location">—</dd>
+                </div>
+              </dl>
+            </article>
+
+            <!-- Card C: Membership, Badges & Referral Program -->
+            <article class="profile-detail-card">
+              <div class="profile-detail-card-head">
+                <h3 class="text-h4">Subscription &amp; Referrals</h3>
+                <a href="#billing" class="badge badge-emerald text-xs" style="text-decoration: none;">Manage Plan &rarr;</a>
+              </div>
+              <dl class="profile-kv-list">
+                <div class="profile-kv-row">
+                  <dt>Subscription Tier</dt>
+                  <dd id="profile-view-tier-detail">Free Tier</dd>
+                </div>
+                <div class="profile-kv-row">
+                  <dt>Subscription Status</dt>
+                  <dd id="profile-view-sub-status">Active</dd>
+                </div>
+                <div class="profile-kv-row">
+                  <dt>Plan Renewal / Expiry</dt>
+                  <dd id="profile-view-sub-expiry">—</dd>
+                </div>
+                <div class="profile-kv-row">
+                  <dt>My Referral Code</dt>
+                  <dd class="profile-kv-code-wrap">
+                    <code id="profile-view-referral-code">Loading...</code>
+                    <button type="button" class="profile-inline-copy" id="profile-copy-referral-btn" hidden>Copy Link</button>
+                  </dd>
+                </div>
+                <div class="profile-kv-row">
+                  <dt>Total Referrals</dt>
+                  <dd id="profile-view-referral-count">0</dd>
+                </div>
+              </dl>
+            </article>
+
+            <!-- Card D: Account Telemetry & Privacy -->
+            <article class="profile-detail-card">
+              <div class="profile-detail-card-head">
+                <h3 class="text-h4">Account &amp; Privacy</h3>
+                <span class="badge badge-cyber text-xs">Telemetry</span>
+              </div>
+              <dl class="profile-kv-list">
+                <div class="profile-kv-row">
+                  <dt>Onboarding Completed</dt>
+                  <dd id="profile-view-onboarding-status">Yes</dd>
+                </div>
+                <div class="profile-kv-row">
+                  <dt>Promoted Communities</dt>
+                  <dd id="profile-view-communities-count">0</dd>
+                </div>
+                <div class="profile-kv-row">
+                  <dt>Member Since</dt>
+                  <dd id="profile-view-created-at">—</dd>
+                </div>
+                <div class="profile-kv-row">
+                  <dt>Last Login</dt>
+                  <dd id="profile-view-last-login">—</dd>
+                </div>
+                <div class="profile-kv-row">
+                  <dt>Last Updated</dt>
+                  <dd id="profile-view-updated-at">—</dd>
+                </div>
+              </dl>
+            </article>
+          </div>
+        </div>
+
+        <!-- TAB 2: FULL EDIT PROFILE FORM -->
+        <div id="member-pane-edit" class="account-panel-card" hidden>
+          <div class="account-panel-header">
+            <div>
+              <h2 class="text-h3 mb-2xs">Edit Profile Details</h2>
+              <p class="text-sm text-secondary">Update your avatar, username, location, affiliation, bio, and privacy controls. Changes sync to your Time Chart app immediately.</p>
+            </div>
+            <span class="badge badge-cyan">Live Cloud Sync</span>
+          </div>
+
+          <form id="account-edit-form" class="account-form" novalidate>
+            <div class="account-avatar-picker-row">
+              <div class="account-avatar-preview-box">
+                <img id="edit-avatar-preview-img" class="account-avatar-img" alt="Profile avatar" hidden>
+                <div id="edit-avatar-preview-fallback" class="account-avatar-fallback">TC</div>
+              </div>
+              <div class="account-avatar-controls">
+                <div class="account-label">Profile Picture</div>
+                <p class="text-xs text-secondary" style="margin: 2px 0 10px;">
+                  Choose a new photo or remove your current avatar.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                  <label class="btn btn-secondary" style="padding: 8px 14px; font-size: 0.84rem; cursor: pointer;">
+                    <span>Change Photo</span>
+                    <input type="file" id="edit-avatar-file" accept="image/png,image/jpeg,image/webp" hidden>
+                  </label>
+                  <button type="button" class="btn btn-outline" id="edit-avatar-clear-btn" style="padding: 8px 14px; font-size: 0.84rem;">
+                    Remove Photo
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="account-grid-2">
+              <div class="account-field">
+                <label class="account-label" for="edit-display-name">Display Name *</label>
+                <input type="text" id="edit-display-name" class="account-input" maxlength="50" required>
+              </div>
+              <div class="account-field">
+                <div class="flex-between">
+                  <label class="account-label" for="edit-username">Username * (3–30 chars)</label>
+                  <button type="button" class="account-link-btn" id="edit-check-username-btn" style="font-size: 0.78rem;">Check Availability</button>
+                </div>
+                <input type="text" id="edit-username" class="account-input" minlength="3" maxlength="30" required>
+                <div id="edit-username-feedback" class="text-xs" style="min-height: 16px;"></div>
+                <div id="edit-username-suggestions" class="account-suggestion-row" hidden></div>
+              </div>
+            </div>
+
+            <div class="account-grid-2">
+              <div class="account-field">
+                <label class="account-label" for="edit-address">Location / Address</label>
+                <input type="text" id="edit-address" class="account-input" maxlength="200" placeholder="City, State, Country">
+              </div>
+              <div class="account-field">
+                <label class="account-label" for="edit-timezone">Timezone</label>
+                <input type="text" id="edit-timezone" class="account-input" maxlength="80" placeholder="Asia/Kolkata">
+              </div>
+            </div>
+
+            <div class="account-field">
+              <span class="account-label">Work &amp; Affiliation</span>
+              <div class="account-affiliation-chips" id="edit-affiliation-group" role="radiogroup" aria-label="Edit affiliation">
+                <button type="button" class="account-aff-chip active" data-aff-target="edit" data-aff-value="organization">Company / School</button>
+                <button type="button" class="account-aff-chip" data-aff-target="edit" data-aff-value="student">Student</button>
+                <button type="button" class="account-aff-chip" data-aff-target="edit" data-aff-value="freelance">Freelancer</button>
+                <button type="button" class="account-aff-chip" data-aff-target="edit" data-aff-value="creator">Solo Creator</button>
+                <button type="button" class="account-aff-chip" data-aff-target="edit" data-aff-value="individual">Independent / Personal</button>
+              </div>
+            </div>
+
+            <div id="edit-org-fields" class="account-grid-2">
+              <div class="account-field">
+                <label class="account-label" for="edit-org-name" id="edit-org-name-label">Organization Name</label>
+                <input type="text" id="edit-org-name" class="account-input" maxlength="100">
+              </div>
+              <div class="account-field">
+                <label class="account-label" for="edit-org-location" id="edit-org-location-label">Organization Location</label>
+                <input type="text" id="edit-org-location" class="account-input" maxlength="100">
+              </div>
+            </div>
+
+            <div class="account-field">
+              <label class="account-label" for="edit-org-role" id="edit-org-role-label">Your Role / Job Title</label>
+              <input type="text" id="edit-org-role" class="account-input" maxlength="50">
+            </div>
+
+            <div class="account-field">
+              <div class="flex-between">
+                <label class="account-label" for="edit-about">About Me / Bio</label>
+                <span class="text-xs text-muted" id="edit-about-count">0 / 500</span>
+              </div>
+              <textarea id="edit-about" class="account-textarea" rows="4" maxlength="500" placeholder="Tell others about yourself..."></textarea>
+            </div>
+
+            <div class="account-grid-2">
+              <label class="account-switch-card">
+                <div>
+                  <div class="account-label">Public Profile</div>
+                  <div class="text-xs text-secondary">Anyone can view your profile</div>
+                </div>
+                <input type="checkbox" id="edit-public-toggle" class="account-toggle-input">
+              </label>
+
+              <label class="account-switch-card">
+                <div>
+                  <div class="account-label">Open to Chat</div>
+                  <div class="text-xs text-secondary">Allow direct messages from peers</div>
+                </div>
+                <input type="checkbox" id="edit-chat-toggle" class="account-toggle-input">
+              </label>
+            </div>
+
+            <div class="account-form-footer">
+              <button type="submit" class="btn btn-primary" id="edit-profile-submit-btn">Save Profile Changes</button>
+              <button type="button" class="btn btn-outline" id="edit-profile-cancel-btn">Back to My Profile</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- TAB 3: SECURITY, CLEAR DATA & PERMANENT ACCOUNT DELETION -->
+        <div id="member-pane-security" class="account-panel-card" hidden>
+          <div class="account-panel-header">
+            <div>
+              <h2 class="text-h3 mb-2xs">Security, Clear Data &amp; Account Deletion</h2>
+              <p class="text-sm text-secondary">
+                Clear synced data while keeping your login, or permanently delete your Time Chart account and all cloud storage files.
+              </p>
+            </div>
+            <span class="badge badge-rose">Danger Zone</span>
+          </div>
+
+          <div class="account-action-subcard mb-md">
+            <div class="flex-between flex-wrap gap-xs mb-xs">
+              <h3 class="text-h4">Clear All App Data (Keep Account Active)</h3>
+              <span class="badge badge-amber text-xs">Keeps Login &amp; Profile</span>
+            </div>
+            <p class="text-sm text-secondary mb-sm">
+              Erases all synced tasks, goals, bucket list items, diary entries, StudyBook notes/PDFs, social posts, chats, notifications, AI history, analytics, and cloud media folders while keeping your login account and profile intact.
+            </p>
+            <div class="account-inline-form">
+              <input type="text" id="account-clear-confirm-input" class="account-input" placeholder='Type CLEAR DATA to confirm' autocomplete="off">
+              <button type="button" class="btn btn-secondary" id="account-clear-data-btn">Clear App Data Only</button>
+            </div>
+          </div>
+
+          <div class="account-danger-box">
+            <div class="flex-between flex-wrap gap-xs mb-xs">
+              <h3 class="text-h4" style="color: var(--color-rose);">Danger Zone: Permanently Delete Account</h3>
+              <span class="badge badge-rose text-xs">Immediate Full Wipe</span>
+            </div>
+            <p class="text-sm text-secondary mb-sm">
+              Permanently deletes your Time Chart login credentials, profile, avatar, cloud storage files across all 9 buckets, tasks, goals, diary, StudyBook notes, social posts, chats, call logs, AI history, analytics, and app purchase history links.
+            </p>
+
+            <label class="account-checkbox-row mb-sm">
+              <input type="checkbox" id="account-delete-ack">
+              <span>I understand that deleting my Time Chart account is permanent and cannot be undone.</span>
+            </label>
+
+            <div class="account-inline-form">
+              <input type="text" id="account-delete-confirm-input" class="account-input" placeholder='Type DELETE to confirm' autocomplete="off">
+              <button type="button" class="btn account-btn-danger" id="account-delete-submit-btn">
+                Permanently Delete My Account
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -340,7 +879,7 @@
             <div class="terms-sublist">
               <div class="terms-subrow">
                 <span class="terms-subcode is-deletion">Web</span>
-                <div><strong>This Web Portal:</strong> Select <strong>Log In</strong> above &rarr; switch to <strong>Delete Account &amp; Data</strong> &rarr; type <code>DELETE</code> &rarr; click <strong>Permanently Delete My Account</strong> (immediate erasure).</div>
+                <div><strong>This Web Portal:</strong> Log in above &rarr; open <strong>Security &amp; Delete Account</strong> &rarr; type <code>DELETE</code> &rarr; click <strong>Permanently Delete My Account</strong> (immediate erasure).</div>
               </div>
               <div class="terms-subrow">
                 <span class="terms-subcode is-deletion">In-App</span>
