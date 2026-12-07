@@ -5,15 +5,15 @@
  * Clear App Data, and Permanent Account Deletion.
  */
 
-import { APP_CONFIG } from '../core/config.js?v=85';
-import { toast } from '../components/toast.js?v=85';
+import { APP_CONFIG } from '../core/config.js?v=86';
+import { toast } from '../components/toast.js?v=86';
 import {
   SESSION_STORAGE_KEY,
   DRAFT_PREFIX,
   loadStoredSession,
   saveStoredSession,
   clearStoredSession,
-} from '../core/supabase-portal.js?v=85';
+} from '../core/supabase-portal.js?v=86';
 
 const AFFILIATION_LABELS = {
   organization: 'Company / School',

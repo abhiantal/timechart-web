@@ -3,7 +3,7 @@
  * Non-intrusive feedback notifications.
  */
 
-import { $ } from '../utils/dom.js?v=85';
+import { $ } from '../utils/dom.js?v=86';
 
 class ToastManager {
   constructor() {

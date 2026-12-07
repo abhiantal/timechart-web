@@ -4,9 +4,9 @@
  * Offline queue resilience, and Celebration modal state.
  */
 
-import { APP_CONFIG } from '../core/config.js?v=85';
-import { toast } from './toast.js?v=85';
-import { $ } from '../utils/dom.js?v=85';
+import { APP_CONFIG } from '../core/config.js?v=86';
+import { toast } from './toast.js?v=86';
+import { $ } from '../utils/dom.js?v=86';
 
 class FeedbackModalController {
   constructor() {
