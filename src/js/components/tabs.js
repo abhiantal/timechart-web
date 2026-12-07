@@ -3,10 +3,10 @@
  * Synchronizes tabs, URL hashes, desktop navbar, mobile drawer, and mounts separate page files and module detail views.
  */
 
-import { $, $$, on, addClass, removeClass } from '../utils/dom.js?v=84';
-import { pageLoader } from '../core/page-loader.js?v=84';
-import { PAGE_PATHS, MODULE_NAMES } from '../pages/registry.js?v=84';
-import { accountController } from '../pages/account.js?v=84';
+import { $, $$, on, addClass, removeClass } from '../utils/dom.js?v=85';
+import { pageLoader } from '../core/page-loader.js?v=85';
+import { PAGE_PATHS, MODULE_NAMES } from '../pages/registry.js?v=85';
+import { accountController } from '../pages/account.js?v=85';
 
 export class TabController {
   constructor() {

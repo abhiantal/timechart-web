@@ -40,9 +40,14 @@ export const APP_LINKS = {
   appDownloadUrl: 'https://abhiantal.github.io/timechart-web/downloads/time-chart.apk',
 
   /**
-   * [USED IN]: Google Play Console, App Store, and direct compliance links.
-   * [WHY]: Unified Terms of Service & Privacy Policy rendered via pages/main/terms.html (#terms).
+   * [USED IN]: Direct compliance links, tab sharing, and Google Play / App Store portals.
+   * [WHY]: Canonical URLs for all main Time Chart SPA tabs and portal destinations.
    */
+  featuresUrl: 'https://abhiantal.github.io/timechart-web/#features',
+  comparisonUrl: 'https://abhiantal.github.io/timechart-web/#comparison',
+  billingUrl: 'https://abhiantal.github.io/timechart-web/#billing',
+  knowledgeUrl: 'https://abhiantal.github.io/timechart-web/#knowledge',
+  researchPaperUrl: 'https://abhiantal.github.io/timechart-web/assets/knowledge/paper.pdf',
   privacyPolicyUrl: 'https://abhiantal.github.io/timechart-web/#terms',
   termsOfServiceUrl: 'https://abhiantal.github.io/timechart-web/#terms',
   accountPortalUrl: 'https://abhiantal.github.io/timechart-web/#account',
@@ -127,26 +132,30 @@ export const APP_LINKS = {
   // ============================================================================
 
   /**
-   * [USED IN]: Navigation tabs, breadcrumbs, and in-page anchor transitions.
-   * [WHY]: Maps directly to single-page navigation states without full page reloads.
+   * [USED IN]: Navigation tabs, breadcrumbs, footer links, and in-page transitions.
+   * [WHY]: Maps directly to every top-level SPA route in `src/js/pages/registry.js` without page reloads.
    */
   tabs: {
     home: '#home',
     features: '#features',
+    comparison: '#comparison',
     billing: '#billing',
     knowledge: '#knowledge',
     terms: '#terms',
+    privacy: '#privacy',
     account: '#account',
+    login: '#login',
+    signup: '#signup',
     deleteAccount: '#delete-account',
   },
 
   // ============================================================================
-  // 6. KNOWLEDGE HUB DEEP-DIVE PAGES
+  // 6. KNOWLEDGE HUB & FEATURE MODULE DEEP-DIVE ROUTES
   // ============================================================================
 
   /**
-   * [USED IN]: Knowledge Hub cards, feature detail readouts, research bibliography.
-   * [WHY]: Direct hash routes to deep-dive research papers on habit architecture.
+   * [USED IN]: Knowledge Hub cards (`pages/main/knowledge.html`) and research bibliography.
+   * [WHY]: Direct hash routes to all 8 Behavioral Science & Academic Research guides.
    */
   knowledgePages: {
     jCurve: '#knowledge/j-curve',
@@ -155,6 +164,31 @@ export const APP_LINKS = {
     kaizen: '#knowledge/kaizen',
     flowState: '#knowledge/flow-state',
     habitStacking: '#knowledge/habit-stacking',
+    theSecret: '#knowledge/the-secret',
+    socialAccountability: '#knowledge/social-accountability',
+  },
+
+  /**
+   * [USED IN]: Features Showcase (`pages/main/features.html`) and Knowledge cross-links.
+   * [WHY]: Canonical hash routes to all 16 Time Chart module & platform detail views.
+   */
+  featureModules: {
+    dayTask: '#features/day-task',
+    weeklyTask: '#features/weekly-task',
+    longGoal: '#features/long-goal',
+    bucket: '#features/bucket',
+    diary: '#features/diary',
+    dashboard: '#features/dashboard',
+    competitions: '#features/competitions',
+    leaderboard: '#features/leaderboard',
+    mentorship: '#features/mentorship',
+    social: '#features/social',
+    chat: '#features/chat',
+    studybook: '#features/studybook',
+    timepromo: '#features/timepromo',
+    ai: '#features/ai',
+    settings: '#features/settings',
+    notifications: '#features/notifications',
   },
 
   // ============================================================================
@@ -162,12 +196,13 @@ export const APP_LINKS = {
   // ============================================================================
 
   /**
-   * Educational YouTube keynotes and lectures embedded in the 5 Study Hub research papers.
-   * Uses privacy-enhanced `youtube-nocookie.com` for embeds to prevent tracking cookies.
+   * Educational YouTube keynotes and lectures linked across the 7 video-backed Knowledge studies.
+   * (The 8th guide, Behavioral Science Research, provides the local demo video & whitepaper PDF.)
+   * Uses privacy-enhanced `youtube-nocookie.com` URLs when embedded.
    */
   studyVideos: {
     /**
-     * [USED IN]: `pages/Knowledge/kaizen.html` (Embed iframe & "Watch Full Video on YouTube" button).
+     * [USED IN]: `pages/Knowledge/continuous-improvement-kaizen.html` ("Watch on YouTube" CTA & local explainer).
      * [WHY]: Explains the Japanese philosophy of Kaizen (small, continuous 1% daily compounding improvement).
      */
     kaizen: {
@@ -178,7 +213,7 @@ export const APP_LINKS = {
     },
 
     /**
-     * [USED IN]: `pages/Knowledge/j-curve.html` (Embed iframe & "Watch on YouTube" button).
+     * [USED IN]: `pages/Knowledge/performance-dip-j-curve.html` ("Watch on YouTube" CTA & local explainer).
      * [WHY]: Explains the J-Curve phenomenon and how to persevere through the initial dip before exponential habit growth.
      */
     jCurve: {
@@ -189,7 +224,7 @@ export const APP_LINKS = {
     },
 
     /**
-     * [USED IN]: `pages/Knowledge/atomic-habits.html` (Embed iframe & "Watch Full Lecture on YouTube" button).
+     * [USED IN]: `pages/Knowledge/day-week-atomic-habits.html` ("Watch on YouTube" CTA & local explainer).
      * [WHY]: Official keynote lecture by James Clear on the 4 Laws of Behavior Change (Make it Obvious, Attractive, Easy, Satisfying).
      */
     atomicHabits: {
@@ -200,8 +235,8 @@ export const APP_LINKS = {
     },
 
     /**
-     * [USED IN]: `pages/Knowledge/flow-state.html` (Embed iframe & "Watch Full TED Talk on YouTube" button).
-     * [WHY]: Renowned TED Talk by psychologist Mihaly Csikszentmihalyi exploring the psychology of optimal experience and flow state.
+     * [USED IN]: `pages/Knowledge/deep-work-flow-state.html` ("Watch on YouTube" CTA & local explainer).
+     * [WHY]: Renowned talk exploring Mihaly Csikszentmihalyi's psychology of optimal experience and flow state.
      */
     flowState: {
       videoId: '8h6IMYRoCZw',
@@ -211,7 +246,7 @@ export const APP_LINKS = {
     },
 
     /**
-     * [USED IN]: `pages/Knowledge/habit-stacking.html` (Embed iframe & "Watch Full TEDx Talk on YouTube" button).
+     * [USED IN]: `pages/Knowledge/habit-stacking-tiny-habits.html` ("Watch on YouTube" CTA & local explainer).
      * [WHY]: Stanford Behavioral Lab's BJ Fogg explaining Tiny Habits and stacking new routines onto existing behavioral anchors.
      */
     habitStacking: {
@@ -222,7 +257,7 @@ export const APP_LINKS = {
     },
 
     /**
-     * [USED IN]: `pages/Knowledge/social-feed-influence.html` (Embed iframe & "Watch Full Lecture on YouTube" button).
+     * [USED IN]: `pages/Knowledge/social-feed-influence.html` ("Watch on YouTube" CTA & local explainer).
      * [WHY]: Dr. Robert Cialdini's seminal work on social proof, commitment, and the 6 principles of influence.
      */
     socialInfluence: {
@@ -233,7 +268,7 @@ export const APP_LINKS = {
     },
 
     /**
-     * [USED IN]: `pages/Knowledge/bucket-list-the-secret.html` (Embed iframe & "Watch Full Lecture on YouTube" button).
+     * [USED IN]: `pages/Knowledge/bucket-list-the-secret.html` ("Watch on YouTube" CTA & local explainer).
      * [WHY]: Rhonda Byrne's framework on creative visualization and the Reticular Activating System (RAS).
      */
     theSecret: {

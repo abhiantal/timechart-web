@@ -4,7 +4,7 @@
  * and keep session state synchronized across tabs.
  */
 
-import { APP_CONFIG } from './config.js?v=84';
+import { APP_CONFIG } from './config.js?v=85';
 
 export const SESSION_STORAGE_KEY = 'nexgen_supabase_session';
 export const DRAFT_PREFIX = 'nexgen_pending_onboarding_';

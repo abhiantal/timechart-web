@@ -6,46 +6,46 @@
 /* ==========================================================================
    1. Base & Tokens
    ========================================================================== */
-@import url('./base/variables.css?v=84');
-@import url('./base/reset.css?v=84');
-@import url('./base/typography.css?v=84');
+@import url('./base/variables.css?v=85');
+@import url('./base/reset.css?v=85');
+@import url('./base/typography.css?v=85');
 
 /* ==========================================================================
    2. Layout Systems
    ========================================================================== */
-@import url('./layout/container.css?v=84');
-@import url('./layout/grid.css?v=84');
-@import url('./layout/section.css?v=84');
+@import url('./layout/container.css?v=85');
+@import url('./layout/grid.css?v=85');
+@import url('./layout/section.css?v=85');
 
 /* ==========================================================================
    3. Components
    ========================================================================== */
-@import url('./components/navbar.css?v=84');
-@import url('./components/button.css?v=84');
-@import url('./components/card.css?v=84');
-@import url('./components/badge.css?v=84');
-@import url('./components/theme-toggle.css?v=84');
-@import url('./components/tabs.css?v=84');
-@import url('./components/pricing-table.css?v=84');
-@import url('./components/checkout-modal.css?v=84');
-@import url('./components/toast.css?v=84');
-@import url('./components/feedback-modal.css?v=84');
-@import url('./components/theater-modal.css?v=84');
-@import url('./components/footer.css?v=84');
+@import url('./components/navbar.css?v=85');
+@import url('./components/button.css?v=85');
+@import url('./components/card.css?v=85');
+@import url('./components/badge.css?v=85');
+@import url('./components/theme-toggle.css?v=85');
+@import url('./components/tabs.css?v=85');
+@import url('./components/pricing-table.css?v=85');
+@import url('./components/checkout-modal.css?v=85');
+@import url('./components/toast.css?v=85');
+@import url('./components/feedback-modal.css?v=85');
+@import url('./components/theater-modal.css?v=85');
+@import url('./components/footer.css?v=85');
 
 /* ==========================================================================
    4. Page-Specific Styles
    ========================================================================== */
-@import url('./pages/home.css?v=84');
-@import url('./pages/features.css?v=84');
-@import url('./pages/billing.css?v=84');
-@import url('./pages/knowledge.css?v=84');
-@import url('./pages/terms.css?v=84');
-@import url('./pages/account.css?v=84');
-@import url('./pages/module-detail.css?v=84');
+@import url('./pages/home.css?v=85');
+@import url('./pages/features.css?v=85');
+@import url('./pages/billing.css?v=85');
+@import url('./pages/knowledge.css?v=85');
+@import url('./pages/terms.css?v=85');
+@import url('./pages/account.css?v=85');
+@import url('./pages/module-detail.css?v=85');
 
 /* ==========================================================================
    5. Utilities & Animations
    ========================================================================== */
-@import url('./utilities/animations.css?v=84');
-@import url('./utilities/helpers.css?v=84');
+@import url('./utilities/animations.css?v=85');
+@import url('./utilities/helpers.css?v=85');

@@ -4,8 +4,8 @@
  * and payment flow orchestration.
  */
 
-import { APP_CONFIG } from '../core/config.js?v=84';
-import { toast } from './toast.js?v=84';
+import { APP_CONFIG } from '../core/config.js?v=85';
+import { toast } from './toast.js?v=85';
 
 export class CheckoutModalController {
   constructor() {
