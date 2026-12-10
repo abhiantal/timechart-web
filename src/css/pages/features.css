@@ -164,6 +164,12 @@
   filter: brightness(0.92) contrast(1.05);
 }
 
+.feature-card-video[src*="settings_ai_overview"],
+.feature-card-video.is-portrait-video {
+  object-fit: contain;
+  background: radial-gradient(circle at center, #0e1628 0%, #060b14 100%);
+}
+
 .feature-module-card:hover .feature-card-video {
   transform: scale(1.04);
   filter: brightness(1) contrast(1.08);

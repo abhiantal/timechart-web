@@ -11,6 +11,7 @@ import { comparisonController } from '../pages/comparison.js?v=86';
 import { termsController } from '../pages/terms.js?v=86';
 import { accountController } from '../pages/account.js?v=86';
 import { deleteAccountController } from '../pages/delete-account.js?v=86';
+import { feedbackController } from '../pages/feedback.js?v=88';
 import { knowledgeController } from '../pages/knowledge.js?v=86';
 import { PAGE_PATHS, PAGE_TITLES } from '../pages/registry.js?v=86';
 
@@ -155,6 +156,8 @@ class PageLoader {
       accountController.init('signup');
     } else if (pageName === 'delete-account') {
       deleteAccountController.init();
+    } else if (pageName === 'feedback') {
+      feedbackController.init();
     }
 
     // Buttery smooth fade-in

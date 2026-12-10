@@ -1,0 +1,275 @@
+<!-- ====================================================================
+     PAGE: TIME CHART FULL-SCREEN FEEDBACK & ROADMAP PORTAL
+     Direct Supabase Cloud Feedback, Module Tagging, Telemetry & Vault Sync
+     ==================================================================== -->
+<section class="section" id="feedback-portal-root">
+  <div class="container section-content feedback-portal-container">
+
+    <!-- Portal Hero (Aligned with Account & Delete Account Pages) -->
+    <div class="account-hero-card feedback-hero-card reveal-on-scroll">
+      <div class="flex-between mb-sm flex-wrap gap-xs">
+        <span class="badge badge-cyan" style="font-size: 0.75rem;">TIME CHART FEEDBACK &amp; IDEAS PORTAL</span>
+        <span class="text-xs text-muted font-medium">
+          Time Chart v1.0.0 (Version 1 &bull; <code>com.timechart.app</code>) &bull; NextGenTechnologies
+        </span>
+      </div>
+
+      <h1 class="text-h2 mb-xs">Share Your Feedback &amp; Shape Time Chart</h1>
+      <p class="text-lead text-secondary" style="font-size: 0.98rem; line-height: 1.6; max-width: 780px;">
+        Report bugs, suggest new module workflows, or review our UI &amp; audio experience. Every submission syncs directly to our Supabase Cloud inbox with zero-data-loss local vault resilience.
+      </p>
+
+      <div class="account-hero-chips">
+        <span class="badge badge-emerald" id="feedback-cloud-chip">
+          <span class="pulse-dot text-emerald" style="width:6px; height:6px; margin-right:6px;"></span>
+          Supabase Cloud Connected
+        </span>
+        <span class="badge badge-violet">Direct Developer Review</span>
+        <a href="#account" class="badge badge-cyan" data-tab-target="account" style="text-decoration: none;">Account &amp; Profile</a>
+        <a href="#delete-account" class="badge badge-rose" data-tab-target="delete-account" style="text-decoration: none;">Delete Account</a>
+        <a href="#features" class="badge badge-amber" data-tab-target="features" style="text-decoration: none;">16 App Modules</a>
+      </div>
+    </div>
+
+    <!-- Main 2-Column Studio Grid -->
+    <div class="feedback-studio-grid">
+
+      <!-- LEFT COLUMN: COMPOSER & RECEIPT -->
+      <div class="account-panel-card feedback-composer-card reveal-on-scroll delay-100">
+
+        <!-- Form View -->
+        <div id="feedback-form-view">
+          <div class="account-panel-header" style="margin-bottom: var(--space-md);">
+            <div>
+              <h2 class="text-h3 mb-2xs">Compose Your Feedback</h2>
+              <p class="text-sm text-secondary">Rate your experience, tag the module or topic, and send straight to our engineering team.</p>
+            </div>
+            <span class="badge badge-cyan">Encrypted HTTPS</span>
+          </div>
+
+          <div class="feedback-page-sections">
+
+            <!-- 1. Star Rating -->
+            <div class="feedback-block">
+              <div class="feedback-section-label">
+                <span>1. Overall Rating</span>
+                <span class="text-xs text-muted" style="text-transform: none;">Tap a star (1–5)</span>
+              </div>
+              <div class="feedback-rating-container">
+                <div class="feedback-stars-row" id="feedback-stars-row" role="radiogroup" aria-label="Star Rating">
+                  <button type="button" class="feedback-star-btn active" data-star-val="1" aria-label="1 star">⭐</button>
+                  <button type="button" class="feedback-star-btn active" data-star-val="2" aria-label="2 stars">⭐</button>
+                  <button type="button" class="feedback-star-btn active" data-star-val="3" aria-label="3 stars">⭐</button>
+                  <button type="button" class="feedback-star-btn active" data-star-val="4" aria-label="4 stars">⭐</button>
+                  <button type="button" class="feedback-star-btn active" data-star-val="5" aria-label="5 stars">⭐</button>
+                </div>
+                <div class="feedback-rating-label" id="feedback-rating-label">🚀 5/5 — Superb! Absolutely Love It!</div>
+              </div>
+            </div>
+
+            <!-- 2. Category Selector -->
+            <div class="feedback-block">
+              <div class="feedback-section-label">
+                <span>2. Feedback Category</span>
+              </div>
+              <div class="feedback-category-grid">
+                <button type="button" class="feedback-cat-pill active" data-category="Feature Request">
+                  <span>💡</span><span>Feature Idea</span>
+                </button>
+                <button type="button" class="feedback-cat-pill" data-category="Bug Report">
+                  <span>🐞</span><span>Bug Report</span>
+                </button>
+                <button type="button" class="feedback-cat-pill" data-category="UI &amp; Design">
+                  <span>🎨</span><span>UI &amp; UX</span>
+                </button>
+                <button type="button" class="feedback-cat-pill" data-category="Performance">
+                  <span>⚡</span><span>Performance</span>
+                </button>
+                <button type="button" class="feedback-cat-pill" data-category="General Feedback">
+                  <span>💬</span><span>General</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. Related Module + Optional Subject -->
+            <div class="account-grid-2">
+              <div class="account-field">
+                <label class="account-label" for="feedback-module-select">3. Related App Area (Optional)</label>
+                <select id="feedback-module-select" class="account-input">
+                  <option value="General App">General App Experience</option>
+                  <option value="Day Task">Day Task</option>
+                  <option value="Weekly Task">Weekly Task</option>
+                  <option value="Long Goal">Long Goal</option>
+                  <option value="Bucket List">Bucket List</option>
+                  <option value="Personal Diary">Personal Diary</option>
+                  <option value="Analytics Dashboard">Analytics Dashboard</option>
+                  <option value="Leaderboard">Leaderboard</option>
+                  <option value="Competitions">Competitions &amp; Battles</option>
+                  <option value="Mentorship">Mentorship Network</option>
+                  <option value="Social Feed">Social Feed</option>
+                  <option value="Chats & Calling">Chats &amp; Calling</option>
+                  <option value="StudyBook & Notes">StudyBook &amp; Notes</option>
+                  <option value="TimePromo & Alarms">TimePromo (Pomodoro &amp; Alarms)</option>
+                  <option value="Nova AI">Nova AI Copilot</option>
+                  <option value="Notifications & TTS">Smart Notifications &amp; TTS</option>
+                  <option value="Settings & Privacy">Settings &amp; Privacy Vault</option>
+                  <option value="Website Portal">Website &amp; Account Portal</option>
+                </select>
+              </div>
+              <div class="account-field">
+                <label class="account-label" for="feedback-subject">Summary Headline (Optional)</label>
+                <input type="text" id="feedback-subject" class="account-input" maxlength="120" placeholder="e.g., Add weekly dark-mode widget or faster export">
+              </div>
+            </div>
+
+            <!-- 4. Quick Topic Tags -->
+            <div class="feedback-block">
+              <div class="feedback-section-label">
+                <span>4. Quick Topics</span>
+                <span class="text-xs text-muted" style="text-transform: none;">Tap to include tags</span>
+              </div>
+              <div class="feedback-tags-row">
+                <button type="button" class="feedback-quick-tag" data-tag-text="Smooth UI">✨ Smooth UI</button>
+                <button type="button" class="feedback-quick-tag" data-tag-text="Dark Theme">🌙 Dark Theme</button>
+                <button type="button" class="feedback-quick-tag" data-tag-text="Fast Sync">⚡ Fast Sync</button>
+                <button type="button" class="feedback-quick-tag" data-tag-text="Audio & TTS">🔊 Audio &amp; TTS</button>
+                <button type="button" class="feedback-quick-tag" data-tag-text="Need Widgets">📱 Widgets</button>
+                <button type="button" class="feedback-quick-tag" data-tag-text="Habit Reminders">⏰ Reminders</button>
+                <button type="button" class="feedback-quick-tag" data-tag-text="StudyBook AI">🧠 StudyBook AI</button>
+                <button type="button" class="feedback-quick-tag" data-tag-text="Clean Architecture">🛡️ Architecture</button>
+              </div>
+            </div>
+
+            <!-- 5. Detailed Message -->
+            <div class="feedback-block">
+              <div class="feedback-section-label">
+                <label for="feedback-message" style="cursor: pointer;">5. Detailed Thoughts *</label>
+                <div class="flex items-center gap-xs">
+                  <span class="feedback-counter" id="feedback-char-counter">0 / 1000</span>
+                  <button type="button" class="feedback-mini-clear-btn" id="feedback-clear-msg-btn" title="Clear message text">Clear</button>
+                </div>
+              </div>
+              <textarea id="feedback-message" class="account-textarea feedback-page-textarea" maxlength="1000" rows="5" placeholder="Describe the feature or workflow you would love to see added to Time Chart..."></textarea>
+            </div>
+
+            <!-- 6. Contact Attribution -->
+            <div class="feedback-block">
+              <div class="feedback-section-label">
+                <span>6. Contact Info</span>
+                <span class="text-xs text-muted" style="text-transform: none;">Auto-filled if signed in &bull; Optional</span>
+              </div>
+              <div class="account-grid-2">
+                <input type="text" id="feedback-user-name" class="account-input" placeholder="Your Name or Handle" autocomplete="name">
+                <input type="email" id="feedback-user-email" class="account-input" placeholder="Email / Time Chart Username" autocomplete="email">
+              </div>
+            </div>
+
+            <!-- 7. Client Telemetry & Submit Bar -->
+            <div class="feedback-telemetry-badge">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <span id="feedback-telemetry-text">Client: Web Browser • Resolution: Auto • App v1.0.0</span>
+            </div>
+
+            <div class="feedback-submit-row">
+              <button type="button" class="feedback-submit-btn" id="feedback-submit-btn">
+                <span>Send Feedback to Cloud</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+              <a href="mailto:timechart011@gmail.com?subject=Time%20Chart%20Feedback" class="btn btn-outline feedback-email-fallback">
+                Email Directly
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Full-Screen Success Confirmation View -->
+        <div id="feedback-success-view" class="feedback-success-view feedback-page-success" hidden>
+          <div class="feedback-success-icon">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h2 class="feedback-success-title">Feedback Received!</h2>
+          <p class="feedback-success-desc">
+            Thank you for helping improve Time Chart. Your submission has been logged with a unique tracking ID below.
+          </p>
+
+          <div class="feedback-receipt-row">
+            <div class="feedback-receipt-box">
+              <span style="opacity: 0.72;">Ref: </span><strong id="feedback-ref-id">TC-FB-XXXXX</strong>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="feedback-copy-ref-btn">Copy Ref ID</button>
+          </div>
+
+          <div id="feedback-status-pill" style="font-size:0.875rem; font-weight:600; display:flex; align-items:center;"></div>
+
+          <div class="feedback-success-actions">
+            <button type="button" class="btn btn-primary" id="feedback-another-btn">Send Another Feedback</button>
+            <a href="#features" class="btn btn-outline" data-tab-target="features">Explore Modules</a>
+            <a href="#home" class="btn btn-outline" data-tab-target="home">Back to Home</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIGHT COLUMN: VAULT HISTORY & COMMITMENTS -->
+      <aside class="feedback-sidebar-stack reveal-on-scroll delay-200">
+
+        <!-- Submitted Feedback History Vault -->
+        <div class="account-panel-card feedback-history-card">
+          <div class="flex-between flex-wrap gap-xs mb-sm">
+            <div>
+              <h3 class="text-h4 mb-2xs">Your Submission Vault</h3>
+              <p class="text-xs text-secondary" style="margin: 0;">Saved locally on this device &amp; auto-synced online.</p>
+            </div>
+            <span class="badge badge-cyan" id="feedback-vault-count">0 saved</span>
+          </div>
+
+          <div class="feedback-vault-toolbar" id="feedback-vault-toolbar" hidden>
+            <button type="button" class="btn btn-outline btn-sm" id="feedback-retry-sync-btn">Retry Pending Sync</button>
+            <button type="button" class="btn btn-outline btn-sm feedback-clear-vault-btn" id="feedback-clear-vault-btn">Clear History</button>
+          </div>
+
+          <div id="feedback-history-list" class="feedback-history-list">
+            <div class="feedback-history-empty">
+              No feedback submitted from this browser yet. Your sent ideas and bug reports will appear here with sync receipts.
+            </div>
+          </div>
+        </div>
+
+        <!-- Engineering Guarantees & Direct Support -->
+        <div class="account-panel-card feedback-support-card">
+          <span class="badge badge-emerald mb-xs">Direct Engineering Loop</span>
+          <h3 class="text-h4 mb-xs">How Your Feedback Is Used</h3>
+          <ul class="feedback-assurance-list">
+            <li>
+              <strong>Bug Reports:</strong> Triaged with your category &amp; browser metadata so reproduction steps reach development fast.
+            </li>
+            <li>
+              <strong>Feature Requests:</strong> Prioritized directly onto upcoming sprints across the 16 Time Chart modules.
+            </li>
+            <li>
+              <strong>Zero Ad Trackers:</strong> Only what you type in this form is stored — no third-party ad analytics.
+            </li>
+          </ul>
+
+          <div class="terms-highlight-note" style="margin-top: var(--space-md);">
+            <strong>Need urgent help or attachments?</strong> Email screenshots or crash logs directly to
+            <a href="mailto:timechart011@gmail.com"><code>timechart011@gmail.com</code></a>
+            <button type="button" class="feedback-inline-copy" id="feedback-copy-support-email">Copy</button>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+
+  </div>
+</section>

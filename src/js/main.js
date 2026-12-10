@@ -9,15 +9,20 @@ import { navbarController } from './components/navbar.js?v=86';
 import { tabController } from './components/tabs.js?v=86';
 import { pricingController } from './components/pricing.js?v=86';
 import { homeController } from './pages/home.js?v=86';
-import { featureVideoController } from './components/features-video.js?v=86';
-import { feedbackModalController } from './components/feedback-modal.js?v=86';
+import { featureVideoController } from './components/features-video.js?v=87';
+import { feedbackController } from './pages/feedback.js?v=88';
 import { toast } from './components/toast.js?v=86';
 import { scrollReveal } from './utils/animation.js?v=86';
 import { $$ } from './utils/dom.js?v=86';
 
 // Expose on window for runtime and inline interaction
 window.featureVideoController = featureVideoController;
-window.feedbackModalController = feedbackModalController;
+window.feedbackController = feedbackController;
+window.feedbackModalController = {
+  open: () => tabController.navigate('feedback', true),
+  close: () => tabController.navigate('home', true),
+  init: () => feedbackController.init(),
+};
 
 class NextGenApp {
   constructor() {
@@ -43,8 +48,9 @@ class NextGenApp {
     // 5. Initialize Billing Pricing Toggle
     pricingController.init();
 
-    // 6. Initialize Cloud Feedback Controller
-    feedbackModalController.init();
+    // 6. Initialize Full-Screen Feedback Portal Hooks & Pending Cloud Sync
+    feedbackController.setupGlobalHooks(() => tabController.navigate('feedback', true));
+    feedbackController.retryPendingVaultSubmissions(false);
 
     // 7. Initialize Feature Card Video Controller (Hover Preview & Theater Mode)
     featureVideoController.init();

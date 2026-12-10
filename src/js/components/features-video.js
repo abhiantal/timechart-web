@@ -1,4 +1,4 @@
-﻿/**
+/**
  * NextGen Component - Features Video Controller
  * Manages video previews on feature cards (hover to play, theater mode lightbox).
  */
@@ -254,6 +254,101 @@ export class FeatureVideoController {
         }
       }
     });
+
+    // 5. Enhance dynamically mounted module galleries with thumbnail rails
+    this.enhanceModuleGalleries();
+    this.observePageGalleries();
+  }
+
+  escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/"/g, '&quot;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  centerThumbInStrip(container, thumbEl) {
+    if (!container || !thumbEl) return;
+    const targetLeft = thumbEl.offsetLeft - (container.clientWidth / 2) + (thumbEl.offsetWidth / 2);
+    container.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+  }
+
+  observePageGalleries() {
+    const mount = document.getElementById('page-mount');
+    if (mount && typeof MutationObserver !== 'undefined') {
+      const observer = new MutationObserver(() => {
+        this.enhanceModuleGalleries();
+      });
+      observer.observe(mount, { childList: true });
+    }
+    window.addEventListener('hashchange', () => {
+      setTimeout(() => this.enhanceModuleGalleries(), 60);
+    });
+  }
+
+  enhanceModuleGalleries() {
+    const cards = document.querySelectorAll('.module-gallery-card');
+    cards.forEach((galleryCard) => {
+      if (galleryCard.querySelector('.gallery-thumb-rail')) return;
+      const slides = Array.from(galleryCard.querySelectorAll('.gallery-slide-img'));
+      if (slides.length <= 1) {
+        galleryCard.classList.add('is-single-slide');
+        return;
+      }
+
+      const activeIdx = Math.max(0, slides.findIndex((img) => img.classList.contains('active')));
+      const rail = document.createElement('div');
+      rail.className = 'gallery-thumb-rail';
+      rail.setAttribute('role', 'tablist');
+      rail.setAttribute('aria-label', 'Module screenshot thumbnails');
+
+      rail.innerHTML = slides.map((img, i) => {
+        const src = this.escapeHtml(img.getAttribute('src') || '');
+        const alt = this.escapeHtml(img.getAttribute('alt') || `Screenshot ${i + 1}`);
+        const num = String(i + 1).padStart(2, '0');
+        return `<button type="button" class="gallery-thumb-btn ${i === activeIdx ? 'active' : ''}" data-slide-to="${i}" aria-label="View screen ${i + 1}: ${alt}"><img src="${src}" alt=""><span>${num}</span></button>`;
+      }).join('');
+
+      const footer = galleryCard.querySelector('.module-media-footer-info');
+      if (footer) {
+        galleryCard.insertBefore(rail, footer);
+      } else {
+        galleryCard.appendChild(rail);
+      }
+      galleryCard.classList.add('has-thumb-rail');
+    });
+  }
+
+  syncGalleryCardState(galleryCard, newIndex) {
+    if (!galleryCard) return;
+    const slides = Array.from(galleryCard.querySelectorAll('.gallery-slide-img'));
+    if (newIndex < 0 || newIndex >= slides.length) return;
+
+    const dots = Array.from(galleryCard.querySelectorAll('.gallery-dot'));
+    const thumbs = Array.from(galleryCard.querySelectorAll('.gallery-thumb-btn'));
+    const rail = galleryCard.querySelector('.gallery-thumb-rail');
+    const counter = galleryCard.querySelector('.gallery-counter-label');
+    const caption = galleryCard.querySelector('.gallery-caption-text');
+    const expandBtn = galleryCard.querySelector('[data-image-expand]');
+
+    slides.forEach((img, i) => img.classList.toggle('active', i === newIndex));
+    dots.forEach((dot, i) => dot.classList.toggle('active', i === newIndex));
+    thumbs.forEach((btn, i) => btn.classList.toggle('active', i === newIndex));
+
+    if (rail && thumbs[newIndex]) {
+      this.centerThumbInStrip(rail, thumbs[newIndex]);
+    }
+    if (counter) counter.textContent = `Image ${newIndex + 1} / ${slides.length}`;
+    const activeSlide = slides[newIndex];
+    if (caption && activeSlide) {
+      const text = activeSlide.getAttribute('data-caption') || activeSlide.getAttribute('alt') || '';
+      caption.innerHTML = `<strong>Screen ${newIndex + 1}:</strong> ${this.escapeHtml(text)}`;
+    }
+    if (expandBtn && activeSlide) {
+      expandBtn.setAttribute('data-image-desc', activeSlide.getAttribute('data-caption') || '');
+      expandBtn.setAttribute('data-image-badge', `IMAGE ${newIndex + 1} OF ${slides.length}`);
+    }
   }
 
   handleGalleryAction(targetEl, e) {
@@ -263,18 +358,14 @@ export class FeatureVideoController {
     const prevBtn = targetEl.closest('.gallery-nav-btn.prev');
     const nextBtn = targetEl.closest('.gallery-nav-btn.next');
     const dotBtn = targetEl.closest('.gallery-dot');
+    const thumbBtn = targetEl.closest('.gallery-thumb-btn');
     const slides = Array.from(galleryCard.querySelectorAll('.gallery-slide-img'));
     if (!slides.length) return false;
-
-    const dots = Array.from(galleryCard.querySelectorAll('.gallery-dot'));
-    const counter = galleryCard.querySelector('.gallery-counter-label');
-    const caption = galleryCard.querySelector('.gallery-caption-text');
-    const expandBtn = galleryCard.querySelector('[data-image-expand]');
 
     let currentIndex = slides.findIndex(img => img.classList.contains('active'));
     if (currentIndex < 0) currentIndex = 0;
 
-    if (prevBtn || nextBtn || dotBtn) {
+    if (prevBtn || nextBtn || dotBtn || thumbBtn) {
       e.preventDefault();
       e.stopPropagation();
       let newIndex = currentIndex;
@@ -282,29 +373,31 @@ export class FeatureVideoController {
         newIndex = (currentIndex - 1 + slides.length) % slides.length;
       } else if (nextBtn) {
         newIndex = (currentIndex + 1) % slides.length;
-      } else if (dotBtn) {
-        const idxAttr = dotBtn.getAttribute('data-slide-to');
+      } else {
+        const triggerBtn = dotBtn || thumbBtn;
+        const idxAttr = triggerBtn.getAttribute('data-slide-to');
         if (idxAttr !== null) newIndex = parseInt(idxAttr, 10);
       }
 
       if (newIndex >= 0 && newIndex < slides.length) {
-        slides.forEach((img, i) => img.classList.toggle('active', i === newIndex));
-        dots.forEach((dot, i) => dot.classList.toggle('active', i === newIndex));
-        if (counter) counter.textContent = `Image ${newIndex + 1} / ${slides.length}`;
-        const activeSlide = slides[newIndex];
-        if (caption && activeSlide) {
-          const text = activeSlide.getAttribute('data-caption') || activeSlide.getAttribute('alt') || '';
-          caption.innerHTML = `<strong>Screen ${newIndex + 1}:</strong> ${text}`;
-        }
-        if (expandBtn && activeSlide) {
-          expandBtn.setAttribute('data-image-desc', activeSlide.getAttribute('data-caption') || '');
-          expandBtn.setAttribute('data-image-badge', `IMAGE ${newIndex + 1} OF ${slides.length}`);
-        }
+        this.syncGalleryCardState(galleryCard, newIndex);
       }
       return true;
     }
 
     return false;
+  }
+
+  resetTheaterGalleryControls(modal) {
+    const prevBtn = modal.querySelector('#theater-gallery-prev');
+    const nextBtn = modal.querySelector('#theater-gallery-next');
+    const strip = modal.querySelector('#theater-gallery-strip');
+    if (prevBtn) prevBtn.style.removeProperty('display');
+    if (nextBtn) nextBtn.style.removeProperty('display');
+    if (strip) {
+      strip.style.removeProperty('display');
+      strip.innerHTML = '';
+    }
   }
 
   openTheater(videoSrc, featureId, featureName, badgeText, descText) {
@@ -315,17 +408,8 @@ export class FeatureVideoController {
     this.theaterGalleryImages = [];
     this.theaterCurrentIndex = 0;
     this.theaterActiveGalleryCard = null;
-    modal.classList.remove('theater-gallery-mode');
-
-    const prevBtn = modal.querySelector('#theater-gallery-prev');
-    const nextBtn = modal.querySelector('#theater-gallery-next');
-    const strip = modal.querySelector('#theater-gallery-strip');
-    if (prevBtn) prevBtn.style.setProperty('display', 'none', 'important');
-    if (nextBtn) nextBtn.style.setProperty('display', 'none', 'important');
-    if (strip) {
-      strip.style.setProperty('display', 'none', 'important');
-      strip.innerHTML = '';
-    }
+    modal.classList.remove('theater-gallery-mode', 'theater-single-image');
+    this.resetTheaterGalleryControls(modal);
 
     const player = modal.querySelector('#theater-video-player');
     const imagePlayer = modal.querySelector('#theater-image-player');
@@ -446,29 +530,21 @@ export class FeatureVideoController {
       imagePlayer.style.setProperty('display', 'block', 'important');
     }
 
-    // Configure gallery navigation buttons & thumbnail strip
-    const prevBtn = modal.querySelector('#theater-gallery-prev');
-    const nextBtn = modal.querySelector('#theater-gallery-next');
+    // Configure gallery navigation buttons & thumbnail strip via CSS classes
     const strip = modal.querySelector('#theater-gallery-strip');
+    this.resetTheaterGalleryControls(modal);
 
     if (this.theaterGalleryImages.length > 1) {
-      if (prevBtn) prevBtn.style.setProperty('display', 'flex', 'important');
-      if (nextBtn) nextBtn.style.setProperty('display', 'flex', 'important');
+      modal.classList.remove('theater-single-image');
       if (strip) {
-        strip.style.setProperty('display', 'flex', 'important');
         strip.innerHTML = this.theaterGalleryImages.map((item, i) => `
-          <button type="button" class="theater-thumb-item ${i === this.theaterCurrentIndex ? 'active' : ''}" data-theater-index="${i}" aria-label="View screenshot ${i + 1}: ${item.alt}">
-            <img src="${item.src}" alt="${item.alt}" loading="lazy">
+          <button type="button" class="theater-thumb-item ${i === this.theaterCurrentIndex ? 'active' : ''}" data-theater-index="${i}" aria-label="View screenshot ${i + 1}: ${this.escapeHtml(item.alt)}">
+            <img src="${this.escapeHtml(item.src)}" alt="${this.escapeHtml(item.alt)}">
           </button>
         `).join('');
       }
     } else {
-      if (prevBtn) prevBtn.style.setProperty('display', 'none', 'important');
-      if (nextBtn) nextBtn.style.setProperty('display', 'none', 'important');
-      if (strip) {
-        strip.style.setProperty('display', 'none', 'important');
-        strip.innerHTML = '';
-      }
+      modal.classList.add('theater-single-image');
     }
 
     // Apply active slide content
@@ -540,30 +616,14 @@ export class FeatureVideoController {
         const isActive = (i === index);
         thumb.classList.toggle('active', isActive);
         if (isActive) {
-          thumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          this.centerThumbInStrip(strip, thumb);
         }
       });
     }
 
     // Synchronize underlying module gallery card on the page if active
     if (this.theaterActiveGalleryCard) {
-      const slides = Array.from(this.theaterActiveGalleryCard.querySelectorAll('.gallery-slide-img'));
-      const dots = Array.from(this.theaterActiveGalleryCard.querySelectorAll('.gallery-dot'));
-      const counter = this.theaterActiveGalleryCard.querySelector('.gallery-counter-label');
-      const caption = this.theaterActiveGalleryCard.querySelector('.gallery-caption-text');
-      const expandBtn = this.theaterActiveGalleryCard.querySelector('[data-image-expand]');
-
-      slides.forEach((img, i) => img.classList.toggle('active', i === index));
-      dots.forEach((dot, i) => dot.classList.toggle('active', i === index));
-      if (counter) counter.textContent = `Image ${index + 1} / ${slides.length}`;
-      if (caption && slides[index]) {
-        const text = slides[index].getAttribute('data-caption') || slides[index].getAttribute('alt') || '';
-        caption.innerHTML = `<strong>Screen ${index + 1}:</strong> ${text}`;
-      }
-      if (expandBtn && slides[index]) {
-        expandBtn.setAttribute('data-image-desc', slides[index].getAttribute('data-caption') || '');
-        expandBtn.setAttribute('data-image-badge', `IMAGE ${index + 1} OF ${slides.length}`);
-      }
+      this.syncGalleryCardState(this.theaterActiveGalleryCard, index);
     }
   }
 
@@ -595,15 +655,7 @@ export class FeatureVideoController {
     this.theaterFeatureId = featureId || '';
 
     // Hide gallery chevrons and strip for single standalone image
-    const prevBtn = modal.querySelector('#theater-gallery-prev');
-    const nextBtn = modal.querySelector('#theater-gallery-next');
-    const strip = modal.querySelector('#theater-gallery-strip');
-    if (prevBtn) prevBtn.style.setProperty('display', 'none', 'important');
-    if (nextBtn) nextBtn.style.setProperty('display', 'none', 'important');
-    if (strip) {
-      strip.style.setProperty('display', 'none', 'important');
-      strip.innerHTML = '';
-    }
+    this.resetTheaterGalleryControls(modal);
 
     // Hide video player completely
     const player = modal.querySelector('#theater-video-player');
@@ -652,8 +704,7 @@ export class FeatureVideoController {
       }
     }
 
-    modal.classList.add('open');
-    modal.classList.remove('theater-gallery-mode');
+    modal.classList.add('open', 'theater-gallery-mode', 'theater-single-image');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
   }
@@ -665,17 +716,8 @@ export class FeatureVideoController {
     this.theaterGalleryImages = [];
     this.theaterCurrentIndex = 0;
     this.theaterActiveGalleryCard = null;
-    modal.classList.remove('theater-gallery-mode');
-
-    const prevBtn = modal.querySelector('#theater-gallery-prev');
-    const nextBtn = modal.querySelector('#theater-gallery-next');
-    const strip = modal.querySelector('#theater-gallery-strip');
-    if (prevBtn) prevBtn.style.setProperty('display', 'none', 'important');
-    if (nextBtn) nextBtn.style.setProperty('display', 'none', 'important');
-    if (strip) {
-      strip.style.setProperty('display', 'none', 'important');
-      strip.innerHTML = '';
-    }
+    modal.classList.remove('theater-gallery-mode', 'theater-single-image');
+    this.resetTheaterGalleryControls(modal);
 
     const player = modal.querySelector('#theater-video-player');
     const imagePlayer = modal.querySelector('#theater-image-player');

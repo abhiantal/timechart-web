@@ -30,19 +30,20 @@
 @import url('./components/checkout-modal.css?v=86');
 @import url('./components/toast.css?v=86');
 @import url('./components/feedback-modal.css?v=86');
-@import url('./components/theater-modal.css?v=86');
+@import url('./components/theater-modal.css?v=87');
 @import url('./components/footer.css?v=86');
 
 /* ==========================================================================
    4. Page-Specific Styles
    ========================================================================== */
 @import url('./pages/home.css?v=86');
-@import url('./pages/features.css?v=86');
+@import url('./pages/features.css?v=88');
 @import url('./pages/billing.css?v=86');
 @import url('./pages/knowledge.css?v=86');
 @import url('./pages/terms.css?v=86');
 @import url('./pages/account.css?v=86');
-@import url('./pages/module-detail.css?v=86');
+@import url('./pages/feedback.css?v=88');
+@import url('./pages/module-detail.css?v=88');
 
 /* ==========================================================================
    5. Utilities & Animations

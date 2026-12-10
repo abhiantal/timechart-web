@@ -17,6 +17,7 @@ export const PAGE_PATHS = {
   signup: './pages/main/account.html',
   'delete-account': './pages/main/delete-account.html',
   'delete-data': './pages/main/delete-account.html',
+  feedback: './pages/main/feedback.html',
 
   // 8 Knowledge / Study Deep-Dive Pages
   'knowledge/bucket-list-the-secret': './pages/Knowledge/bucket-list-the-secret.html',
@@ -85,6 +86,7 @@ export const PAGE_TITLES = {
   signup: 'Sign Up — Time Chart by NextGen Technologies',
   'delete-account': 'Delete Account & Data — Time Chart by NextGenTechnologies',
   'delete-data': 'Delete Data & Account — Time Chart by NextGenTechnologies',
+  feedback: 'Feedback & Feature Requests — Time Chart by NextGen Technologies',
 
   // 8 Knowledge / Study Deep-Dive Titles
   'knowledge/j-curve': 'The J-Curve Effect — Time Chart Research',

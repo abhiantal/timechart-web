@@ -55,6 +55,7 @@ export const APP_LINKS = {
   signupUrl: 'https://abhiantal.github.io/timechart-web/#signup',
   deleteAccountUrl: 'https://abhiantal.github.io/timechart-web/#delete-account',
   deleteDataUrl: 'https://abhiantal.github.io/timechart-web/#delete-data',
+  feedbackUrl: 'https://abhiantal.github.io/timechart-web/#feedback',
 
   /**
    * [USED IN]: Web-to-app deep linking headers and smart app banners.

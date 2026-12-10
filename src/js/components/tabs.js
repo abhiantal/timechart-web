@@ -10,7 +10,7 @@ import { accountController } from '../pages/account.js?v=86';
 
 export class TabController {
   constructor() {
-    this.primaryTabs = ['home', 'features', 'comparison', 'billing', 'knowledge', 'study', 'terms', 'account', 'delete-account'];
+    this.primaryTabs = ['home', 'features', 'comparison', 'billing', 'knowledge', 'study', 'terms', 'account', 'delete-account', 'feedback'];
     this.currentRoute = 'home';
     this.navLinks = $$('[data-tab-target]');
   }
