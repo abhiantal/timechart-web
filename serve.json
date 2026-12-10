@@ -11,6 +11,15 @@
       ]
     },
     {
+      "source": "assets/timepromo/video/time_chart_fgs_media_playback_demo.mp4",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
       "source": ".env*",
       "headers": [
         {
