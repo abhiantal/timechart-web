@@ -161,7 +161,8 @@
   width: 100%;
   height: auto;
   max-height: 620px;
-  object-fit: cover;
+  object-fit: contain;
+  background: #060911;
   position: relative;
   z-index: 1;
   border-radius: var(--radius-2xl);

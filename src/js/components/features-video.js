@@ -199,6 +199,9 @@ export class FeatureVideoController {
 
       // Click anywhere on Module Detail Media Viewport (pages/modules/*.html)
       if (mediaViewport) {
+        if (mediaViewport.dataset.justSwiped && (Date.now() - Number(mediaViewport.dataset.justSwiped)) < 380) {
+          return;
+        }
         e.preventDefault();
         e.stopPropagation();
 
@@ -255,9 +258,117 @@ export class FeatureVideoController {
       }
     });
 
-    // 5. Enhance dynamically mounted module galleries with thumbnail rails
+    // 5. Enhance dynamically mounted module galleries, portrait media, resize fit & touch swipe
     this.enhanceModuleGalleries();
+    this.bindPortraitMediaDetection();
+    this.bindSwipeGestures();
     this.observePageGalleries();
+
+    window.addEventListener('resize', () => {
+      const openModal = document.querySelector('#feature-video-modal.open');
+      if (openModal) this.syncTheaterViewportFit(openModal);
+    });
+  }
+
+  syncTheaterViewportFit(modal) {
+    if (!modal || !modal.classList.contains('open')) return;
+    const header = modal.querySelector('.video-theater-header');
+    const footer = modal.querySelector('.video-theater-footer');
+    const strip = modal.querySelector('#theater-gallery-strip');
+    const stripVisible = strip && getComputedStyle(strip).display !== 'none';
+    const marginY = window.innerWidth <= 640 ? 18 : 30;
+    const chromeH = (header ? header.offsetHeight : 64) +
+                    (footer ? footer.offsetHeight : 80) +
+                    (stripVisible ? strip.offsetHeight : 0) + 6;
+    const availH = Math.max(150, Math.floor(window.innerHeight - marginY - chromeH));
+    modal.style.setProperty('--theater-vp-max-h', `${availH}px`);
+  }
+
+  updateTheaterMediaMetrics(modal, mediaWidth, mediaHeight) {
+    if (!modal || !mediaWidth || !mediaHeight) return;
+    const ratio = mediaWidth / mediaHeight;
+    if (Number.isFinite(ratio) && ratio > 0) {
+      modal.style.setProperty('--theater-media-ratio', ratio.toFixed(4));
+      modal.classList.toggle('is-portrait-theater', mediaHeight > mediaWidth);
+      requestAnimationFrame(() => {
+        this.syncTheaterViewportFit(modal);
+        requestAnimationFrame(() => this.syncTheaterViewportFit(modal));
+      });
+    }
+  }
+
+  bindPortraitMediaDetection() {
+    const videos = document.querySelectorAll('.feature-card-video, .module-media-card video.media-actual-content');
+    videos.forEach((video) => {
+      if (video.dataset.portraitBound === 'true') return;
+      video.dataset.portraitBound = 'true';
+
+      const applyPortraitState = () => {
+        if (!video.videoWidth || !video.videoHeight) return;
+        const isPortrait = video.videoHeight > video.videoWidth;
+        video.classList.toggle('is-portrait-video', isPortrait);
+        video.classList.toggle('is-portrait-media', isPortrait);
+        const cardBox = video.closest('.feature-card-video-box');
+        if (cardBox) cardBox.classList.toggle('has-portrait-video', isPortrait);
+        const frameViewport = video.closest('.media-frame-viewport');
+        if (frameViewport) frameViewport.classList.toggle('has-portrait-media', isPortrait);
+      };
+
+      if (video.readyState >= 1) applyPortraitState();
+      video.addEventListener('loadedmetadata', applyPortraitState);
+    });
+  }
+
+  bindSwipeGestures() {
+    const modalViewport = document.querySelector('#feature-video-modal .video-theater-viewport');
+    if (modalViewport && modalViewport.dataset.swipeBound !== 'true') {
+      modalViewport.dataset.swipeBound = 'true';
+      let startX = 0;
+      let startY = 0;
+      modalViewport.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length === 1) {
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      modalViewport.addEventListener('touchend', (e) => {
+        if (!this.theaterGalleryImages || this.theaterGalleryImages.length <= 1) return;
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          this.stepTheaterGallery(dx < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+    }
+
+    document.querySelectorAll('.module-gallery-card .gallery-viewport').forEach((viewport) => {
+      if (viewport.dataset.swipeBound === 'true') return;
+      viewport.dataset.swipeBound = 'true';
+      let startX = 0;
+      let startY = 0;
+      viewport.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length === 1) {
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      viewport.addEventListener('touchend', (e) => {
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          const galleryCard = viewport.closest('.module-gallery-card');
+          if (!galleryCard) return;
+          const slides = Array.from(galleryCard.querySelectorAll('.gallery-slide-img'));
+          if (slides.length <= 1) return;
+          const activeIdx = Math.max(0, slides.findIndex((s) => s.classList.contains('active')));
+          const nextIdx = (activeIdx + (dx < 0 ? 1 : -1) + slides.length) % slides.length;
+          this.syncGalleryCardState(galleryCard, nextIdx);
+          viewport.dataset.justSwiped = String(Date.now());
+        }
+      }, { passive: true });
+    });
   }
 
   escapeHtml(str) {
@@ -279,11 +390,17 @@ export class FeatureVideoController {
     if (mount && typeof MutationObserver !== 'undefined') {
       const observer = new MutationObserver(() => {
         this.enhanceModuleGalleries();
+        this.bindPortraitMediaDetection();
+        this.bindSwipeGestures();
       });
       observer.observe(mount, { childList: true });
     }
     window.addEventListener('hashchange', () => {
-      setTimeout(() => this.enhanceModuleGalleries(), 60);
+      setTimeout(() => {
+        this.enhanceModuleGalleries();
+        this.bindPortraitMediaDetection();
+        this.bindSwipeGestures();
+      }, 60);
     });
   }
 
@@ -451,6 +568,11 @@ export class FeatureVideoController {
 
     // Show and configure video player
     if (player) {
+      modal.style.setProperty('--theater-media-ratio', '1.7778');
+      modal.classList.remove('is-portrait-theater');
+      player.onloadedmetadata = () => {
+        this.updateTheaterMediaMetrics(modal, player.videoWidth, player.videoHeight);
+      };
       player.classList.remove('theater-media-hidden');
       player.style.setProperty('display', 'block', 'important');
       player.pause();
@@ -470,6 +592,7 @@ export class FeatureVideoController {
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => this.syncTheaterViewportFit(modal));
   }
 
   /**
@@ -575,6 +698,7 @@ export class FeatureVideoController {
     modal.classList.add('theater-gallery-mode');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => this.syncTheaterViewportFit(modal));
   }
 
   setTheaterGalleryIndex(index) {
@@ -593,8 +717,16 @@ export class FeatureVideoController {
     const strip = modal.querySelector('#theater-gallery-strip');
 
     if (imagePlayer) {
+      modal.style.setProperty('--theater-media-ratio', '1.6');
+      modal.classList.remove('is-portrait-theater');
+      imagePlayer.onload = () => {
+        this.updateTheaterMediaMetrics(modal, imagePlayer.naturalWidth, imagePlayer.naturalHeight);
+      };
       imagePlayer.src = current.src;
       imagePlayer.alt = current.alt;
+      if (imagePlayer.complete && imagePlayer.naturalWidth) {
+        this.updateTheaterMediaMetrics(modal, imagePlayer.naturalWidth, imagePlayer.naturalHeight);
+      }
     }
 
     if (badge) {
@@ -675,9 +807,17 @@ export class FeatureVideoController {
 
     // Show image player completely
     if (imagePlayer) {
+      modal.style.setProperty('--theater-media-ratio', '1.6');
+      modal.classList.remove('is-portrait-theater');
+      imagePlayer.onload = () => {
+        this.updateTheaterMediaMetrics(modal, imagePlayer.naturalWidth, imagePlayer.naturalHeight);
+      };
       imagePlayer.src = imageSrc;
       imagePlayer.classList.remove('theater-media-hidden');
       imagePlayer.style.setProperty('display', 'block', 'important');
+      if (imagePlayer.complete && imagePlayer.naturalWidth) {
+        this.updateTheaterMediaMetrics(modal, imagePlayer.naturalWidth, imagePlayer.naturalHeight);
+      }
     }
 
     if (badge) badge.textContent = badgeText || 'UI GALLERY';
@@ -707,6 +847,7 @@ export class FeatureVideoController {
     modal.classList.add('open', 'theater-gallery-mode', 'theater-single-image');
     modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => this.syncTheaterViewportFit(modal));
   }
 
   closeTheater() {
@@ -733,7 +874,9 @@ export class FeatureVideoController {
       imagePlayer.classList.add('theater-media-hidden');
       imagePlayer.style.setProperty('display', 'none', 'important');
     }
-    modal.classList.remove('open');
+    modal.classList.remove('open', 'is-portrait-theater');
+    modal.style.removeProperty('--theater-media-ratio');
+    modal.style.removeProperty('--theater-vp-max-h');
     modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }

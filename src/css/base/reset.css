@@ -17,9 +17,12 @@ html {
   scroll-behavior: smooth;
   font-size: 16px;
   overscroll-behavior-y: none;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
+  position: relative;
   min-height: 100vh;
   line-height: 1.6;
   text-rendering: optimizeLegibility;
@@ -29,7 +32,8 @@ body {
   color: var(--text-primary);
   font-family: var(--font-body);
   transition: background-color var(--transition-base), color var(--transition-base);
-  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
   overscroll-behavior-y: none;
 }
 
