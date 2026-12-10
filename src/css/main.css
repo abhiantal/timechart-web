@@ -20,7 +20,7 @@
 /* ==========================================================================
    3. Components
    ========================================================================== */
-@import url('./components/navbar.css?v=86');
+@import url('./components/navbar.css?v=89');
 @import url('./components/button.css?v=86');
 @import url('./components/card.css?v=86');
 @import url('./components/badge.css?v=86');
@@ -29,7 +29,6 @@
 @import url('./components/pricing-table.css?v=86');
 @import url('./components/checkout-modal.css?v=86');
 @import url('./components/toast.css?v=86');
-@import url('./components/feedback-modal.css?v=86');
 @import url('./components/theater-modal.css?v=87');
 @import url('./components/footer.css?v=86');
 
@@ -42,7 +41,7 @@
 @import url('./pages/knowledge.css?v=86');
 @import url('./pages/terms.css?v=86');
 @import url('./pages/account.css?v=86');
-@import url('./pages/feedback.css?v=88');
+@import url('./pages/feedback.css?v=89');
 @import url('./pages/module-detail.css?v=88');
 
 /* ==========================================================================

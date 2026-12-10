@@ -75,15 +75,6 @@ export class FeedbackController {
         }
       }
     });
-
-    document.addEventListener('click', (e) => {
-      const feedbackTrigger = e.target.closest('#nav-feedback-btn, #drawer-feedback-link, [data-open-feedback]');
-      if (!feedbackTrigger) return;
-      e.preventDefault();
-      if (typeof navigateToFeedback === 'function') {
-        navigateToFeedback();
-      }
-    });
   }
 
   init() {

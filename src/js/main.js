@@ -11,18 +11,12 @@ import { pricingController } from './components/pricing.js?v=86';
 import { homeController } from './pages/home.js?v=86';
 import { featureVideoController } from './components/features-video.js?v=87';
 import { feedbackController } from './pages/feedback.js?v=88';
-import { toast } from './components/toast.js?v=86';
 import { scrollReveal } from './utils/animation.js?v=86';
 import { $$ } from './utils/dom.js?v=86';
 
 // Expose on window for runtime and inline interaction
 window.featureVideoController = featureVideoController;
 window.feedbackController = feedbackController;
-window.feedbackModalController = {
-  open: () => tabController.navigate('feedback', true),
-  close: () => tabController.navigate('home', true),
-  init: () => feedbackController.init(),
-};
 
 class NextGenApp {
   constructor() {
@@ -58,31 +52,12 @@ class NextGenApp {
     // 8. Initialize Scroll Reveal Animations
     scrollReveal.init();
 
-    // 9. Initialize Feature Card Click Handlers
-    this.initFeatureCardHandlers();
-
-    // 10. Initialize Number Counters
+    // 9. Initialize Number Counters
     this.initNumberCounters();
 
-    // 11. Signal interactive readiness & Console Branding
+    // 10. Signal interactive readiness & Console Branding
     window.__NEXGEN_APP_READY__ = true;
     this.printBranding();
-  }
-
-  initFeatureCardHandlers() {
-    document.addEventListener('click', (e) => {
-      // Don't navigate if clicking inside video box or theater expand button
-      if (e.target.closest('.feature-card-video-box') || e.target.closest('[data-video-expand]')) {
-        return;
-      }
-      const card = e.target.closest('[data-feature-card]');
-      if (card) {
-        const featureId = card.getAttribute('data-feature-id');
-        if (featureId) {
-          tabController.navigate(`features/${featureId}`, true);
-        }
-      }
-    });
   }
 
   initNumberCounters() {

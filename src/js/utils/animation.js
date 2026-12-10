@@ -5,7 +5,7 @@
 
 import { $$ } from './dom.js?v=86';
 
-export class ScrollRevealManager {
+class ScrollRevealManager {
   constructor(options = {}) {
     const isMobile = window.innerWidth < 768;
     this.options = {

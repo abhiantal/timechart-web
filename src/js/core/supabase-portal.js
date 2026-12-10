@@ -8,7 +8,7 @@ import { APP_CONFIG } from './config.js?v=86';
 
 export const SESSION_STORAGE_KEY = 'nexgen_supabase_session';
 export const DRAFT_PREFIX = 'nexgen_pending_onboarding_';
-export const DELETION_BUCKETS = [
+const DELETION_BUCKETS = [
   'bucket-media',
   'daily-task-media',
   'weekly-task-media',

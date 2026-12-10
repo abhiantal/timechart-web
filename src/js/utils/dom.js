@@ -34,4 +34,3 @@ export const on = (targets, event, handler, options = {}) => {
  */
 export const addClass = (el, ...classes) => el && el.classList.add(...classes);
 export const removeClass = (el, ...classes) => el && el.classList.remove(...classes);
-export const toggleClass = (el, className, force) => el && el.classList.toggle(className, force);

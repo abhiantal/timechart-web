@@ -3,9 +3,9 @@
  * Synchronizes tabs, URL hashes, desktop navbar, mobile drawer, and mounts separate page files and module detail views.
  */
 
-import { $, $$, on, addClass, removeClass } from '../utils/dom.js?v=86';
+import { $$, on, addClass, removeClass } from '../utils/dom.js?v=86';
 import { pageLoader } from '../core/page-loader.js?v=86';
-import { PAGE_PATHS, MODULE_NAMES } from '../pages/registry.js?v=86';
+import { PAGE_PATHS } from '../pages/registry.js?v=86';
 import { accountController } from '../pages/account.js?v=86';
 
 export class TabController {
@@ -94,9 +94,9 @@ export class TabController {
         }
       }
 
-      // 4. Feature Card Title / Action / Header Click (features.html)
+      // 4. Feature Card Body Click (features.html — ignore video box & theater expand)
       const featureCard = e.target.closest('[data-feature-card]');
-      if (featureCard && (e.target.closest('.feature-module-header') || e.target.closest('.feature-module-title') || e.target.closest('.feature-module-desc') || e.target.closest('.feature-module-action'))) {
+      if (featureCard && !e.target.closest('.feature-card-video-box') && !e.target.closest('[data-video-expand]')) {
         e.preventDefault();
         const featId = featureCard.getAttribute('data-feature-id');
         if (featId) {
@@ -172,26 +172,11 @@ export class TabController {
     // 1. Dynamically load and combine the page file into the mount container
     pageLoader.load(route);
 
-    // 2. Toggle detail page state on body & update breadcrumb
-    const isDetailRoute = route.startsWith('features/');
-    const isKnowledgeDetailRoute = route.startsWith('knowledge/') && route.length > 'knowledge/'.length && route !== 'knowledge';
-    if (isDetailRoute) {
-      document.body.classList.add('is-detail-page');
-      const moduleId = route.replace('features/', '');
-      const moduleName = MODULE_NAMES[moduleId] || moduleId.replace('-', ' ');
-      const bcCurrent = document.getElementById('nav-bc-module-name');
-      if (bcCurrent) {
-        bcCurrent.textContent = moduleName;
-      }
-    } else {
-      document.body.classList.remove('is-detail-page');
-    }
-
-    // 3. Determine Primary Active Tab for Navbar
+    // 2. Determine Primary Active Tab for Navbar
     // If on a sub-route like 'features/day-task' or 'knowledge/atomic-habits', parent tab remains highlighted
-    const primaryActiveTab = isDetailRoute
+    const primaryActiveTab = route.startsWith('features/')
       ? 'features'
-      : isKnowledgeDetailRoute
+      : (route.startsWith('knowledge/') && route.length > 'knowledge/'.length && route !== 'knowledge')
         ? 'knowledge'
         : (route === 'study'
           ? 'knowledge'

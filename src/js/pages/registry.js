@@ -138,22 +138,3 @@ export const PAGE_TITLES = {
   'features/notifications': 'Smart Notifications & Focus Guard — Time Chart Feature'
 };
 
-export const MODULE_NAMES = {
-  'day-task': 'Day Task',
-  'weekly-task': 'Weekly Task',
-  'long-goal': 'Long Goal',
-  'bucket': 'Bucket List',
-  'diary': 'Personal Diary',
-  'dashboard': 'Analytics Dashboard',
-  'competitions': 'Competitions',
-  'leaderboard': 'Leaderboard',
-  'mentorship': 'Mentorship',
-  'social': 'Social Feed',
-  'chat': 'Chat',
-  'studybook': 'StudyBook & Notes',
-  'timepromo': 'TimePromo & Alarms',
-  'ai': 'Nova AI',
-  'settings': 'Settings',
-  'notifications': 'Notifications'
-};
-
