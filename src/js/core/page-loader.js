@@ -5,13 +5,13 @@
 
 import { $ } from '../utils/dom.js?v=86';
 import { scrollReveal } from '../utils/animation.js?v=86';
-import { pricingController } from '../components/pricing.js?v=86';
+import { pricingController } from '../components/pricing.js?v=93';
 import { homeController } from '../pages/home.js?v=86';
 import { comparisonController } from '../pages/comparison.js?v=86';
 import { termsController } from '../pages/terms.js?v=86';
-import { accountController } from '../pages/account.js?v=86';
-import { deleteAccountController } from '../pages/delete-account.js?v=86';
-import { feedbackController } from '../pages/feedback.js?v=88';
+import { accountController } from '../pages/account.js?v=93';
+import { deleteAccountController } from '../pages/delete-account.js?v=93';
+import { feedbackController } from '../pages/feedback.js?v=93';
 import { knowledgeController } from '../pages/knowledge.js?v=86';
 import { PAGE_PATHS, PAGE_TITLES } from '../pages/registry.js?v=86';
 

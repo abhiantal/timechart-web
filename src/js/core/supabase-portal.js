@@ -4,7 +4,7 @@
  * and keep session state synchronized across tabs.
  */
 
-import { APP_CONFIG } from './config.js?v=86';
+import { APP_CONFIG } from './config.js?v=93';
 
 export const SESSION_STORAGE_KEY = 'nexgen_supabase_session';
 export const DRAFT_PREFIX = 'nexgen_pending_onboarding_';
@@ -185,16 +185,50 @@ export async function fetchUserProfile(accessToken, userId) {
  */
 export async function refreshSupabaseSession(refreshToken) {
   if (!refreshToken || !isSupabaseConfigured()) return null;
-  const resp = await fetch(`${APP_CONFIG.supabase.url}/auth/v1/token?grant_type=refresh_token`, {
-    method: 'POST',
-    headers: supabaseHeaders(),
-    body: JSON.stringify({ refresh_token: refreshToken }),
-  });
-  if (!resp.ok) return null;
-  const refreshed = await resp.json();
-  if (refreshed?.access_token && refreshed?.user?.id) {
-    saveStoredSession(refreshed);
-    return refreshed;
-  }
+  try {
+    const resp = await fetch(`${APP_CONFIG.supabase.url}/auth/v1/token?grant_type=refresh_token`, {
+      method: 'POST',
+      headers: supabaseHeaders(),
+      body: JSON.stringify({ refresh_token: refreshToken }),
+    });
+    if (!resp.ok) return null;
+    const refreshed = await resp.json();
+    if (refreshed?.access_token && refreshed?.user?.id) {
+      saveStoredSession(refreshed);
+      return refreshed;
+    }
+  } catch (_) {}
   return null;
+}
+
+/**
+ * Checks whether a JWT access_token is expired or expires within [bufferSeconds].
+ */
+export function jwtExpiresSoon(accessToken, bufferSeconds = 60) {
+  if (!accessToken || typeof accessToken !== 'string') return true;
+  const parts = accessToken.split('.');
+  if (parts.length !== 3) return false;
+  try {
+    let b64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4 !== 0) b64 += '=';
+    const payload = JSON.parse(atob(b64));
+    if (!payload || typeof payload.exp !== 'number') return false;
+    return (payload.exp - bufferSeconds) <= Math.floor(Date.now() / 1000);
+  } catch (_) {
+    return false;
+  }
+}
+
+/**
+ * Returns a stored Supabase session, transparently refreshing an expired
+ * access_token using refresh_token when available.
+ */
+export async function ensureFreshSession() {
+  const current = loadStoredSession();
+  if (!current?.access_token) return null;
+  if (!jwtExpiresSoon(current.access_token)) return current;
+  if (!current.refresh_token) return current;
+  const refreshed = await refreshSupabaseSession(current.refresh_token);
+  if (refreshed?.access_token) return refreshed;
+  return current;
 }

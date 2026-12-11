@@ -4,7 +4,7 @@
  * Permanent Account Deletion across all 9 storage buckets + delete_own_account RPC.
  */
 
-import { APP_CONFIG } from '../core/config.js?v=86';
+import { APP_CONFIG } from '../core/config.js?v=93';
 import { toast } from '../components/toast.js?v=86';
 import {
   isSupabaseConfigured,
@@ -18,7 +18,8 @@ import {
   clearUserStorageBuckets,
   fetchUserProfile,
   refreshSupabaseSession,
-} from '../core/supabase-portal.js?v=86';
+  ensureFreshSession,
+} from '../core/supabase-portal.js?v=93';
 
 export class DeleteAccountController {
   constructor() {
@@ -45,7 +46,7 @@ export class DeleteAccountController {
       return;
     }
 
-    this.session = loadStoredSession();
+    this.session = await ensureFreshSession();
     if (this.session) {
       await this.loadSignedInContext();
     }
@@ -241,6 +242,8 @@ export class DeleteAccountController {
 
     setButtonBusy('del-clear-data-btn', true, 'Clearing Data...', 'Clear App Data Only');
     try {
+      const freshSession = await ensureFreshSession();
+      if (freshSession?.access_token) this.session = freshSession;
       await clearUserStorageBuckets(this.session.access_token, this.session.user?.id, false);
       const rpcResp = await fetch(`${APP_CONFIG.supabase.url}/rest/v1/rpc/clear_user_data`, {
         method: 'POST',
@@ -283,6 +286,8 @@ export class DeleteAccountController {
     setButtonBusy('del-delete-submit-btn', true, 'Deleting Permanently...', 'Permanently Delete My Account');
 
     try {
+      const freshSession = await ensureFreshSession();
+      if (freshSession?.access_token) this.session = freshSession;
       await clearUserStorageBuckets(this.session.access_token, this.session.user?.id, true);
       const rpcResp = await fetch(`${APP_CONFIG.supabase.url}/rest/v1/rpc/delete_own_account`, {
         method: 'POST',
@@ -294,6 +299,13 @@ export class DeleteAccountController {
         this.showAlert('error', await parseSupabaseError(rpcResp, 'Account deletion failed. Please sign in again or contact timechart011@gmail.com.'));
         return;
       }
+
+      const ackEl = document.getElementById('del-delete-ack');
+      const confirmInputEl = document.getElementById('del-delete-confirm-input');
+      const clearInputEl = document.getElementById('del-clear-confirm-input');
+      if (ackEl) ackEl.checked = false;
+      if (confirmInputEl) confirmInputEl.value = '';
+      if (clearInputEl) clearInputEl.value = '';
 
       clearStoredSession();
       this.session = null;

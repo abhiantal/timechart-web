@@ -4,9 +4,9 @@
  */
 
 import { $$, on, addClass, removeClass } from '../utils/dom.js?v=86';
-import { pageLoader } from '../core/page-loader.js?v=86';
+import { pageLoader } from '../core/page-loader.js?v=93';
 import { PAGE_PATHS } from '../pages/registry.js?v=86';
-import { accountController } from '../pages/account.js?v=86';
+import { accountController } from '../pages/account.js?v=93';
 
 export class TabController {
   constructor() {

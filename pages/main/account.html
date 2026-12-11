@@ -146,8 +146,13 @@
                 <input type="text" id="account-signup-name" class="account-input" autocomplete="name" placeholder="e.g. Aarav Sharma" maxlength="50" required>
               </div>
               <div class="account-field">
-                <label class="account-label" for="account-signup-username">Username * (3–30 chars)</label>
+                <div class="flex-between">
+                  <label class="account-label" for="account-signup-username">Username * (3–30 chars)</label>
+                  <button type="button" class="account-link-btn" id="signup-check-username-btn" style="font-size: 0.78rem;">Check Availability</button>
+                </div>
                 <input type="text" id="account-signup-username" class="account-input" autocomplete="username" placeholder="letters, numbers, underscore" minlength="3" maxlength="30" required>
+                <div id="signup-username-feedback" class="text-xs" style="min-height: 16px;"></div>
+                <div id="signup-username-suggestions" class="account-suggestion-row" hidden></div>
               </div>
             </div>
 

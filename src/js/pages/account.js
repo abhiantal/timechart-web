@@ -5,7 +5,7 @@
  * Clear App Data, and Permanent Account Deletion.
  */
 
-import { APP_CONFIG } from '../core/config.js?v=86';
+import { APP_CONFIG } from '../core/config.js?v=93';
 import { toast } from '../components/toast.js?v=86';
 import {
   SESSION_STORAGE_KEY,
@@ -13,7 +13,9 @@ import {
   loadStoredSession,
   saveStoredSession,
   clearStoredSession,
-} from '../core/supabase-portal.js?v=86';
+  refreshSupabaseSession,
+  ensureFreshSession,
+} from '../core/supabase-portal.js?v=93';
 
 const AFFILIATION_LABELS = {
   organization: 'Company / School',
@@ -129,6 +131,7 @@ export class AccountController {
 
     this.editRemoveAvatarRequested = false;
     this.usernameTimers = {};
+    this._userFetchPromise = null;
     this.restoreSession();
   }
 
@@ -161,7 +164,6 @@ export class AccountController {
       });
       this.recoveryPending = authType === 'recovery';
       this.memberTab = 'profile';
-      this.fetchCurrentUser().catch(() => {});
       return true;
     }
 
@@ -200,6 +202,8 @@ export class AccountController {
     this.ensureConfigLoaded()
       .then(async (ok) => {
         if (!ok) return;
+        const fresh = await ensureFreshSession();
+        if (fresh?.access_token) this.session = fresh;
         if (this.session?.access_token && !this.session.user) {
           await this.fetchCurrentUser();
         } else if (this.session?.user?.id) {
@@ -415,6 +419,12 @@ export class AccountController {
         return;
       }
 
+      if (e.target.closest('#signup-check-username-btn')) {
+        e.preventDefault();
+        this.checkUsernameAvailability('signup');
+        return;
+      }
+
       if (e.target.closest('#onboard-check-username-btn')) {
         e.preventDefault();
         this.checkUsernameAvailability('onboard');
@@ -501,6 +511,8 @@ export class AccountController {
       } else if (target.id === 'edit-about') {
         const counter = document.getElementById('edit-about-count');
         if (counter) counter.textContent = `${target.value.length} / 500`;
+      } else if (target.id === 'account-signup-username') {
+        this.scheduleUsernameCheck('signup');
       } else if (target.id === 'onboard-username') {
         this.scheduleUsernameCheck('onboard');
       } else if (target.id === 'edit-username') {
@@ -761,7 +773,7 @@ export class AccountController {
   }
 
   async checkUsernameAvailability(prefix) {
-    const input = document.getElementById(`${prefix}-username`);
+    const input = document.getElementById(prefix === 'signup' ? 'account-signup-username' : `${prefix}-username`);
     const feedback = document.getElementById(`${prefix}-username-feedback`);
     const suggestionsBox = document.getElementById(`${prefix}-username-suggestions`);
     if (!input || !feedback) return true;
@@ -785,7 +797,7 @@ export class AccountController {
       return true;
     }
 
-    if (!this.session?.access_token || !(await this.ensureConfigLoaded())) {
+    if (!(await this.ensureConfigLoaded())) {
       feedback.textContent = 'Valid username format';
       feedback.style.color = 'var(--color-emerald)';
       return true;
@@ -795,16 +807,18 @@ export class AccountController {
     feedback.style.color = 'var(--text-muted)';
 
     try {
+      const token = this.session?.access_token || APP_CONFIG.supabase.anonKey;
       const resp = await fetch(`${APP_CONFIG.supabase.url}/rest/v1/rpc/check_username_available`, {
         method: 'POST',
-        headers: this.getSupabaseHeaders(this.session.access_token),
+        headers: this.getSupabaseHeaders(token),
         body: JSON.stringify({
           p_username: username,
-          p_exclude_user_id: this.session.user?.id || null,
+          p_exclude_user_id: this.session?.user?.id || null,
         }),
       });
       if (!resp.ok) {
-        feedback.textContent = '';
+        feedback.textContent = 'Valid username format';
+        feedback.style.color = 'var(--color-emerald)';
         return true;
       }
       const available = await resp.json();
@@ -827,13 +841,14 @@ export class AccountController {
 
   async loadUsernameSuggestions(prefix, base) {
     const box = document.getElementById(`${prefix}-username-suggestions`);
-    const displayName = (document.getElementById(`${prefix}-display-name`)?.value || '').trim();
-    if (!box || !this.session?.access_token) return;
+    const displayName = (document.getElementById(prefix === 'signup' ? 'account-signup-name' : `${prefix}-display-name`)?.value || '').trim();
+    if (!box || !(await this.ensureConfigLoaded())) return;
 
     try {
+      const token = this.session?.access_token || APP_CONFIG.supabase.anonKey;
       const resp = await fetch(`${APP_CONFIG.supabase.url}/rest/v1/rpc/suggest_usernames`, {
         method: 'POST',
-        headers: this.getSupabaseHeaders(this.session.access_token),
+        headers: this.getSupabaseHeaders(token),
         body: JSON.stringify({
           p_base: base || 'user',
           p_display_name: displayName || null,
@@ -853,7 +868,7 @@ export class AccountController {
         pill.className = 'account-suggestion-pill';
         pill.textContent = `@${candidate}`;
         pill.addEventListener('click', () => {
-          const input = document.getElementById(`${prefix}-username`);
+          const input = document.getElementById(prefix === 'signup' ? 'account-signup-username' : `${prefix}-username`);
           if (input) {
             input.value = candidate;
             this.checkUsernameAvailability(prefix);
@@ -1198,31 +1213,62 @@ export class AccountController {
 
   async fetchCurrentUser() {
     if (!this.session?.access_token || !(await this.ensureConfigLoaded())) return null;
-    const resp = await fetch(`${APP_CONFIG.supabase.url}/auth/v1/user`, {
-      headers: this.getSupabaseHeaders(this.session.access_token),
-    });
-    if (!resp.ok) {
-      if (resp.status === 401 || resp.status === 403) {
-        this.clearSession();
+    if (this._userFetchPromise) return this._userFetchPromise;
+
+    this._userFetchPromise = (async () => {
+      try {
+        let token = this.session.access_token;
+        let resp = await fetch(`${APP_CONFIG.supabase.url}/auth/v1/user`, {
+          headers: this.getSupabaseHeaders(token),
+        });
+        if ((resp.status === 401 || resp.status === 403) && this.session?.refresh_token) {
+          const refreshed = await refreshSupabaseSession(this.session.refresh_token);
+          if (refreshed?.access_token) {
+            this.session = refreshed;
+            token = refreshed.access_token;
+            resp = await fetch(`${APP_CONFIG.supabase.url}/auth/v1/user`, {
+              headers: this.getSupabaseHeaders(token),
+            });
+          }
+        }
+        if (!resp.ok) {
+          if (resp.status === 401 || resp.status === 403) {
+            this.clearSession();
+          }
+          return null;
+        }
+        const user = await resp.json();
+        this.saveSession({ ...this.session, user });
+        await this.fetchProfile();
+        await this.fetchReferralInfo();
+        this.syncUI();
+        return user;
+      } finally {
+        this._userFetchPromise = null;
       }
-      return null;
-    }
-    const user = await resp.json();
-    this.saveSession({ ...this.session, user });
-    await this.fetchProfile();
-    await this.fetchReferralInfo();
-    this.syncUI();
-    return user;
+    })();
+
+    return this._userFetchPromise;
   }
 
   async fetchProfile() {
     if (!this.session?.access_token || !this.session?.user?.id || !(await this.ensureConfigLoaded())) return null;
     try {
       const uid = encodeURIComponent(this.session.user.id);
-      const resp = await fetch(
+      let resp = await fetch(
         `${APP_CONFIG.supabase.url}/rest/v1/user_profiles?user_id=eq.${uid}&select=*&limit=1`,
         { headers: this.getSupabaseHeaders(this.session.access_token) }
       );
+      if ((resp.status === 401 || resp.status === 403) && this.session?.refresh_token) {
+        const refreshed = await refreshSupabaseSession(this.session.refresh_token);
+        if (refreshed?.access_token) {
+          this.session = refreshed;
+          resp = await fetch(
+            `${APP_CONFIG.supabase.url}/rest/v1/user_profiles?user_id=eq.${uid}&select=*&limit=1`,
+            { headers: this.getSupabaseHeaders(this.session.access_token) }
+          );
+        }
+      }
       if (resp.ok) {
         const rows = await resp.json();
         this.profile = Array.isArray(rows) && rows.length ? rows[0] : null;
@@ -1291,6 +1337,8 @@ export class AccountController {
   }
 
   async patchProfile(patchData) {
+    const fresh = await ensureFreshSession();
+    if (fresh?.access_token) this.session = fresh;
     const uid = encodeURIComponent(this.session.user.id);
     const resp = await fetch(`${APP_CONFIG.supabase.url}/rest/v1/user_profiles?user_id=eq.${uid}`, {
       method: 'PATCH',
@@ -1340,8 +1388,11 @@ export class AccountController {
       });
 
       if (!resp.ok) {
-        const msg = await this.parseAuthError(resp, 'Invalid email or password.');
-        this.showAlert('error', msg);
+        const rawMsg = await this.parseAuthError(resp, 'Invalid email or password.');
+        const friendly = /email not confirmed/i.test(rawMsg)
+          ? 'Your email address is not verified yet. Please click the confirmation link sent to your inbox (and spam folder), then log in.'
+          : rawMsg;
+        this.showAlert('error', friendly);
         return;
       }
 
@@ -1412,20 +1463,22 @@ export class AccountController {
 
     try {
       const redirectTo = `${window.location.origin}${window.location.pathname}`;
-      const resp = await fetch(`${APP_CONFIG.supabase.url}/auth/v1/signup`, {
-        method: 'POST',
-        headers: this.getSupabaseHeaders(),
-        body: JSON.stringify({
-          email,
-          password,
-          options: { emailRedirectTo: redirectTo },
-          data: {
-            username,
-            full_name: fullName,
-            display_name: fullName,
-          },
-        }),
-      });
+      const resp = await fetch(
+        `${APP_CONFIG.supabase.url}/auth/v1/signup?redirect_to=${encodeURIComponent(redirectTo)}`,
+        {
+          method: 'POST',
+          headers: this.getSupabaseHeaders(),
+          body: JSON.stringify({
+            email,
+            password,
+            data: {
+              username,
+              full_name: fullName,
+              display_name: fullName,
+            },
+          }),
+        }
+      );
 
       if (!resp.ok) {
         const msg = await this.parseAuthError(resp, 'Unable to create account with those details.');
@@ -1434,6 +1487,19 @@ export class AccountController {
       }
 
       const data = await resp.json();
+
+      // Supabase returns user with empty identities array when email already exists and confirm-email is enabled
+      if (!data.access_token && data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+        this.signupStep = 1;
+        this.guestMode = 'login';
+        const loginEmailEl = document.getElementById('account-login-email');
+        if (loginEmailEl) loginEmailEl.value = email;
+        this.showAlert(
+          'warning',
+          `An account with ${email} is already registered. Please log in below (or click Forgot Password if you need a reset link).`
+        );
+        return;
+      }
 
       // Case A: Instant session returned -> complete onboarding immediately on user_profiles!
       if (data.access_token && data.user) {
@@ -1669,11 +1735,14 @@ export class AccountController {
 
     try {
       const redirectTo = `${window.location.origin}${window.location.pathname}`;
-      const resp = await fetch(`${APP_CONFIG.supabase.url}/auth/v1/recover`, {
-        method: 'POST',
-        headers: this.getSupabaseHeaders(),
-        body: JSON.stringify({ email, redirect_to: redirectTo }),
-      });
+      const resp = await fetch(
+        `${APP_CONFIG.supabase.url}/auth/v1/recover?redirect_to=${encodeURIComponent(redirectTo)}`,
+        {
+          method: 'POST',
+          headers: this.getSupabaseHeaders(),
+          body: JSON.stringify({ email, redirect_to: redirectTo }),
+        }
+      );
 
       if (!resp.ok) {
         const msg = await this.parseAuthError(resp, 'Could not send reset email right now.');

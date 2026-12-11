@@ -3,14 +3,14 @@
  * Entry point orchestrating core modules, components, tabs, and animations.
  */
 
-import { APP_CONFIG } from './core/config.js?v=86';
-import { themeEngine } from './core/theme.js?v=86';
+import { APP_CONFIG } from './core/config.js?v=93';
+import { themeEngine } from './core/theme.js?v=93';
 import { navbarController } from './components/navbar.js?v=86';
-import { tabController } from './components/tabs.js?v=86';
-import { pricingController } from './components/pricing.js?v=86';
+import { tabController } from './components/tabs.js?v=93';
+import { pricingController } from './components/pricing.js?v=93';
 import { homeController } from './pages/home.js?v=86';
-import { featureVideoController } from './components/features-video.js?v=92';
-import { feedbackController } from './pages/feedback.js?v=88';
+import { featureVideoController } from './components/features-video.js?v=93';
+import { feedbackController } from './pages/feedback.js?v=93';
 import { scrollReveal } from './utils/animation.js?v=86';
 import { $$ } from './utils/dom.js?v=86';
 

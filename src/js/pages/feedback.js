@@ -4,10 +4,10 @@
  * Supabase Cloud sync, offline queue retry, and live vault history.
  */
 
-import { APP_CONFIG } from '../core/config.js?v=86';
+import { APP_CONFIG } from '../core/config.js?v=93';
 import { toast } from '../components/toast.js?v=86';
 import { $ } from '../utils/dom.js?v=86';
-import { loadStoredSession, copyPortalText } from '../core/supabase-portal.js?v=86';
+import { loadStoredSession, copyPortalText, ensureFreshSession } from '../core/supabase-portal.js?v=93';
 
 const VAULT_STORAGE_KEY = 'nexgen_feedback_vault';
 
@@ -414,27 +414,12 @@ export class FeedbackController {
     let syncedToCloud = false;
     try {
       if (APP_CONFIG.supabase.url && APP_CONFIG.supabase.anonKey) {
-        const payload = {
-          category: this.selectedCategory,
-          rating: this.selectedRating,
-          description: richDescription,
-        };
-        if (record.user_id && /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(record.user_id)) {
-          payload.user_id = record.user_id;
-        }
-        const bearerToken = session?.access_token || APP_CONFIG.supabase.anonKey;
-        const resp = await fetch(`${APP_CONFIG.supabase.url}/rest/v1/app_feedback`, {
-          method: 'POST',
-          headers: {
-            apikey: APP_CONFIG.supabase.anonKey,
-            Authorization: `Bearer ${bearerToken}`,
-            'Content-Type': 'application/json',
-            Prefer: 'return=minimal',
-          },
-          body: JSON.stringify(payload),
-        });
-        if (resp.ok) {
-          syncedToCloud = true;
+        syncedToCloud = await this.postFeedbackToCloud(
+          this.selectedCategory,
+          this.selectedRating,
+          richDescription
+        );
+        if (syncedToCloud) {
           this.markVaultRecordSynced(feedbackRefId);
         }
       }
@@ -578,6 +563,55 @@ export class FeedbackController {
     }).join('');
   }
 
+  async postFeedbackToCloud(category, rating, description) {
+    if (!APP_CONFIG.supabase.url || !APP_CONFIG.supabase.anonKey) return false;
+    const activeSession = await ensureFreshSession();
+    const bearer = activeSession?.access_token || APP_CONFIG.supabase.anonKey;
+
+    try {
+      const rpcResp = await fetch(`${APP_CONFIG.supabase.url}/rest/v1/rpc/submit_web_feedback`, {
+        method: 'POST',
+        headers: {
+          apikey: APP_CONFIG.supabase.anonKey,
+          Authorization: `Bearer ${bearer}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          p_category: category || 'General Feedback',
+          p_rating: Number(rating) || 5,
+          p_description: description || '',
+        }),
+      });
+      if (rpcResp.ok) return true;
+
+      // Clean fallback if authenticated and RPC route returned 404
+      if (rpcResp.status === 404 && activeSession?.access_token && activeSession?.user?.id) {
+        const directResp = await fetch(`${APP_CONFIG.supabase.url}/rest/v1/app_feedback`, {
+          method: 'POST',
+          headers: {
+            apikey: APP_CONFIG.supabase.anonKey,
+            Authorization: `Bearer ${activeSession.access_token}`,
+            'Content-Type': 'application/json',
+            Prefer: 'return=minimal',
+          },
+          body: JSON.stringify({
+            category: category || 'General Feedback',
+            rating: Number(rating) || 5,
+            description: description || '',
+            user_id: activeSession.user.id,
+          }),
+        });
+        return directResp.ok;
+      }
+
+      const errText = await rpcResp.text().catch(() => '');
+      console.warn('[Feedback] Cloud RPC rejected submission:', rpcResp.status, errText);
+    } catch (err) {
+      console.warn('[Feedback] Network error transmitting feedback:', err);
+    }
+    return false;
+  }
+
   async retryPendingVaultSubmissions(manualTrigger = false) {
     try {
       const vault = this.getVault();
@@ -600,22 +634,12 @@ export class FeedbackController {
 
       let syncedCount = 0;
       for (const item of pending) {
-        const resp = await fetch(`${APP_CONFIG.supabase.url}/rest/v1/app_feedback`, {
-          method: 'POST',
-          headers: {
-            apikey: APP_CONFIG.supabase.anonKey,
-            Authorization: `Bearer ${APP_CONFIG.supabase.anonKey}`,
-            'Content-Type': 'application/json',
-            Prefer: 'return=minimal',
-          },
-          body: JSON.stringify({
-            category: item.category,
-            rating: item.rating,
-            description: item.description,
-          }),
-        }).catch(() => null);
-
-        if (resp && resp.ok) {
+        const ok = await this.postFeedbackToCloud(
+          item.category,
+          item.rating,
+          item.description
+        );
+        if (ok) {
           item.status = 'synced';
           syncedCount += 1;
         }

@@ -3,7 +3,7 @@
  * Seamless Light and Dark mode management with system sync and persistent state.
  */
 
-import { APP_CONFIG } from './config.js?v=86';
+import { APP_CONFIG } from './config.js?v=93';
 import { appStorage } from './storage.js?v=86';
 
 class ThemeEngine {
