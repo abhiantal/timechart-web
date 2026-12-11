@@ -34,3 +34,15 @@ export const on = (targets, event, handler, options = {}) => {
  */
 export const addClass = (el, ...classes) => el && el.classList.add(...classes);
 export const removeClass = (el, ...classes) => el && el.classList.remove(...classes);
+
+/**
+ * Escapes HTML special characters to prevent markup injection in template literals.
+ */
+export function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}

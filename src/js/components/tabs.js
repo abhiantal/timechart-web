@@ -3,10 +3,10 @@
  * Synchronizes tabs, URL hashes, desktop navbar, mobile drawer, and mounts separate page files and module detail views.
  */
 
-import { $$, on, addClass, removeClass } from '../utils/dom.js?v=86';
-import { pageLoader } from '../core/page-loader.js?v=93';
-import { PAGE_PATHS } from '../pages/registry.js?v=86';
-import { accountController } from '../pages/account.js?v=93';
+import { $$, on, addClass, removeClass } from '../utils/dom.js?v=94';
+import { pageLoader } from '../core/page-loader.js?v=94';
+import { PAGE_PATHS } from '../pages/registry.js?v=94';
+import { accountController } from '../pages/account.js?v=94';
 
 export class TabController {
   constructor() {
@@ -147,6 +147,7 @@ export class TabController {
         return;
       }
       let currentHash = nextRaw.replace(/^#\/?/, '').toLowerCase().trim();
+      if (!currentHash) currentHash = 'home';
       if (currentHash === 'study') currentHash = 'knowledge';
       if (currentHash.startsWith('study/')) currentHash = currentHash.replace('study/', 'knowledge/');
       if (this.isValidRoute(currentHash) && currentHash !== this.currentRoute) {
@@ -157,13 +158,13 @@ export class TabController {
 
   isValidRoute(route) {
     if (!route) return false;
-    let clean = route.replace(/^#\/?/, '').trim();
+    let clean = route.replace(/^#\/?/, '').toLowerCase().trim();
     if (clean === 'study') clean = 'knowledge';
-    return this.primaryTabs.includes(clean) || (clean in PAGE_PATHS) || clean.startsWith('features/') || clean.startsWith('knowledge/') || clean.startsWith('study/');
+    return this.primaryTabs.includes(clean) || (clean in PAGE_PATHS);
   }
 
   navigate(rawRoute, updateHash = true) {
-    let route = rawRoute.replace(/^#\/?/, '').trim();
+    let route = rawRoute.replace(/^#\/?/, '').toLowerCase().trim();
     if (route === 'study') route = 'knowledge';
     if (route.startsWith('study/')) route = route.replace('study/', 'knowledge/');
     if (!this.isValidRoute(route)) return;

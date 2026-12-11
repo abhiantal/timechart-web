@@ -4,10 +4,10 @@
  * Supabase Cloud sync, offline queue retry, and live vault history.
  */
 
-import { APP_CONFIG } from '../core/config.js?v=93';
-import { toast } from '../components/toast.js?v=86';
-import { $ } from '../utils/dom.js?v=86';
-import { loadStoredSession, copyPortalText, ensureFreshSession } from '../core/supabase-portal.js?v=93';
+import { APP_CONFIG } from '../core/config.js?v=94';
+import { toast } from '../components/toast.js?v=94';
+import { $, escapeHtml } from '../utils/dom.js?v=94';
+import { loadStoredSession, copyPortalText, ensureFreshSession } from '../core/supabase-portal.js?v=94';
 
 const VAULT_STORAGE_KEY = 'nexgen_feedback_vault';
 
@@ -24,17 +24,8 @@ const CATEGORY_PLACEHOLDERS = {
   'Bug Report': 'What went wrong? Share steps to reproduce, device model, or screenshots via email if helpful...',
   'UI & Design': 'How does Time Chart look and feel to you? Thoughts on dark mode, clarity, animations, or layout...',
   'Performance': 'Any lag, slow loading, notification timing issue, or battery concern? Let our engineers know...',
-  'General Feedback': 'Share your overall thoughts, praise, or questions directly with NextGenTechnologies...',
+  'General Feedback': 'Share your overall thoughts, praise, or questions directly with NextGen Technologies...',
 };
-
-function escapeHtml(str) {
-  return String(str || '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
 
 function formatFeedbackDate(iso) {
   if (!iso) return '';
@@ -56,6 +47,7 @@ export class FeedbackController {
     this.selectedCategory = 'Feature Request';
     this.selectedTags = new Set();
     this.isSubmitting = false;
+    this.isRetryingVault = false;
     this.lastRefId = '';
   }
 
@@ -65,6 +57,10 @@ export class FeedbackController {
 
     window.addEventListener('online', () => {
       this.retryPendingVaultSubmissions();
+    });
+
+    window.addEventListener('nexgen:theme-change', () => {
+      this.updateTelemetryBadge();
     });
 
     window.addEventListener('keydown', (e) => {
@@ -182,14 +178,14 @@ export class FeedbackController {
 
       if (e.target.closest('#feedback-copy-ref-btn')) {
         if (this.lastRefId && (await copyPortalText(this.lastRefId))) {
-          toast.show({ title: 'Reference ID Copied', message: `${this.lastRefId} copied to clipboard.` });
+          toast.success({ title: 'Reference ID Copied', message: `${this.lastRefId} copied to clipboard.` });
         }
         return;
       }
 
       if (e.target.closest('#feedback-copy-support-email')) {
         if (await copyPortalText('timechart011@gmail.com')) {
-          toast.show({ title: 'Support Email Copied', message: 'timechart011@gmail.com copied to clipboard.' });
+          toast.success({ title: 'Support Email Copied', message: 'timechart011@gmail.com copied to clipboard.' });
         }
         return;
       }
@@ -203,7 +199,7 @@ export class FeedbackController {
         try {
           localStorage.removeItem(VAULT_STORAGE_KEY);
           this.renderVaultHistory();
-          toast.show({ title: 'History Cleared', message: 'Local browser submission history has been cleared.' });
+          toast.info({ title: 'History Cleared', message: 'Local browser submission history has been cleared.' });
         } catch (_) {}
       }
     });
@@ -345,7 +341,7 @@ export class FeedbackController {
     const email = (emailInput ? emailInput.value : '').trim();
 
     if (!message || message.length < 3) {
-      toast.show({
+      toast.warning({
         title: 'Message Required',
         message: 'Please write at least a few words so our team can understand your feedback.',
         duration: 3500,
@@ -443,7 +439,8 @@ export class FeedbackController {
     this.renderVaultHistory();
     this.showSuccessView(feedbackRefId, syncedToCloud);
 
-    toast.show({
+    const notifyToast = syncedToCloud ? toast.success.bind(toast) : toast.info.bind(toast);
+    notifyToast({
       title: 'Feedback Received!',
       message: syncedToCloud ? 'Synced directly to Supabase Cloud.' : 'Saved safely in your browser vault.',
       duration: 3500,
@@ -613,17 +610,24 @@ export class FeedbackController {
   }
 
   async retryPendingVaultSubmissions(manualTrigger = false) {
+    if (this.isRetryingVault) return;
+    this.isRetryingVault = true;
     try {
       const vault = this.getVault();
       const pending = vault.filter((r) => r.status === 'pending_sync');
-      if (!pending.length) return;
+      if (!pending.length) {
+        if (manualTrigger) {
+          toast.info({ title: 'Up to Date', message: 'No pending offline submissions left to sync.', duration: 2500 });
+        }
+        return;
+      }
 
       if (!APP_CONFIG.supabase.url && typeof APP_CONFIG.loadEnv === 'function') {
         await APP_CONFIG.loadEnv();
       }
       if (!APP_CONFIG.supabase.url || !APP_CONFIG.supabase.anonKey) {
         if (manualTrigger) {
-          toast.show({
+          toast.warning({
             title: 'Cloud Sync Unavailable',
             message: 'Public Supabase config is not active on this host.',
             duration: 3000,
@@ -649,7 +653,8 @@ export class FeedbackController {
       this.renderVaultHistory();
 
       if (manualTrigger) {
-        toast.show({
+        const notify = syncedCount > 0 ? toast.success.bind(toast) : toast.warning.bind(toast);
+        notify({
           title: syncedCount > 0 ? 'Synced to Cloud' : 'Sync Pending',
           message: syncedCount > 0
             ? `${syncedCount} queued submission(s) synced.`
@@ -657,7 +662,11 @@ export class FeedbackController {
           duration: 3000,
         });
       }
-    } catch (_) {}
+    } catch (_) {
+      // Preserve queued records silently for next automatic retry
+    } finally {
+      this.isRetryingVault = false;
+    }
   }
 }
 

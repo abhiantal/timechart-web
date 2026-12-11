@@ -22,21 +22,21 @@
   /* Typography / Content */
   --text-primary: #0F172A;
   --text-secondary: #475569;
-  --text-muted: #8292A6;
+  --text-muted: #4B5B70;
   --text-inverse: #FFFFFF;
 
-  /* Accent & Brand Colors */
-  --color-cyan: #0284C7;
-  --color-cyan-glow: rgba(2, 132, 199, 0.25);
-  --color-violet: #6366F1;
-  --color-violet-glow: rgba(99, 102, 241, 0.25);
-  --color-emerald: #059669;
-  --color-emerald-glow: rgba(5, 150, 105, 0.2);
-  --color-amber: #D97706;
-  --color-rose: #E11D48;
+  /* Accent & Brand Colors (WCAG AA contrast calibrated for Light Surfaces) */
+  --color-cyan: #0369A1;
+  --color-cyan-glow: rgba(3, 105, 161, 0.25);
+  --color-violet: #4F46E5;
+  --color-violet-glow: rgba(79, 70, 229, 0.25);
+  --color-emerald: #047857;
+  --color-emerald-glow: rgba(4, 120, 87, 0.22);
+  --color-amber: #B45309;
+  --color-rose: #BE123C;
 
   /* Gradients */
-  --grad-primary: linear-gradient(135deg, #0284C7 0%, #2563EB 50%, #7C3AED 100%);
+  --grad-primary: linear-gradient(135deg, #0369A1 0%, #1D4ED8 55%, #6D28D9 100%);
   --grad-cyan-glow: linear-gradient(135deg, #0284C7 0%, #06B6D4 100%);
   --grad-surface: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.6) 100%);
   --grad-border: linear-gradient(135deg, rgba(2, 132, 199, 0.3) 0%, rgba(99, 102, 241, 0.15) 100%);
@@ -135,7 +135,7 @@
   /* High contrast cyber typography */
   --text-primary: #F8FAFC;
   --text-secondary: #94A3B8;
-  --text-muted: #627289;
+  --text-muted: #8A9BB0;
   --text-inverse: #07090E;
 
   /* Electric Neon Accents */

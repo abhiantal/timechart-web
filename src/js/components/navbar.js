@@ -3,7 +3,7 @@
  * Handles sticky glassmorphism on scroll and mobile drawer interactions.
  */
 
-import { $, $$, on, addClass, removeClass } from '../utils/dom.js?v=86';
+import { $, $$, on, addClass, removeClass } from '../utils/dom.js?v=94';
 
 export class NavbarController {
   constructor() {

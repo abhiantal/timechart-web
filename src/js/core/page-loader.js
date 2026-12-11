@@ -3,17 +3,17 @@
  * Dynamically fetches and mounts dedicated page files into index.html shell.
  */
 
-import { $ } from '../utils/dom.js?v=86';
-import { scrollReveal } from '../utils/animation.js?v=86';
-import { pricingController } from '../components/pricing.js?v=93';
-import { homeController } from '../pages/home.js?v=86';
-import { comparisonController } from '../pages/comparison.js?v=86';
-import { termsController } from '../pages/terms.js?v=86';
-import { accountController } from '../pages/account.js?v=93';
-import { deleteAccountController } from '../pages/delete-account.js?v=93';
-import { feedbackController } from '../pages/feedback.js?v=93';
-import { knowledgeController } from '../pages/knowledge.js?v=86';
-import { PAGE_PATHS, PAGE_TITLES } from '../pages/registry.js?v=86';
+import { $ } from '../utils/dom.js?v=94';
+import { scrollReveal } from '../utils/animation.js?v=94';
+import { pricingController } from '../components/pricing.js?v=94';
+import { homeController } from '../pages/home.js?v=94';
+import { comparisonController } from '../pages/comparison.js?v=94';
+import { termsController } from '../pages/terms.js?v=94';
+import { accountController } from '../pages/account.js?v=94';
+import { deleteAccountController } from '../pages/delete-account.js?v=94';
+import { feedbackController } from '../pages/feedback.js?v=94';
+import { knowledgeController } from '../pages/knowledge.js?v=94';
+import { PAGE_PATHS, PAGE_TITLES } from '../pages/registry.js?v=94';
 
 class PageLoader {
   constructor() {
@@ -160,16 +160,11 @@ class PageLoader {
       feedbackController.init();
     }
 
-    // Buttery smooth fade-in
+    // Smooth fade-in after DOM mount (scroll is managed by TabController)
     requestAnimationFrame(() => {
       this.mountTarget.style.transition = 'opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1)';
       this.mountTarget.style.opacity = '1';
     });
-
-    // Only scroll to top if user was scrolled down
-    if (window.scrollY > 80) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
   }
 }
 

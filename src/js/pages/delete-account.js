@@ -4,8 +4,8 @@
  * Permanent Account Deletion across all 9 storage buckets + delete_own_account RPC.
  */
 
-import { APP_CONFIG } from '../core/config.js?v=93';
-import { toast } from '../components/toast.js?v=86';
+import { APP_CONFIG } from '../core/config.js?v=94';
+import { toast } from '../components/toast.js?v=94';
 import {
   isSupabaseConfigured,
   supabaseHeaders,
@@ -19,7 +19,7 @@ import {
   fetchUserProfile,
   refreshSupabaseSession,
   ensureFreshSession,
-} from '../core/supabase-portal.js?v=93';
+} from '../core/supabase-portal.js?v=94';
 
 export class DeleteAccountController {
   constructor() {
@@ -72,7 +72,7 @@ export class DeleteAccountController {
       if (copyBtn) {
         const email = copyBtn.getAttribute('data-copy-email');
         if (email && await copyPortalText(email)) {
-          toast.show({ title: 'Email Copied', message: `${email} copied to clipboard.` });
+          toast.success({ title: 'Email Copied', message: `${email} copied to clipboard.` });
         }
         return;
       }
@@ -227,7 +227,7 @@ export class DeleteAccountController {
       } catch (_) {}
     }
 
-    toast.show({ title: 'Signed Out', message: 'Signed out of the Delete Account portal.' });
+    toast.info({ title: 'Signed Out', message: 'Signed out of the Delete Account portal.' });
   }
 
   async handleClearData() {
@@ -259,7 +259,7 @@ export class DeleteAccountController {
       const confirmInput = document.getElementById('del-clear-confirm-input');
       if (confirmInput) confirmInput.value = '';
       this.showAlert('success', 'All synced productivity, StudyBook, social, chat, AI history, and media data were wiped cleanly. Login remains active.');
-      toast.show({ title: 'App Data Cleared', message: 'Your synced data was cleared while keeping your login account active.' });
+      toast.success({ title: 'App Data Cleared', message: 'Your synced data was cleared while keeping your login account active.' });
     } catch (_) {
       this.showAlert('error', 'Network error while clearing data. Please try again.');
     } finally {
@@ -314,7 +314,7 @@ export class DeleteAccountController {
         timestamp: new Date().toLocaleString(),
         summary: `Account (${deletedEmail}), authentication record, uploaded cloud media, and associated Time Chart records were permanently deleted.`,
       };
-      toast.show({ title: 'Account Deleted', message: 'Your Time Chart account has been permanently erased.' });
+      toast.success({ title: 'Account Deleted', message: 'Your Time Chart account has been permanently erased.' });
       this.render();
     } catch (_) {
       this.showAlert('error', 'Network error while deleting account. Please check connection and retry.');

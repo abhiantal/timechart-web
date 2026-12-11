@@ -1,10 +1,15 @@
-# Environment Variables & Secrets (NEVER COMMIT)
+# Environment Variables, Signing & Binary Artifacts (NEVER COMMIT)
 .env
 .env.local
 .env.*.local
 *.env
 *.pem
 *.key
+*.apk
+*.aab
+*.jks
+*.keystore
+downloads/
 
 # Dependencies & build output
 node_modules/

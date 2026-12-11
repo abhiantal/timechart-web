@@ -4,7 +4,7 @@
  * and keep session state synchronized across tabs.
  */
 
-import { APP_CONFIG } from './config.js?v=93';
+import { APP_CONFIG } from './config.js?v=94';
 
 export const SESSION_STORAGE_KEY = 'nexgen_supabase_session';
 export const DRAFT_PREFIX = 'nexgen_pending_onboarding_';
@@ -126,29 +126,32 @@ export async function clearUserStorageBuckets(accessToken, userId, includeAvatar
     : DELETION_BUCKETS.filter((b) => b !== 'user-avatars');
 
   const listRecursive = async (bucket, prefix) => {
-    const resp = await fetch(`${APP_CONFIG.supabase.url}/storage/v1/object/list/${bucket}`, {
-      method: 'POST',
-      headers: supabaseHeaders(accessToken),
-      body: JSON.stringify({
-        prefix,
-        limit: 1000,
-        offset: 0,
-        sortBy: { column: 'name', order: 'asc' },
-      }),
-    });
-    if (!resp.ok) return [];
-    const items = await resp.json();
-    if (!Array.isArray(items) || items.length === 0) return [];
     const filesToDelete = [];
-    for (const item of items) {
-      if (!item || !item.name) continue;
-      const fullPath = `${prefix}/${item.name}`;
-      if (item.id === null || item.metadata === null) {
-        const nested = await listRecursive(bucket, fullPath);
-        filesToDelete.push(...nested);
-      } else {
-        filesToDelete.push(fullPath);
+    for (let page = 0; page < 10; page += 1) {
+      const resp = await fetch(`${APP_CONFIG.supabase.url}/storage/v1/object/list/${bucket}`, {
+        method: 'POST',
+        headers: supabaseHeaders(accessToken),
+        body: JSON.stringify({
+          prefix,
+          limit: 1000,
+          offset: page * 1000,
+          sortBy: { column: 'name', order: 'asc' },
+        }),
+      });
+      if (!resp.ok) break;
+      const items = await resp.json();
+      if (!Array.isArray(items) || items.length === 0) break;
+      for (const item of items) {
+        if (!item || !item.name) continue;
+        const fullPath = `${prefix}/${item.name}`;
+        if (item.id === null || item.metadata === null) {
+          const nested = await listRecursive(bucket, fullPath);
+          filesToDelete.push(...nested);
+        } else {
+          filesToDelete.push(fullPath);
+        }
       }
+      if (items.length < 1000) break;
     }
     return filesToDelete;
   };
@@ -156,11 +159,13 @@ export async function clearUserStorageBuckets(accessToken, userId, includeAvatar
   for (const bucket of buckets) {
     try {
       const filesToDelete = await listRecursive(bucket, userId);
-      if (filesToDelete.length) {
+      // Batch storage deletes to stay within request size limits
+      for (let i = 0; i < filesToDelete.length; i += 200) {
+        const chunk = filesToDelete.slice(i, i + 200);
         await fetch(`${APP_CONFIG.supabase.url}/storage/v1/object/${bucket}`, {
           method: 'DELETE',
           headers: supabaseHeaders(accessToken),
-          body: JSON.stringify({ prefixes: filesToDelete }),
+          body: JSON.stringify({ prefixes: chunk }),
         });
       }
     } catch (_) {

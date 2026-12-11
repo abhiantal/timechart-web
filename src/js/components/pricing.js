@@ -4,16 +4,18 @@
  * Razorpay Checkout & Supabase server-side payment verification.
  */
 
-import { $, $$ } from '../utils/dom.js?v=86';
-import { APP_CONFIG } from '../core/config.js?v=93';
-import { APP_LINKS } from '../core/links.js?v=86';
-import { toast } from './toast.js?v=86';
-import { checkoutModal } from './checkout-modal.js?v=86';
+import { $, $$ } from '../utils/dom.js?v=94';
+import { APP_CONFIG } from '../core/config.js?v=94';
+import { APP_LINKS } from '../core/links.js?v=94';
+import { ensureFreshSession, parseSupabaseError, supabaseHeaders } from '../core/supabase-portal.js?v=94';
+import { toast } from './toast.js?v=94';
+import { checkoutModal } from './checkout-modal.js?v=94';
 
 export class PricingController {
   constructor() {
     this.isAnnual = false;
     this.isInitialized = false;
+    this.isCheckingOut = false;
   }
 
   init() {
@@ -127,11 +129,12 @@ export class PricingController {
    * Orchestrates Razorpay Checkout with server-side order generation and zero-trust verification.
    */
   async handlePlanCheckout(button) {
+    if (this.isCheckingOut) return;
     const planId = button.getAttribute('data-billing-plan');
     if (!planId) return;
 
     if (planId === 'free') {
-      toast.show({
+      toast.success({
         title: 'Free Starter Plan Active',
         message: 'Free tier is enabled for all users. Download the mobile app to get started!',
         duration: 4000,
@@ -139,9 +142,25 @@ export class PricingController {
       return;
     }
 
+    if (!APP_CONFIG.supabase.url) {
+      await APP_CONFIG.loadEnv();
+    }
+
+    const session = await ensureFreshSession();
+    if (!session?.access_token || !session?.user?.id) {
+      toast.warning({
+        title: 'Sign In Required For Checkout',
+        message: 'Log in under the Account tab first so your pass can be verified and synced to your profile.',
+        duration: 5000,
+      });
+      window.location.hash = '#account';
+      return;
+    }
+
+    this.isCheckingOut = true;
     const planTitle = button.getAttribute('data-plan-title') || planId;
     const billingCycle = button.getAttribute('data-billing-cycle') || (this.isAnnual ? 'annual' : 'monthly');
-    
+
     // Multi-container price resolution (pricing-card, squad-hero-card, boost-card, pass-card)
     let price = button.getAttribute('data-price');
     if (!price) {
@@ -175,20 +194,27 @@ export class PricingController {
     }
 
     // Always prompt / confirm user account identifier via dedicated checkout modal
-    const input = await checkoutModal.open({ 
-      planId,
-      planTitle, 
-      billingCycle, 
-      price,
-      cycleText,
-      subText,
-      inputHint,
-    });
+    let input = null;
+    try {
+      input = await checkoutModal.open({
+        planId,
+        planTitle,
+        billingCycle,
+        price,
+        cycleText,
+        subText,
+        inputHint,
+      });
+    } catch (_) {
+      input = null;
+    }
     if (!input || !input.trim()) {
+      this.isCheckingOut = false;
       return;
     }
-    const userId = input.trim();
-    const userEmail = input.includes('@') ? input.trim() : '';
+
+    const userId = session.user.id;
+    const userEmail = input.includes('@') ? input.trim() : (session.user.email || '');
     if (!userId.includes('example.com') && !userId.includes('test@')) {
       localStorage.setItem(APP_CONFIG.storageKeys.userId, userId);
     }
@@ -197,21 +223,22 @@ export class PricingController {
     }
 
     const originalText = button.textContent;
+    const restoreButton = () => {
+      button.textContent = originalText;
+      button.disabled = false;
+      this.isCheckingOut = false;
+    };
+
     button.textContent = 'Connecting...';
     button.disabled = true;
 
-    if (!APP_CONFIG.supabase.url) {
-      await APP_CONFIG.loadEnv();
-    }
-
-    if (!APP_CONFIG.supabase.url && !APP_CONFIG.razorpay.keyId) {
-      toast.show({
+    if (!APP_CONFIG.supabase.url || !APP_CONFIG.supabase.anonKey) {
+      toast.info({
         title: 'Purchase In Android App',
-        message: 'Live web gateway config is inactive on this static host. Open Time Chart on Android -> Billing & Passes for 1-Tap UPI / Play Billing.',
+        message: 'Live web gateway config is inactive on this host. Open Time Chart on Android -> Billing & Passes.',
         duration: 5000,
       });
-      button.textContent = originalText;
-      button.disabled = false;
+      restoreButton();
       return;
     }
 
@@ -219,36 +246,31 @@ export class PricingController {
     await this.ensureRazorpaySdk();
 
     if (!window.Razorpay) {
-      toast.show({
+      toast.error({
         title: 'Gateway Error',
         message: 'Could not load Razorpay payment SDK. Check your internet connection.',
         duration: 4000,
       });
-      button.textContent = originalText;
-      button.disabled = false;
+      restoreButton();
       return;
     }
 
     try {
-      toast.show({
+      toast.info({
         title: 'Opening Checkout',
-        message: `Securing price for ${planTitle} (${billingCycle})...`,
-        duration: 2000,
+        message: `Securing verified order for ${planTitle} (${billingCycle})...`,
+        duration: 2500,
       });
 
-      let orderData = null;
-
-      // 1. Server-side order creation with strict 5-second timeout
+      // 1. Mandatory server-side order creation with 8-second timeout
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 8000);
+      let orderResp;
+      let orderData = {};
       try {
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 5000);
-
-        const orderResp = await fetch(`${APP_CONFIG.supabase.url}${APP_LINKS.edgeFunctionCreateOrder}`, {
+        orderResp = await fetch(`${APP_CONFIG.supabase.url}${APP_LINKS.edgeFunctionCreateOrder}`, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${APP_CONFIG.supabase.anonKey}`,
-          },
+          headers: supabaseHeaders(session.access_token),
           body: JSON.stringify({
             plan_id: planId,
             billing_cycle: billingCycle,
@@ -256,41 +278,43 @@ export class PricingController {
           }),
           signal: controller.signal,
         });
+        orderData = await orderResp.json().catch(() => ({}));
+      } finally {
         clearTimeout(timeoutId);
-
-        if (orderResp.ok) {
-          orderData = await orderResp.json();
-        } else {
-          console.warn('[Billing] Server order responded with non-200; falling back to direct checkout.');
-        }
-      } catch (fetchErr) {
-        console.warn('[Billing] Server order generation timed out or unreachable; using direct checkout.', fetchErr);
       }
 
-      // Calculate amount in paise (1 INR = 100 paise)
-      const numericPrice = Number(String(price || '0').replace(/[^0-9.]/g, '')) || 0;
-      const finalAmount = orderData?.amount || (Math.round(numericPrice) * 100);
-      const razorpayKey = orderData?.key_id || APP_CONFIG.razorpay.keyId;
-
-      if (!razorpayKey || !finalAmount) {
-        toast.show({
-          title: 'Purchase In Android App',
-          message: 'Online checkout gateway key is not configured on this static host. Complete checkout inside Time Chart Android App -> Billing.',
-          duration: 5000,
+      if (!orderResp.ok || !orderData?.order_id) {
+        const msg = parseSupabaseError(orderData, 'Unable to initialize a verified checkout order. Please try again.');
+        toast.error({
+          title: 'Order Creation Failed',
+          message: msg,
+          duration: 5500,
         });
-        button.textContent = originalText;
-        button.disabled = false;
+        restoreButton();
         return;
       }
 
-      // 2. Open Razorpay Checkout modal
+      const finalAmount = orderData.amount;
+      const razorpayKey = orderData.key_id || APP_CONFIG.razorpay.keyId;
+
+      if (!razorpayKey || !finalAmount) {
+        toast.error({
+          title: 'Checkout Configuration Incomplete',
+          message: 'Payment gateway parameters were incomplete. Please retry or purchase via the Android app.',
+          duration: 5000,
+        });
+        restoreButton();
+        return;
+      }
+
+      // 2. Open Razorpay Checkout modal with server-signed order_id
       const options = {
         key: razorpayKey,
         amount: finalAmount,
-        currency: orderData?.currency || 'INR',
+        currency: orderData.currency || 'INR',
         name: 'Time Chart',
         description: `${planTitle} (${billingCycle})`,
-        order_id: orderData?.order_id || undefined,
+        order_id: orderData.order_id,
         prefill: {
           email: userEmail || '',
         },
@@ -298,98 +322,82 @@ export class PricingController {
           color: '#00F2FE',
         },
         handler: async (response) => {
-          toast.show({
-            title: 'Payment Successful',
-            message: 'Cryptographically validating transaction...',
+          toast.info({
+            title: 'Payment Captured',
+            message: 'Cryptographically validating transaction with server...',
             duration: 3500,
           });
 
           try {
-            if (APP_CONFIG.supabase.url && APP_CONFIG.supabase.anonKey) {
-              const verifyResp = await fetch(`${APP_CONFIG.supabase.url}${APP_LINKS.edgeFunctionVerifyPayment}`, {
-                method: 'POST',
-                headers: {
-                  'Content-Type': 'application/json',
-                  'Authorization': `Bearer ${APP_CONFIG.supabase.anonKey}`,
-                },
-                body: JSON.stringify({
-                  razorpay_order_id: response.razorpay_order_id,
-                  razorpay_payment_id: response.razorpay_payment_id,
-                  razorpay_signature: response.razorpay_signature,
-                  user_id: userId,
-                }),
-              });
+            const verifyResp = await fetch(`${APP_CONFIG.supabase.url}${APP_LINKS.edgeFunctionVerifyPayment}`, {
+              method: 'POST',
+              headers: supabaseHeaders(session.access_token),
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature,
+                user_id: userId,
+              }),
+            });
 
-              const verifyData = await verifyResp.json().catch(() => ({}));
-              if (verifyData.verified) {
-                const expDate = verifyData.expires_at ? new Date(verifyData.expires_at).toLocaleDateString() : '';
-                toast.show({
-                  title: '🎉 Access Active!',
-                  message: `Unlocked ${planTitle}! Your ${verifyData.tier ? verifyData.tier.toUpperCase() : ''} tier is live${expDate ? ` until ${expDate}` : ''}.`,
-                  duration: 8000,
-                });
-                if (verifyData.tier) {
-                  localStorage.setItem(APP_CONFIG.storageKeys.activeTier, verifyData.tier);
-                }
+            const verifyData = await verifyResp.json().catch(() => ({}));
+            if (verifyResp.ok && verifyData.verified) {
+              const expDate = verifyData.expires_at ? new Date(verifyData.expires_at).toLocaleDateString() : '';
+              toast.success({
+                title: 'Access Active',
+                message: `Unlocked ${planTitle}! Your ${verifyData.tier ? verifyData.tier.toUpperCase() : ''} tier is live${expDate ? ` until ${expDate}` : ''}.`,
+                duration: 8000,
+              });
+              if (verifyData.tier) {
+                localStorage.setItem(APP_CONFIG.storageKeys.activeTier, verifyData.tier);
               }
             } else {
-              toast.show({
-                title: '🎉 Payment Received!',
-                message: `Unlocked ${planTitle}! Thank you for supporting Time Chart.`,
-                duration: 6000,
+              const errMsg = parseSupabaseError(verifyData, 'Server verification did not complete cleanly.');
+              toast.error({
+                title: 'Verification Attention Needed',
+                message: `${errMsg} Reference: ${response.razorpay_payment_id || orderData.order_id}`,
+                duration: 8000,
               });
             }
-          } catch (verErr) {
-            console.error('Verify error:', verErr);
+          } catch (_) {
+            toast.error({
+              title: 'Verification Network Error',
+              message: `Payment captured (${response.razorpay_payment_id || 'pending'}), but verification could not reach the server. Please check Billing in the Android app.`,
+              duration: 8000,
+            });
           } finally {
-            button.textContent = originalText;
-            button.disabled = false;
+            restoreButton();
           }
         },
         modal: {
           ondismiss: () => {
-            button.textContent = originalText;
-            button.disabled = false;
+            restoreButton();
           },
         },
       };
 
       const rzp = new window.Razorpay(options);
       rzp.on('payment.failed', (failResp) => {
-        toast.show({
+        toast.error({
           title: 'Payment Incomplete',
           message: failResp.error?.description || 'Payment was not completed.',
-          duration: 4000,
+          duration: 4500,
         });
-        button.textContent = originalText;
-        button.disabled = false;
+        restoreButton();
       });
 
       rzp.open();
-
-      // Instantly restore button state once checkout sheet has popped up
-      setTimeout(() => {
-        button.textContent = originalText;
-        button.disabled = false;
-      }, 1000);
-
+      button.textContent = 'Checkout Open...';
     } catch (err) {
-      console.error('Checkout error:', err);
-      toast.show({
+      const friendly = err?.name === 'AbortError'
+        ? 'Server took too long to prepare checkout. Please check your connection and try again.'
+        : 'Could not initiate checkout session. Please try again.';
+      toast.error({
         title: 'Checkout Alert',
-        message: err.message || 'Could not initiate checkout session. Please try again.',
-        duration: 4000,
+        message: friendly,
+        duration: 4500,
       });
-      button.textContent = originalText;
-      button.disabled = false;
-    } finally {
-      // Ensure button is never left permanently disabled
-      setTimeout(() => {
-        if (button.textContent === 'Connecting...') {
-          button.textContent = originalText;
-          button.disabled = false;
-        }
-      }, 3000);
+      restoreButton();
     }
   }
 

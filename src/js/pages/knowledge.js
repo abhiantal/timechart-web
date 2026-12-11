@@ -38,6 +38,16 @@ class KnowledgeController {
         this.applyFilter();
       }
     });
+
+    // Fallback handler for study images without inline onerror attributes
+    document.addEventListener('error', (e) => {
+      const img = e.target;
+      if (img && img.tagName === 'IMG' && img.dataset.fallbackSrc) {
+        const fallback = img.dataset.fallbackSrc;
+        delete img.dataset.fallbackSrc;
+        img.src = fallback;
+      }
+    }, true);
   }
 
   applyFilter() {

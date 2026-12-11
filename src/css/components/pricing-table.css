@@ -701,8 +701,8 @@
   color: var(--color-emerald, #059669);
 }
 [data-theme="dark"] .btn-pass-cyber.emerald-glow {
-  border-color: #10B981;
-  color: #10B981;
+  border-color: #34D399;
+  color: #34D399;
 }
 
 .btn-pass-cyber.emerald-glow:hover {
@@ -721,7 +721,7 @@
 }
 [data-theme="dark"] .btn-pass-cyber.purple-glow {
   border-color: #A855F7;
-  color: #C084FC;
+  color: #D8B4FE;
 }
 
 .btn-pass-cyber.purple-glow:hover {
@@ -739,11 +739,18 @@
   background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(2, 132, 199, 0.05) 100%);
   border: 1px solid rgba(99, 102, 241, 0.25);
   border-radius: var(--radius-xl);
-  padding: 2rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
   backdrop-filter: var(--glass-blur-lg);
   -webkit-backdrop-filter: var(--glass-blur-lg);
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.squad-hero-card .flex-between {
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .squad-members-avatars {

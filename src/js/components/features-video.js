@@ -3,7 +3,8 @@
  * Manages video previews on feature cards (hover to play, theater mode lightbox).
  */
 
-import { tabController } from './tabs.js?v=93';
+import { tabController } from './tabs.js?v=94';
+import { escapeHtml } from '../utils/dom.js?v=94';
 
 export class FeatureVideoController {
   constructor() {
@@ -131,11 +132,10 @@ export class FeatureVideoController {
           return;
         }
 
-        const activeImg = gallery ? gallery.querySelector('.gallery-slide-img.active') : null;
-        const imgSrc = (activeImg && activeImg.getAttribute('src')) || imageExpandBtn.getAttribute('data-image-src') || '';
+        const imgSrc = imageExpandBtn.getAttribute('data-image-src') || '';
         const title = imageExpandBtn.getAttribute('data-image-title') || 'Interface Screenshot Gallery';
         const badge = imageExpandBtn.getAttribute('data-image-badge') || 'UI CAPTURE';
-        const desc = (activeImg && activeImg.getAttribute('data-caption')) || imageExpandBtn.getAttribute('data-image-desc') || '';
+        const desc = imageExpandBtn.getAttribute('data-image-desc') || '';
         const featureId = imageExpandBtn.getAttribute('data-feature-id') || '';
         if (imgSrc) {
           this.openTheaterImage(imgSrc, featureId, title, badge, desc);
@@ -264,9 +264,20 @@ export class FeatureVideoController {
     this.bindSwipeGestures();
     this.observePageGalleries();
 
+    let resizeRaf = null;
     window.addEventListener('resize', () => {
-      const openModal = document.querySelector('#feature-video-modal.open');
-      if (openModal) this.syncTheaterViewportFit(openModal);
+      if (resizeRaf) return;
+      resizeRaf = requestAnimationFrame(() => {
+        resizeRaf = null;
+        const openModal = document.querySelector('#feature-video-modal.open');
+        if (openModal) this.syncTheaterViewportFit(openModal);
+      });
+    });
+
+    window.addEventListener('nexgen:tab-changed', () => {
+      if (document.querySelector('#feature-video-modal.open')) {
+        this.closeTheater();
+      }
     });
   }
 
@@ -372,11 +383,34 @@ export class FeatureVideoController {
   }
 
   escapeHtml(str) {
-    return String(str || '')
-      .replace(/&/g, '&amp;')
-      .replace(/"/g, '&quot;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
+    return escapeHtml(str);
+  }
+
+  /**
+   * Configures Deep Dive CTA visibility so it only shows on main #features overview cards.
+   */
+  configureTheaterDeepDive(modal, featureId) {
+    const deepDiveBtn = modal?.querySelector('#theater-deep-dive-btn');
+    if (!deepDiveBtn) return;
+
+    const hash = window.location.hash || '';
+    const isStudyPage = hash.startsWith('#study') || hash.startsWith('#knowledge') || !!document.querySelector('.study-detail-section') || !!document.querySelector('.study-detail-hero-media');
+    const isDetailPage = (hash.startsWith('#features/') && hash.length > '#features/'.length) || !!document.querySelector('.module-detail-hero') || isStudyPage;
+    const isValidOverviewFeature = Boolean(featureId && !featureId.startsWith('study') && !isDetailPage && !isStudyPage);
+
+    if (isValidOverviewFeature) {
+      deepDiveBtn.style.setProperty('display', 'inline-flex', 'important');
+      deepDiveBtn.setAttribute('href', `#features/${featureId}`);
+      deepDiveBtn.setAttribute('data-tab-target', `features/${featureId}`);
+      deepDiveBtn.onclick = (e) => {
+        e.preventDefault();
+        this.closeTheater();
+        tabController.navigate(`features/${featureId}`, true);
+      };
+    } else {
+      deepDiveBtn.style.setProperty('display', 'none', 'important');
+      deepDiveBtn.onclick = null;
+    }
   }
 
   centerThumbInStrip(container, thumbEl) {
@@ -547,24 +581,7 @@ export class FeatureVideoController {
     if (desc) desc.textContent = descText;
 
     // Remove Deep Dive button for detail pages & study pages (only show when on main features overview)
-    const isStudyPage = window.location.hash.startsWith('#study') || window.location.hash.startsWith('#knowledge') || !!document.querySelector('.study-detail-section') || !!document.querySelector('.study-detail-hero-media');
-    const isDetailPage = (window.location.hash.startsWith('#features/') && window.location.hash.length > '#features/'.length) || !!document.querySelector('.module-detail-hero') || isStudyPage;
-    const isValidOverviewFeature = featureId && !featureId.startsWith('study') && !isDetailPage && !isStudyPage;
-
-    if (deepDiveBtn) {
-      if (isValidOverviewFeature) {
-        deepDiveBtn.style.setProperty('display', 'inline-flex', 'important');
-        deepDiveBtn.setAttribute('href', `#features/${featureId}`);
-        deepDiveBtn.setAttribute('data-tab-target', `features/${featureId}`);
-        deepDiveBtn.onclick = (e) => {
-          e.preventDefault();
-          this.closeTheater();
-          tabController.navigate(`features/${featureId}`, true);
-        };
-      } else {
-        deepDiveBtn.style.setProperty('display', 'none', 'important');
-      }
-    }
+    this.configureTheaterDeepDive(modal, featureId);
 
     // Show and configure video player
     if (player) {
@@ -674,25 +691,7 @@ export class FeatureVideoController {
     this.setTheaterGalleryIndex(this.theaterCurrentIndex);
 
     // Deep Dive button visibility
-    const deepDiveBtn = modal.querySelector('#theater-deep-dive-btn');
-    const isStudyPage = window.location.hash.startsWith('#study') || window.location.hash.startsWith('#knowledge') || !!document.querySelector('.study-detail-section') || !!document.querySelector('.study-detail-hero-media');
-    const isDetailPage = (window.location.hash.startsWith('#features/') && window.location.hash.length > '#features/'.length) || !!document.querySelector('.module-detail-hero') || isStudyPage;
-    const isValidOverviewFeature = this.theaterFeatureId && !this.theaterFeatureId.startsWith('study') && !isDetailPage && !isStudyPage;
-
-    if (deepDiveBtn) {
-      if (isValidOverviewFeature) {
-        deepDiveBtn.style.setProperty('display', 'inline-flex', 'important');
-        deepDiveBtn.setAttribute('href', `#features/${this.theaterFeatureId}`);
-        deepDiveBtn.setAttribute('data-tab-target', `features/${this.theaterFeatureId}`);
-        deepDiveBtn.onclick = (e) => {
-          e.preventDefault();
-          this.closeTheater();
-          tabController.navigate(`features/${this.theaterFeatureId}`, true);
-        };
-      } else {
-        deepDiveBtn.style.setProperty('display', 'none', 'important');
-      }
-    }
+    this.configureTheaterDeepDive(modal, this.theaterFeatureId);
 
     modal.classList.add('open');
     modal.classList.add('theater-gallery-mode');
@@ -825,24 +824,7 @@ export class FeatureVideoController {
     if (desc) desc.textContent = descText || '';
 
     // Remove Deep Dive button for detail pages & study pages
-    const isStudyPage = window.location.hash.startsWith('#study') || window.location.hash.startsWith('#knowledge') || !!document.querySelector('.study-detail-section') || !!document.querySelector('.study-detail-hero-media');
-    const isDetailPage = (window.location.hash.startsWith('#features/') && window.location.hash.length > '#features/'.length) || !!document.querySelector('.module-detail-hero') || isStudyPage;
-    const isValidOverviewFeature = featureId && !featureId.startsWith('study') && !isDetailPage && !isStudyPage;
-
-    if (deepDiveBtn) {
-      if (isValidOverviewFeature) {
-        deepDiveBtn.style.setProperty('display', 'inline-flex', 'important');
-        deepDiveBtn.setAttribute('href', `#features/${featureId}`);
-        deepDiveBtn.setAttribute('data-tab-target', `features/${featureId}`);
-        deepDiveBtn.onclick = (e) => {
-          e.preventDefault();
-          this.closeTheater();
-          tabController.navigate(`features/${featureId}`, true);
-        };
-      } else {
-        deepDiveBtn.style.setProperty('display', 'none', 'important');
-      }
-    }
+    this.configureTheaterDeepDive(modal, featureId);
 
     modal.classList.add('open', 'theater-gallery-mode', 'theater-single-image');
     modal.setAttribute('aria-hidden', 'false');

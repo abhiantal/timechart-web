@@ -3,16 +3,16 @@
  * Entry point orchestrating core modules, components, tabs, and animations.
  */
 
-import { APP_CONFIG } from './core/config.js?v=93';
-import { themeEngine } from './core/theme.js?v=93';
-import { navbarController } from './components/navbar.js?v=86';
-import { tabController } from './components/tabs.js?v=93';
-import { pricingController } from './components/pricing.js?v=93';
-import { homeController } from './pages/home.js?v=86';
-import { featureVideoController } from './components/features-video.js?v=93';
-import { feedbackController } from './pages/feedback.js?v=93';
-import { scrollReveal } from './utils/animation.js?v=86';
-import { $$ } from './utils/dom.js?v=86';
+import { APP_CONFIG } from './core/config.js?v=94';
+import { themeEngine } from './core/theme.js?v=94';
+import { navbarController } from './components/navbar.js?v=94';
+import { tabController } from './components/tabs.js?v=94';
+import { pricingController } from './components/pricing.js?v=94';
+import { homeController } from './pages/home.js?v=94';
+import { featureVideoController } from './components/features-video.js?v=94';
+import { feedbackController } from './pages/feedback.js?v=94';
+import { scrollReveal } from './utils/animation.js?v=94';
+import { $$ } from './utils/dom.js?v=94';
 
 // Expose on window for runtime and inline interaction
 window.featureVideoController = featureVideoController;
@@ -63,6 +63,19 @@ class NextGenApp {
   initNumberCounters() {
     const counters = $$('[data-counter-target]');
     if (!counters.length) return;
+
+    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      counters.forEach((el) => {
+        const target = parseInt(el.getAttribute('data-counter-target'), 10);
+        const suffix = el.getAttribute('data-counter-suffix') || '';
+        const prefix = el.getAttribute('data-counter-prefix') || '';
+        if (!Number.isNaN(target)) {
+          el.textContent = `${prefix}${target.toLocaleString()}${suffix}`;
+        }
+      });
+      return;
+    }
 
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {

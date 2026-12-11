@@ -1,38 +1,12 @@
 /**
  * NextGen Page Controller - Home
- * Manages phone mockup preview tab switching, APK download triggers, and email copy.
+ * Manages phone mockup preview tab switching, Play Store triggers, and email copy.
  * Uses event delegation for seamless dynamic page combining.
  */
 
-import { $, $$ } from '../utils/dom.js?v=86';
-import { toast } from '../components/toast.js?v=86';
-
-// Helper for bulletproof clipboard copy with legacy/headless fallback
-async function copyText(text) {
-  if (navigator.clipboard && window.isSecureContext) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch (e) {
-      // Fall through to textarea fallback
-    }
-  }
-  try {
-    const textArea = document.createElement('textarea');
-    textArea.value = text;
-    textArea.style.position = 'fixed';
-    textArea.style.left = '-999999px';
-    textArea.style.top = '-999999px';
-    document.body.appendChild(textArea);
-    textArea.focus();
-    textArea.select();
-    const successful = document.execCommand('copy');
-    document.body.removeChild(textArea);
-    return successful;
-  } catch (err) {
-    return false;
-  }
-}
+import { $, $$ } from '../utils/dom.js?v=94';
+import { copyPortalText } from '../core/supabase-portal.js?v=94';
+import { toast } from '../components/toast.js?v=94';
 
 // Dual Navigation Model Data (Architecture & Feature Highlights)
 const DUAL_NAV_CONFIG = {
@@ -207,15 +181,15 @@ class HomeController {
 
     // Update initial UI states removed from duplicate calls below
 
-    // 2. APK Download Buttons Toast Feedback
+    // 2. Google Play Store CTA Toast Feedback
     document.addEventListener('click', (e) => {
-      const downloadBtn = e.target.closest('#hero-apk-download-btn, #direct-apk-download-btn, .home-download-btn');
-      if (!downloadBtn) return;
+      const storeBtn = e.target.closest('#hero-playstore-btn, #direct-playstore-btn, .home-download-btn');
+      if (!storeBtn) return;
 
-      toast.show({
-        title: '📥 Downloading Time Chart APK',
-        message: 'v1.0.0 package download initiated! Open your Downloads folder and tap time-chart.apk to install.',
-        duration: 5000
+      toast.info({
+        title: 'Opening Google Play Store',
+        message: 'Navigating to Time Chart on Google Play for verified Android installation.',
+        duration: 4500
       });
     });
 
@@ -229,15 +203,15 @@ class HomeController {
       const email = copyTile.getAttribute('data-copy-email') || copyTile.getAttribute('data-copy');
       if (!email) return;
 
-      await copyText(email);
+      await copyPortalText(email);
 
       // Visual badge feedback on tile
       const badge = copyTile.querySelector('.contact-copy-badge span');
       const originalText = badge ? badge.textContent : 'COPY';
       if (badge) badge.textContent = 'COPIED!';
 
-      toast.show({
-        title: '📋 Copied to Clipboard',
+      toast.success({
+        title: 'Copied to Clipboard',
         message: email,
         duration: 3000
       });
@@ -283,9 +257,14 @@ class HomeController {
       }
     });
 
-    // Re-align on window resize
+    // Re-align dual nav indicator on viewport resize (debounced, only when mounted)
+    let resizeTimer = null;
     window.addEventListener('resize', () => {
-      this.renderDualNavState();
+      if (!$('#dual-nav-console')) return;
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if ($('#dual-nav-console')) this.renderDualNavState();
+      }, 120);
     });
   }
 
@@ -324,8 +303,8 @@ class HomeController {
 
     if (showFeedback) {
       const modeData = DUAL_NAV_CONFIG[mode];
-      toast.show({
-        title: `📳 Haptic Switch: ${modeData.name}`,
+      toast.info({
+        title: `Haptic Switch: ${modeData.name}`,
         message: `Switched via HapticFeedback to ${modeData.name}`,
         duration: 3500
       });
@@ -469,11 +448,23 @@ class HomeController {
       }
     };
 
+    let userPausedDemo = false;
+
+    const toggleDemoPlayback = () => {
+      if (video.paused) {
+        userPausedDemo = false;
+        video.play().catch(() => {});
+      } else {
+        userPausedDemo = true;
+        video.pause();
+      }
+      syncIcons();
+    };
+
     // Toggle on button click
     playBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      video.paused ? video.play() : video.pause();
-      syncIcons();
+      toggleDemoPlayback();
     });
 
     // Toggle on card click (excluding buttons/links)
@@ -481,27 +472,32 @@ class HomeController {
     if (card) {
       card.addEventListener('click', (e) => {
         if (e.target.closest('button') || e.target.closest('a')) return;
-        video.paused ? video.play() : video.pause();
-        syncIcons();
+        toggleDemoPlayback();
       });
     }
 
     video.addEventListener('play', syncIcons);
     video.addEventListener('pause', syncIcons);
 
-    // Auto-pause when scrolled out of view, resume when back
+    // Disconnect previous observer across re-mounts before attaching new one
+    if (this.demoObserver) {
+      this.demoObserver.disconnect();
+      this.demoObserver = null;
+    }
+
+    // Auto-pause when scrolled out of view; resume only if user didn't explicitly pause
     if ('IntersectionObserver' in window) {
-      const observer = new IntersectionObserver((entries) => {
+      this.demoObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (!entry.isIntersecting) {
-            video.pause();
-          } else if (video.paused) {
+            if (!video.paused) video.pause();
+          } else if (video.paused && !userPausedDemo) {
             video.play().catch(() => {});
           }
           syncIcons();
         });
       }, { threshold: 0.25 });
-      observer.observe(video);
+      this.demoObserver.observe(video);
     }
   }
 

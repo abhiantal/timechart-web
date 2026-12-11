@@ -58,6 +58,12 @@ select {
   outline: none;
 }
 
+code,
+pre {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
 button {
   cursor: pointer;
 }

@@ -4,7 +4,7 @@
  * and payment flow orchestration.
  */
 
-import { toast } from './toast.js?v=86';
+import { toast } from './toast.js?v=94';
 
 class CheckoutModalController {
   constructor() {
@@ -106,10 +106,22 @@ class CheckoutModalController {
    * Opens the checkout modal and resolves with user identifier or null if dismissed.
    */
   open({ planId, planTitle, billingCycle, price, cycleText, subText, inputHint }) {
+    // Dispose any prior open modal listeners & pending promise before reopening
+    if (this.isOpen) {
+      this.close();
+    }
+
     return new Promise((resolve) => {
       const modal = this.getOrCreateModal();
       this.isOpen = true;
       this.activeResolve = resolve;
+
+      if (!this._tabListenerBound) {
+        this._tabListenerBound = true;
+        window.addEventListener('nexgen:tab-changed', () => {
+          if (this.isOpen) this.close();
+        });
+      }
 
       const planNameEl = modal.querySelector('#modal-plan-name');
       const planCycleText = modal.querySelector('#modal-plan-cycle-text');
@@ -163,10 +175,16 @@ class CheckoutModalController {
         modal.removeEventListener('click', handleBackdropClick);
         if (launchBtn) launchBtn.removeEventListener('click', handleConfirm);
         if (inputEl) inputEl.removeEventListener('keydown', handleInputKey);
+        if (this.activeCleanup === cleanup) {
+          this.activeCleanup = null;
+        }
       };
+
+      this.activeCleanup = cleanup;
 
       const handleClose = () => {
         cleanup();
+        this.activeResolve = null;
         resolve(null);
       };
 
@@ -180,7 +198,7 @@ class CheckoutModalController {
         const val = inputEl ? inputEl.value.trim() : '';
         if (!val) {
           if (inputEl) inputEl.focus();
-          toast.show({
+          toast.warning({
             title: 'Account Required',
             message: 'Please enter your account email or User ID to link your access.',
             duration: 3500,
@@ -188,6 +206,7 @@ class CheckoutModalController {
           return;
         }
         cleanup();
+        this.activeResolve = null;
         resolve(val);
       };
 
@@ -222,16 +241,19 @@ class CheckoutModalController {
   }
 
   /**
-   * Programmatically closes the modal.
+   * Programmatically closes the modal and removes attached listeners.
    */
   close() {
-    if (this.modal && this.isOpen) {
+    if (this.activeCleanup) {
+      this.activeCleanup();
+    } else if (this.modal && this.isOpen) {
       this.modal.classList.remove('open');
       this.isOpen = false;
-      if (this.activeResolve) {
-        this.activeResolve(null);
-        this.activeResolve = null;
-      }
+    }
+    if (this.activeResolve) {
+      const resolvePending = this.activeResolve;
+      this.activeResolve = null;
+      resolvePending(null);
     }
   }
 }

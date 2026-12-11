@@ -3,8 +3,8 @@
  * Seamless Light and Dark mode management with system sync and persistent state.
  */
 
-import { APP_CONFIG } from './config.js?v=93';
-import { appStorage } from './storage.js?v=86';
+import { APP_CONFIG } from './config.js?v=94';
+import { appStorage } from './storage.js?v=94';
 
 class ThemeEngine {
   constructor() {
@@ -28,13 +28,15 @@ class ThemeEngine {
   /**
    * Apply theme attribute to root <html> element.
    */
-  applyTheme(theme) {
+  applyTheme(theme, persist = true) {
     this.currentTheme = theme;
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.style.colorScheme = theme;
 
-    // Persist to storage
-    appStorage.set(this.storageKey, theme);
+    // Persist explicit user choice to storage without clobbering OS auto-sync on boot
+    if (persist) {
+      appStorage.set(this.storageKey, theme);
+    }
 
     // Update all theme toggle elements
     this.updateToggleControls(theme);
@@ -81,13 +83,13 @@ class ThemeEngine {
    */
   init() {
     const initialTheme = this.resolveInitialTheme();
-    this.applyTheme(initialTheme);
+    this.applyTheme(initialTheme, false);
 
-    // Listen for OS system theme changes if user hasn't explicitly set one in current session
+    // Listen for OS system theme changes if user hasn't explicitly set one
     this.mediaQuery.addEventListener('change', (e) => {
       const saved = appStorage.get(this.storageKey);
       if (!saved) {
-        this.applyTheme(e.matches ? APP_CONFIG.themes.DARK : APP_CONFIG.themes.LIGHT);
+        this.applyTheme(e.matches ? APP_CONFIG.themes.DARK : APP_CONFIG.themes.LIGHT, false);
       }
     });
 

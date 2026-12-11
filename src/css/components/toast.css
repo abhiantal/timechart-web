@@ -42,6 +42,37 @@
   margin-top: 2px;
 }
 
+.toast-success {
+  border-color: var(--color-emerald);
+  box-shadow: var(--shadow-lg), 0 0 20px var(--color-emerald-glow);
+}
+
+.toast-success .toast-icon {
+  color: var(--color-emerald);
+}
+
+.toast-error {
+  border-color: var(--color-rose);
+  box-shadow: var(--shadow-lg), 0 0 20px rgba(225, 29, 72, 0.25);
+}
+
+.toast-error .toast-icon {
+  color: var(--color-rose);
+}
+
+.toast-warning {
+  border-color: var(--color-amber);
+  box-shadow: var(--shadow-lg), 0 0 20px rgba(217, 119, 6, 0.25);
+}
+
+.toast-warning .toast-icon {
+  color: var(--color-amber);
+}
+
+.toast-info {
+  border-color: var(--color-cyan);
+}
+
 .toast-content {
   flex-grow: 1;
 }

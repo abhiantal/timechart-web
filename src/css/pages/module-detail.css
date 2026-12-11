@@ -895,7 +895,7 @@
   letter-spacing: 0.05em;
 }
 
-/* 8. FOOTER PAGINATION - Always in the same horizontal row */
+/* 8. FOOTER PAGINATION - Always in the same horizontal row, wraps cleanly on ultra-narrow viewports */
 .module-pagination-footer {
   margin-top: var(--space-4xl);
   padding-top: var(--space-xl);
@@ -904,23 +904,24 @@
   flex-direction: row !important;
   align-items: center !important;
   justify-content: space-between !important;
-  flex-wrap: nowrap !important;
-  gap: var(--space-md);
+  flex-wrap: wrap !important;
+  gap: var(--space-sm);
   width: 100% !important;
 }
 
 .pagination-nav-link {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
-  padding: 0.75rem 1.25rem;
+  gap: var(--space-xs);
+  padding: 0.65rem 1rem;
+  max-width: 100%;
   background: var(--surface-glass);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   color: var(--text-primary);
   text-decoration: none;
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: clamp(0.82rem, 2.5vw, 0.95rem);
   transition: all 0.25s ease;
 }
 
@@ -939,38 +940,45 @@
   margin-bottom: var(--space-2xl);
 }
 
-.module-tier-table-wrapper {
+.module-tier-table-wrapper,
+.tier-matrix-card {
   background: var(--surface-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   overflow: hidden;
-  box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.6);
+  box-shadow: var(--shadow-md);
   position: relative;
+  max-width: 100%;
 }
 
-.module-tier-table-scroll {
+.module-tier-table-scroll,
+.tier-table-wrapper {
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
-.module-tier-table {
+.module-tier-table,
+.tier-matrix-table {
   width: 100%;
   border-collapse: collapse;
   text-align: left;
-  min-width: 680px;
+  min-width: 640px;
 }
 
 .module-tier-table th,
-.module-tier-table td {
+.module-tier-table td,
+.tier-matrix-table th,
+.tier-matrix-table td {
   padding: 1rem 1.25rem;
   border-bottom: 1px solid var(--border-subtle);
   font-size: 0.88rem;
   vertical-align: middle;
 }
 
-.module-tier-table th {
-  background: rgba(8, 14, 26, 0.95);
+.module-tier-table th,
+.tier-matrix-table th {
+  background: var(--bg-surface-subtle);
   font-family: var(--font-heading);
   font-weight: 700;
   font-size: 0.82rem;
@@ -978,31 +986,60 @@
   letter-spacing: 0.02em;
 }
 
-.module-tier-table th.col-feature {
+[data-theme="dark"] .module-tier-table th,
+[data-theme="dark"] .tier-matrix-table th {
+  background: rgba(8, 14, 26, 0.95);
+}
+
+.module-tier-table th.col-feature,
+.tier-matrix-table th.col-feature {
   width: 28%;
 }
 
-.module-tier-table th.col-pro {
+.module-tier-table th.col-pro,
+.tier-matrix-table th.col-pro {
+  color: var(--color-cyan);
+  background: rgba(3, 105, 161, 0.08);
+  border-top: 2px solid var(--color-cyan);
+}
+
+[data-theme="dark"] .module-tier-table th.col-pro,
+[data-theme="dark"] .tier-matrix-table th.col-pro {
   color: #00F2FE;
   background: rgba(0, 242, 254, 0.08);
   border-top: 2px solid #00F2FE;
 }
 
-.module-tier-table td.col-pro {
-  background: rgba(0, 242, 254, 0.03);
+.module-tier-table td.col-pro,
+.tier-matrix-table td.col-pro {
+  background: rgba(3, 105, 161, 0.04);
   font-weight: 600;
+  color: var(--text-primary);
+}
+
+[data-theme="dark"] .module-tier-table td.col-pro,
+[data-theme="dark"] .tier-matrix-table td.col-pro {
+  background: rgba(0, 242, 254, 0.03);
   color: #F8FAFC;
 }
 
-.module-tier-table tr:last-child td {
+.module-tier-table tr:last-child td,
+.tier-matrix-table tr:last-child td {
   border-bottom: none;
 }
 
-.module-tier-table tbody tr:hover td {
-  background: rgba(255, 255, 255, 0.02);
+.module-tier-table tbody tr:hover td,
+.tier-matrix-table tbody tr:hover td {
+  background: var(--bg-surface-subtle);
 }
 
-.module-tier-table tbody tr:hover td.col-pro {
+.module-tier-table tbody tr:hover td.col-pro,
+.tier-matrix-table tbody tr:hover td.col-pro {
+  background: rgba(3, 105, 161, 0.08);
+}
+
+[data-theme="dark"] .module-tier-table tbody tr:hover td.col-pro,
+[data-theme="dark"] .tier-matrix-table tbody tr:hover td.col-pro {
   background: rgba(0, 242, 254, 0.06);
 }
 
@@ -1041,15 +1078,15 @@
 }
 
 .tier-tag.unlocked {
-  color: #10B981;
+  color: var(--color-emerald);
 }
 
 .tier-tag.locked {
-  color: #EF4444;
+  color: var(--color-rose);
 }
 
 .tier-tag.highlight {
-  color: #00F2FE;
+  color: var(--color-cyan);
   font-weight: 700;
 }
 
@@ -1058,10 +1095,14 @@
   align-items: center;
   justify-content: space-between;
   padding: 1rem 1.4rem;
-  background: rgba(6, 11, 20, 0.6);
+  background: var(--bg-surface-subtle);
   border-top: 1px solid var(--border-subtle);
   flex-wrap: wrap;
   gap: 1rem;
+}
+
+[data-theme="dark"] .tier-pass-footer {
+  background: rgba(6, 11, 20, 0.6);
 }
 
 .tier-pass-footer p {
@@ -1441,12 +1482,18 @@
 
 .friction-consequence {
   padding: 10px 14px;
-  background: rgba(0, 0, 0, 0.25);
+  background: rgba(190, 18, 60, 0.08);
   border-radius: var(--radius-md);
-  border-left: 2px solid #EF4444;
+  border-left: 2px solid var(--color-rose);
   font-size: 0.8rem;
-  color: #FCA5A5;
+  color: #9F1239;
   line-height: 1.45;
+}
+
+[data-theme="dark"] .friction-consequence {
+  background: rgba(0, 0, 0, 0.25);
+  border-left-color: #EF4444;
+  color: #FCA5A5;
 }
 
 /* 5. Solution Pillars Grid */

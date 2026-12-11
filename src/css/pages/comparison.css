@@ -514,7 +514,7 @@
 }
 
 .comp-filter-btn.active {
-  background: var(--grad-primary);
+  background: linear-gradient(135deg, #0369A1 0%, #1D4ED8 55%, #6D28D9 100%);
   border-color: transparent;
   color: #ffffff;
   box-shadow: 0 4px 14px var(--color-cyan-glow);

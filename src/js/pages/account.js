@@ -5,17 +5,21 @@
  * Clear App Data, and Permanent Account Deletion.
  */
 
-import { APP_CONFIG } from '../core/config.js?v=93';
-import { toast } from '../components/toast.js?v=86';
+import { APP_CONFIG } from '../core/config.js?v=94';
+import { toast } from '../components/toast.js?v=94';
 import {
   SESSION_STORAGE_KEY,
   DRAFT_PREFIX,
+  supabaseHeaders,
   loadStoredSession,
   saveStoredSession,
   clearStoredSession,
+  parseSupabaseError,
+  setButtonBusy as setPortalButtonBusy,
+  copyPortalText,
   refreshSupabaseSession,
   ensureFreshSession,
-} from '../core/supabase-portal.js?v=93';
+} from '../core/supabase-portal.js?v=94';
 
 const AFFILIATION_LABELS = {
   organization: 'Company / School',
@@ -78,29 +82,6 @@ function sanitizeUsername(raw) {
   return (raw || '').trim().replace(/[^a-zA-Z0-9_]/g, '').toLowerCase();
 }
 
-async function copyToClipboard(text) {
-  if (!text) return false;
-  if (navigator.clipboard && window.isSecureContext) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch (_) {}
-  }
-  try {
-    const area = document.createElement('textarea');
-    area.value = text;
-    area.style.position = 'fixed';
-    area.style.left = '-99999px';
-    document.body.appendChild(area);
-    area.select();
-    const ok = document.execCommand('copy');
-    document.body.removeChild(area);
-    return ok;
-  } catch (_) {
-    return false;
-  }
-}
-
 export class AccountController {
   constructor() {
     this.isInitialized = false;
@@ -157,11 +138,12 @@ export class AccountController {
     const authType = params.get('type') || '';
 
     if (accessToken) {
-      this.saveSession({
+      // Keep callback session in memory even when user object is fetched asynchronously by init()
+      this.session = {
         access_token: accessToken,
         refresh_token: refreshToken,
         user: null,
-      });
+      };
       this.recoveryPending = authType === 'recovery';
       this.memberTab = 'profile';
       return true;
@@ -175,7 +157,9 @@ export class AccountController {
       this.guestMode = initialMode;
       this.memberTab = 'profile';
     }
-    this.restoreSession();
+    if (!this.session?.access_token) {
+      this.restoreSession();
+    }
     this.lastDeletionReceipt = null;
 
     if (!this.isInitialized) {
@@ -408,6 +392,9 @@ export class AccountController {
       if (e.target.closest('#edit-profile-cancel-btn')) {
         e.preventDefault();
         this.memberTab = 'profile';
+        this.editInitializedForUserId = null;
+        this.editRemoveAvatarRequested = false;
+        this.avatarFiles.edit = null;
         this.hideAlert();
         this.syncUI();
         return;
@@ -459,8 +446,8 @@ export class AccountController {
       if (e.target.closest('#profile-copy-username-btn')) {
         e.preventDefault();
         const uname = this.profile?.username ? `@${this.profile.username}` : '';
-        copyToClipboard(uname).then((ok) => {
-          if (ok) toast.show({ title: 'Copied', message: `${uname} copied to clipboard.`, duration: 2200 });
+        copyPortalText(uname).then((ok) => {
+          if (ok) toast.success({ title: 'Copied', message: `${uname} copied to clipboard.`, duration: 2200 });
         });
         return;
       }
@@ -468,8 +455,8 @@ export class AccountController {
       if (e.target.closest('#profile-copy-userid-btn')) {
         e.preventDefault();
         const uid = this.session?.user?.id || '';
-        copyToClipboard(uid).then((ok) => {
-          if (ok) toast.show({ title: 'Copied', message: 'User ID copied to clipboard.', duration: 2200 });
+        copyPortalText(uid).then((ok) => {
+          if (ok) toast.success({ title: 'Copied', message: 'User ID copied to clipboard.', duration: 2200 });
         });
         return;
       }
@@ -477,8 +464,8 @@ export class AccountController {
       if (e.target.closest('#profile-copy-referral-btn')) {
         e.preventDefault();
         const link = this.referralInfo?.referral_link || '';
-        copyToClipboard(link).then((ok) => {
-          if (ok) toast.show({ title: 'Copied Referral Link', message: 'Your invite link is ready to share.', duration: 2500 });
+        copyPortalText(link).then((ok) => {
+          if (ok) toast.success({ title: 'Copied Referral Link', message: 'Your invite link is ready to share.', duration: 2500 });
         });
         return;
       }
@@ -555,11 +542,7 @@ export class AccountController {
   }
 
   getSupabaseHeaders(accessToken = null) {
-    return {
-      'apikey': APP_CONFIG.supabase.anonKey,
-      'Authorization': `Bearer ${accessToken || APP_CONFIG.supabase.anonKey}`,
-      'Content-Type': 'application/json',
-    };
+    return supabaseHeaders(accessToken || APP_CONFIG.supabase.anonKey);
   }
 
   showAlert(type, message) {
@@ -579,10 +562,7 @@ export class AccountController {
   }
 
   setButtonBusy(buttonId, busy, busyLabel, idleLabel) {
-    const btn = document.getElementById(buttonId);
-    if (!btn) return;
-    btn.disabled = busy;
-    btn.textContent = busy ? busyLabel : idleLabel;
+    setPortalButtonBusy(buttonId, busy, busyLabel, idleLabel);
   }
 
   validateSignupStep(step) {
@@ -1203,12 +1183,7 @@ export class AccountController {
   }
 
   async parseAuthError(response, fallback) {
-    try {
-      const body = await response.json();
-      return body.msg || body.error_description || body.message || body.error || fallback;
-    } catch (_) {
-      return fallback;
-    }
+    return parseSupabaseError(response, fallback);
   }
 
   async fetchCurrentUser() {
@@ -1330,7 +1305,7 @@ export class AccountController {
       if (resp.ok) {
         const res = await resp.json();
         if (res && res.success === false && res.error) {
-          toast.show({ title: 'Referral Notice', message: res.error, duration: 3500 });
+          toast.warning({ title: 'Referral Notice', message: res.error, duration: 3500 });
         }
       }
     } catch (_) {}
@@ -1403,14 +1378,14 @@ export class AccountController {
         user: data.user,
       });
 
-      // Record web login timestamp cleanly (non-protected column)
-      this.patchProfile({ last_login: new Date().toISOString() }).catch(() => {});
+      // Record web login timestamp cleanly before fetching profile so timestamps stay consistent
+      await this.patchProfile({ last_login: new Date().toISOString() }).catch(() => {});
       await this.fetchProfile();
       await this.fetchReferralInfo();
 
       this.memberTab = 'profile';
 
-      toast.show({
+      toast.success({
         title: 'Signed In',
         message: `Welcome back, ${this.profile?.display_name || data.user?.email || 'Member'}.`,
         duration: 3000,
@@ -1514,7 +1489,7 @@ export class AccountController {
           try {
             avatarUrl = await this.uploadAvatarFile(this.avatarFiles.signup);
           } catch (uploadErr) {
-            toast.show({ title: 'Avatar Notice', message: uploadErr.message, duration: 3500 });
+            toast.warning({ title: 'Avatar Notice', message: uploadErr.message, duration: 3500 });
           }
         }
 
@@ -1562,7 +1537,7 @@ export class AccountController {
           this.showAlert('warning', `Your account is created, but @${username} was already taken. Pick an available username below to finish onboarding.`);
         } else {
           this.memberTab = 'profile';
-          toast.show({
+          toast.success({
             title: 'Welcome to Time Chart!',
             message: 'Account created and profile onboarding completed.',
             duration: 3800,
@@ -1702,7 +1677,7 @@ export class AccountController {
       this.onboardInitializedForUserId = null;
       this.memberTab = 'profile';
 
-      toast.show({
+      toast.success({
         title: mode === 'onboard' ? 'Onboarding Complete!' : 'Profile Saved',
         message: 'Your Time Chart profile has been updated.',
         duration: 3200,
@@ -1720,7 +1695,7 @@ export class AccountController {
   async handlePasswordResetRequest() {
     if (this.isBusy) return;
     if (!(await this.ensureConfigLoaded())) {
-      this.showAlert('warning', 'Supabase web configuration is not active on this host yet. Email timechart011@gmail.com to request account deletion.');
+      this.showAlert('warning', 'Supabase web configuration is not active on this host yet. Email timechart011@gmail.com to request a password reset.');
       return;
     }
 
@@ -1806,9 +1781,10 @@ export class AccountController {
       }).catch(() => {});
     }
     this.clearSession();
+    this.signupStep = 1;
     this.guestMode = 'login';
     this.hideAlert();
-    toast.show({ title: 'Signed Out', message: 'You have been signed out of the web portal.', duration: 2500 });
+    toast.info({ title: 'Signed Out', message: 'You have been signed out of the web portal.', duration: 2500 });
     this.syncUI();
   }
 }

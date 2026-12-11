@@ -34,10 +34,10 @@ export const APP_LINKS = {
   webBaseUrl: 'https://abhiantal.github.io/timechart-web',
 
   /**
-   * [USED IN]: Mobile landing redirects and direct Android APK installation banners.
-   * [WHY]: Direct APK release download hosted on the official GitHub Pages portal.
+   * [USED IN]: Mobile landing redirects and official Android store banners.
+   * [WHY]: Google Play Store listing for Time Chart (replaces direct APK sideloading).
    */
-  appDownloadUrl: 'https://abhiantal.github.io/timechart-web/downloads/time-chart.apk',
+  appDownloadUrl: 'https://play.google.com/store/apps/details?id=com.timechart.app',
 
   /**
    * [USED IN]: Direct compliance links, tab sharing, and Google Play / App Store portals.
@@ -68,9 +68,10 @@ export const APP_LINKS = {
   // ============================================================================
 
   /**
-   * [USED IN]: Store distribution constants (pre-launch placeholders cleared until store URLs are live).
+   * [USED IN]: Hero & Install CTA buttons across Home & Landing portals.
+   * [WHY]: Official Google Play Store listing for Time Chart.
    */
-  playStore: '',
+  playStore: 'https://play.google.com/store/apps/details?id=com.timechart.app',
 
   /**
    * [USED IN]: Upcoming iOS App Store distribution URL.

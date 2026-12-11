@@ -274,30 +274,39 @@
   transform: translateY(-2px);
 }
 
-.study-read-btn-cyan { border-color: var(--color-cyan); background: rgba(0, 242, 254, 0.08); color: var(--color-cyan); }
-.study-read-btn-cyan:hover { background: rgba(0, 242, 254, 0.2); }
+.study-read-btn-cyan { border-color: var(--color-cyan); background: rgba(3, 105, 161, 0.08); color: var(--color-cyan); }
+.study-read-btn-cyan:hover { background: rgba(3, 105, 161, 0.18); }
 
-.study-read-btn-emerald { border-color: #10b981; background: rgba(16, 185, 129, 0.08); color: #10b981; }
-.study-read-btn-emerald:hover { background: rgba(16, 185, 129, 0.2); }
+.study-read-btn-emerald { border-color: var(--color-emerald); background: rgba(4, 120, 87, 0.08); color: var(--color-emerald); }
+.study-read-btn-emerald:hover { background: rgba(4, 120, 87, 0.18); }
 
-.study-read-btn-amber { border-color: #f59e0b; background: rgba(245, 158, 11, 0.08); color: #f59e0b; }
-.study-read-btn-amber:hover { background: rgba(245, 158, 11, 0.2); }
+.study-read-btn-amber { border-color: var(--color-amber); background: rgba(180, 83, 9, 0.08); color: var(--color-amber); }
+.study-read-btn-amber:hover { background: rgba(180, 83, 9, 0.18); }
 
-.study-read-btn-rose { border-color: #f43f5e; background: rgba(244, 63, 94, 0.08); color: #f43f5e; }
-.study-read-btn-rose:hover { background: rgba(244, 63, 94, 0.2); }
+.study-read-btn-rose { border-color: var(--color-rose); background: rgba(190, 18, 60, 0.08); color: var(--color-rose); }
+.study-read-btn-rose:hover { background: rgba(190, 18, 60, 0.18); }
 
-.study-read-btn-indigo { border-color: #6366f1; background: rgba(99, 102, 241, 0.08); color: #6366f1; }
-.study-read-btn-indigo:hover { background: rgba(99, 102, 241, 0.2); }
+.study-read-btn-indigo { border-color: var(--color-violet); background: rgba(79, 70, 229, 0.08); color: var(--color-violet); }
+.study-read-btn-indigo:hover { background: rgba(79, 70, 229, 0.18); }
+
+[data-theme="dark"] .study-read-btn { border-color: #C084FC; color: #D8B4FE; }
+[data-theme="dark"] .study-read-btn-cyan { border-color: #00F2FE; color: #00F2FE; background: rgba(0, 242, 254, 0.08); }
+[data-theme="dark"] .study-read-btn-emerald { border-color: #34D399; color: #34D399; background: rgba(16, 185, 129, 0.08); }
+[data-theme="dark"] .study-read-btn-amber { border-color: #FBBF24; color: #FBBF24; background: rgba(245, 158, 11, 0.08); }
+[data-theme="dark"] .study-read-btn-rose { border-color: #FDA4AF; color: #FDA4AF; background: rgba(244, 63, 94, 0.1); }
+[data-theme="dark"] .study-read-btn-indigo { border-color: #A5B4FC; color: #A5B4FC; background: rgba(99, 102, 241, 0.1); }
 
 .study-pdf-pill-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   padding: 8px 14px;
+  max-width: 100%;
   border-radius: var(--radius-full);
-  background: rgba(16, 185, 129, 0.12);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  color: #10b981;
+  background: rgba(4, 120, 87, 0.1);
+  border: 1px solid rgba(4, 120, 87, 0.35);
+  color: var(--color-emerald);
   font-family: var(--font-heading);
   font-size: 0.78rem;
   font-weight: 700;
@@ -306,10 +315,28 @@
   transition: all 0.2s;
 }
 
+@media (max-width: 480px) {
+  .study-pdf-pill-btn {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
 .study-pdf-pill-btn:hover {
-  background: rgba(16, 185, 129, 0.25);
-  color: #fff;
+  background: var(--color-emerald);
+  color: #FFFFFF;
   transform: translateY(-2px);
+}
+
+[data-theme="dark"] .study-pdf-pill-btn {
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #34D399;
+}
+
+[data-theme="dark"] .study-pdf-pill-btn:hover {
+  background: rgba(16, 185, 129, 0.25);
+  color: #FFFFFF;
 }
 
 /* ====================================================================
@@ -1180,12 +1207,13 @@
     flex-direction: row !important;
     justify-content: space-between !important;
     align-items: center !important;
-    flex-wrap: nowrap !important;
+    flex-wrap: wrap !important;
     gap: 8px;
   }
   .study-nav-bottom .back-btn-pill,
   .study-nav-bottom .study-read-btn {
     width: auto !important;
+    max-width: 100%;
     font-size: 0.78rem !important;
     padding: 8px 12px !important;
   }

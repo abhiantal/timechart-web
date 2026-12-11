@@ -37,8 +37,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="./src/css/main.css?v=92">
-  <link rel="stylesheet" href="./src/css/pages/comparison.css?v=82">
+  <link rel="stylesheet" href="./src/css/main.css?v=94">
+  <link rel="stylesheet" href="./src/css/pages/comparison.css?v=94">
   <link rel="icon" type="image/png" href="./assets/main/image/app_icon.png?v=30">
 
   <!-- Payment Gateway SDK -->
@@ -212,19 +212,18 @@
             telemetry.
           </p>
 
-          <!-- Primary Action Buttons (with Direct APK Download) -->
+          <!-- Primary Action Buttons (Google Play Store Redirect) -->
           <div class="home-hero-actions reveal-on-scroll delay-300">
-            <a href="./downloads/time-chart.apk" download="time-chart.apk"
-              class="btn btn-primary btn-lg btn-shimmer home-download-btn" id="hero-apk-download-btn">
+            <a href="https://play.google.com/store/apps/details?id=com.timechart.app" target="_blank"
+              rel="noopener noreferrer" class="btn btn-primary btn-lg btn-shimmer home-download-btn"
+              id="hero-playstore-btn">
               <svg class="btn-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2a10 10 0 0 1 10 10c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2z"></path>
-                <path d="M12 8v8"></path>
-                <path d="m8 12 4 4 4-4"></path>
+                stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
               </svg>
               <div class="btn-double-label">
-                <span class="btn-label-title">Download APK</span>
-                <span class="btn-label-sub">Android 8.0+ &bull; v1.0.0 (Release APK)</span>
+                <span class="btn-label-title">Get it on Google Play</span>
+                <span class="btn-label-sub">Android 8.0+ &bull; Official Play Store App</span>
               </div>
             </a>
 
@@ -1112,8 +1111,8 @@
       </div>
     </section>
 
-    <!-- 4. DEDICATED APK DOWNLOAD CENTER -->
-    <section class="section" id="download-apk-section">
+    <!-- 4. GOOGLE PLAY STORE INSTALLATION CENTER -->
+    <section class="section" id="download-app-section">
       <div class="container section-content">
 
         <div class="download-hub-card reveal-on-scroll">
@@ -1121,30 +1120,30 @@
 
           <div class="download-hub-layout">
 
-            <!-- Left: Android & Build Overview -->
+            <!-- Left: Android & Play Store Overview -->
             <div class="download-hub-info">
               <div class="badge badge-emerald mb-sm">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                   <path d="M20 6L9 17l-5-5"></path>
                 </svg>
-                <span>Production Build Ready</span>
+                <span>Official Play Store Listing</span>
               </div>
 
-              <h2 class="text-h2 mb-sm">Install Time Chart on Android</h2>
+              <h2 class="text-h2 mb-sm">Install Time Chart from Google Play</h2>
               <p class="text-lead text-secondary mb-md">
-                Directly install the official production release APK on your Android device. Experience zero telemetry
-                bloat, 100% offline data storage, and uninterrupted focus.
+                Get the official verified Android release directly from Google Play. Enjoy Play Protect security,
+                automatic updates, zero telemetry bloat, and 100% offline-first storage.
               </p>
 
               <!-- Specifications Matrix -->
               <div class="download-specs-grid">
                 <div class="spec-pill">
                   <span class="spec-label">Version</span>
-                  <span class="spec-val">v1.0.0 (Version 1)</span>
+                  <span class="spec-val">v1.0.0 (Release)</span>
                 </div>
                 <div class="spec-pill">
-                  <span class="spec-label">Package Size</span>
-                  <span class="spec-val">96.2 MB</span>
+                  <span class="spec-label">Distribution</span>
+                  <span class="spec-val">Google Play Store</span>
                 </div>
                 <div class="spec-pill">
                   <span class="spec-label">Target OS</span>
@@ -1158,21 +1157,19 @@
 
               <!-- 3-Step Installation Guide -->
               <div class="install-steps-box mt-lg">
-                <h4 class="text-xs uppercase tracking-wider text-muted font-bold mb-xs">3-Step Direct Installation:</h4>
+                <h4 class="text-xs uppercase tracking-wider text-muted font-bold mb-xs">3-Step Play Store Install:</h4>
                 <div class="install-steps-list">
                   <div class="install-step-item">
                     <span class="step-num">1</span>
-                    <span class="step-text">Tap <strong>Download APK</strong> to download the file directly.</span>
+                    <span class="step-text">Tap <strong>Open on Google Play</strong> to jump straight to the official listing.</span>
                   </div>
                   <div class="install-step-item">
                     <span class="step-num">2</span>
-                    <span class="step-text">Open your Android <strong>Downloads</strong> folder and tap
-                      <strong>time-chart.apk</strong>.</span>
+                    <span class="step-text">Tap <strong>Install</strong> inside Google Play Store on your Android device.</span>
                   </div>
                   <div class="install-step-item">
                     <span class="step-num">3</span>
-                    <span class="step-text">If prompted, enable <em>"Install unknown apps"</em> in Android Settings to
-                      proceed.</span>
+                    <span class="step-text">Launch <strong>Time Chart</strong> &mdash; automatic verified updates stay enabled.</span>
                   </div>
                 </div>
               </div>
@@ -1188,19 +1185,19 @@
                 </div>
 
                 <div class="text-center mb-md">
-                  <div class="font-heading font-bold text-lg text-primary">Time Chart for Android</div>
-                  <div class="text-xs text-muted">Signed Production Release Package</div>
+                  <div class="font-heading font-bold text-lg text-primary">Time Chart on Google Play</div>
+                  <div class="text-xs text-muted">Verified Android Store Release</div>
                 </div>
 
-                <!-- Primary Direct Download Link -->
-                <a href="./downloads/time-chart.apk" download="time-chart.apk"
-                  class="btn btn-primary btn-block btn-shimmer download-trigger-btn" id="direct-apk-download-btn">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                    <polyline points="7 10 12 15 17 10"></polyline>
-                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                <!-- Primary Google Play Store Link -->
+                <a href="https://play.google.com/store/apps/details?id=com.timechart.app" target="_blank"
+                  rel="noopener noreferrer" class="btn btn-primary btn-block btn-shimmer download-trigger-btn"
+                  id="direct-playstore-btn">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+                    aria-hidden="true">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
                   </svg>
-                  <span>Download APK Now</span>
+                  <span>Open on Google Play</span>
                 </a>
 
                 <div class="download-hash-box">
@@ -1213,7 +1210,7 @@
                     class="text-emerald">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                   </svg>
-                  <span>Signed Release APK &bull; Official NextGen Build</span>
+                  <span>Play Protect Verified &bull; Official NextGen Build</span>
                 </div>
 
               </div>
@@ -1604,7 +1601,7 @@
   </div>
 
   <!-- Master Application Script -->
-  <script type="module" src="./src/js/main.js?v=93"></script>
+  <script type="module" src="./src/js/main.js?v=94"></script>
 </body>
 
 </html>

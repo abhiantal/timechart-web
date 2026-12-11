@@ -84,8 +84,8 @@ export const PAGE_TITLES = {
   account: 'Account Portal (Log In / Sign Up) — Time Chart by NextGen Technologies',
   login: 'Log In — Time Chart by NextGen Technologies',
   signup: 'Sign Up — Time Chart by NextGen Technologies',
-  'delete-account': 'Delete Account & Data — Time Chart by NextGenTechnologies',
-  'delete-data': 'Delete Data & Account — Time Chart by NextGenTechnologies',
+  'delete-account': 'Delete Account & Data — Time Chart by NextGen Technologies',
+  'delete-data': 'Delete Data & Account — Time Chart by NextGen Technologies',
   feedback: 'Feedback & Feature Requests — Time Chart by NextGen Technologies',
 
   // 8 Knowledge / Study Deep-Dive Titles

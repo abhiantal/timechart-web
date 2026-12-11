@@ -24,10 +24,12 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
-  padding: clamp(1.35rem, 3vw, 2rem);
+  padding: clamp(1.15rem, 3vw, 2rem);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   box-shadow: var(--shadow-md);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .account-panel-header {
@@ -722,8 +724,27 @@
 
 @media (max-width: 720px) {
   .account-action-cards {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
+}
+
+.account-panel-card p,
+.account-panel-card code,
+.account-panel-card strong,
+.terms-highlight-note {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  max-width: 100%;
+}
+
+.account-action-subcard,
+.account-danger-box,
+.account-form,
+.account-field,
+.account-input-wrap,
+.account-input {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .account-action-subcard {
